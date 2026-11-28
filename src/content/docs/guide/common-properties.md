@@ -44,7 +44,7 @@ needs no reload.
 | `ripple` | bool | press feedback on any element. Unwritten keeps the host's default: a component that ripples (buttons, icon buttons, FABs, chips, tabs, switches, menu and list rows) keeps it, a plain element has none. `true` adds one to a box or a picture — the element takes the press even without an `onClick` handler — and `false` removes it from a button. The disc is clipped to the element's own shape, so it never spills past a pill or a card; a press on a child that is not itself a control counts as a press on the rippling element |
 | `flex` | number | share of the parent's leftover main-axis space |
 | `alignSelf` | enum | `start`, `center`, `end`, `stretch`; overrides the parent's `crossAxisAlign` |
-| `scroll` | bool | scroll when content overflows the box. On by default for `Column`, `Row`, `Flex`, `Carousel` and `NavigationRail` that have a size on the scroll axis; an auto-sized one hugs its content. `scroll: true` turns it on regardless, `false` turns it off |
+| `scroll` | bool | scroll when content overflows the box. On by default for `Column`, `Row`, `Flex`, `Carousel` and `NavigationRail`; `scroll: false` turns it off, and the rest of the elements start off |
 | `autoScroll` | bool | follow the end as content grows, which keeps a chat's newest row in view. The follow pauses when the reader scrolls away and resumes at the end |
 | `opacity` | number | 0 to 1, or a percentage such as `50%`; fades the element and its subtree |
 | `backdropBlur` | number or blur gradient | radius in dp of the blur applied to what is already painted behind the element, like CSS `backdrop-filter`, or a `linear-gradient`/`radial-gradient` of radii that fades the blur across the box; 0 (default) is no blur |
