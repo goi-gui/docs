@@ -4,9 +4,9 @@ title: "Image"
 
 Draws a decoded bitmap. `src` names a file in the design's asset container
 (`goi://`), a file on the machine, or an `http`/`https` URL; either way the
-element takes part in layout immediately. PNG, JPEG, GIF and WebP all decode;
-a GIF or APNG plays on its own. Go can also hand it a bitmap directly with
-`SetImage`, which needs no file at all.
+element takes part in layout immediately. PNG, JPEG, GIF, WebP and JPEG XL all
+decode; a GIF, APNG, animated WebP or animated JPEG XL plays on its own. Go can
+also hand it a bitmap directly with `SetImage`, which needs no file at all.
 
 [All components](/components/)
 
@@ -67,7 +67,7 @@ lets the user pick a photo can pass their path straight through.
 | `src` | string | `goi://` container path, a machine path, or an `http`/`https` URL |
 | `fit` | enum | `cover`, `contain` or `fill` |
 | `crossfadeSrc` | duration | fade from the old picture to the new one when `src` changes; `0` by default, no fade |
-| `paused` | bool | holds a GIF or APNG where it is; `false` by default |
+| `paused` | bool | holds a GIF, APNG, WebP or JPEG XL animation where it is; `false` by default |
 | `loop` | bool | repeats the animation; `true` by default, `false` plays one pass |
 | `lazy` | bool | defer reading and decoding `src` until the box is on screen; `false` by default |
 
@@ -112,7 +112,8 @@ What happens to a remote image:
 
 ## Animation
 
-A `GIF` or an animated `PNG` (APNG) plays without any Go code. Frames are
+A `GIF`, an animated `PNG` (APNG), an animated `WebP` or an animated
+`JPEG XL` plays without any Go code. Frames are
 decoded once, when the file loads, and composited to full-size pictures, so
 playing is a pixel swap rather than per-frame decoding. The element keeps its
 declared size, and `fit` applies to every frame.
@@ -120,6 +121,8 @@ declared size, and `fit` applies to every frame.
 - A GIF honours its frame delays, transparency and disposal method, so a
   sub-frame that clears does not drag the previous one along.
 - An APNG honours its blend and dispose operations the same way.
+- An animated WebP arrives already composited, with its frame delays and loop
+  count; an animated JPEG XL does the same.
 - An animation with more than 512 frames, or one whose frames add up to more
   than 128 MiB, is held on its first frame instead: a remote file is untrusted
   and must not be able to exhaust memory.
