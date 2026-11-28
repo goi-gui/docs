@@ -4,10 +4,13 @@ title: "Scrolling"
 
 Any element with `scroll: true` can move its content: the wheel, a drag, a
 fling and the scrollbar all work, and the element keeps a clamped offset. A
-`Column`, `Row`, `Flex`, `Carousel` and `NavigationRail` scroll by default; on
-the other elements scrolling starts off. The scrollbar properties, snap
-properties and `autoScroll` are listed with the other
-[common properties](/guide/common-properties/).
+`Column`, `Row`, `Flex`, `Carousel` and `NavigationRail` scroll by default only
+when they have a size on that axis — a `height`/`width`, a percentage, or a
+`flex` share. One with none of those hugs its content and is not a viewport, so
+the ancestor that has a size scrolls instead. `scroll: false` always turns it
+off, and the other elements start off until they say `scroll: true`. The
+scrollbar properties, snap properties and `autoScroll` are listed with the
+other [common properties](/guide/common-properties/).
 
 The axis is the element's own, so a `Column` moves down, a `Row` or a
 `Carousel` moves sideways, and a `Table` uses its vertical axis. A scroll
