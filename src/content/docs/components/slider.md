@@ -186,6 +186,8 @@ rangeSlider.Range()              // lo, hi
 | `orientation` | enum | `horizontal` (default) or `vertical` |
 | `leadingIcon` | string | Material Symbols name at the left or bottom end; empty means none |
 | `trailingIcon` | string | Material Symbols name at the right or top end; empty means none |
+| `filledLeadingIcon` | bool | fills the leading icon; off by default |
+| `filledTrailingIcon` | bool | fills the trailing icon; off by default |
 | `disabled` | bool | dims the element and blocks input |
 | `readOnly` | bool | shows the value and blocks input from changing it |
 | `value` | number | current number; the low value of a range |
