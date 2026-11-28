@@ -42,6 +42,7 @@ TimePicker {
 |---|---|---|
 | `label` | string | the caption above the time; `Select time` on the dial and `Enter time` on the fields |
 | `text` | string | the picked time as `HH:MM` (24-hour); empty means now |
+| `readOnly` | bool | shows the value and blocks input from changing it |
 | `variant` | enum | `dial` (the clock, default) or `input` (two text fields) |
 | `spacing` | number | space between the children on the main axis |
 | `gap` | number | alias of `spacing` |

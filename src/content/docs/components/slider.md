@@ -185,6 +185,7 @@ rangeSlider.Range()              // lo, hi
 | `leadingIcon` | string | Material Symbols name at the left or bottom end; empty means none |
 | `trailingIcon` | string | Material Symbols name at the right or top end; empty means none |
 | `disabled` | bool | dims the element and blocks input |
+| `readOnly` | bool | shows the value and blocks input from changing it |
 | `value` | number | current number; the low value of a range |
 | `end` | number | high value of a range slider |
 | `center` | number | value a centered slider fills from; the midpoint when unset |

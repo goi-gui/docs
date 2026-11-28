@@ -27,6 +27,7 @@ ColorPicker {
 |---|---|---|
 | `label` | string | the caption above the square; `Select colour` when empty |
 | `text` | string | the value as `#rrggbb`, or `#rrggbbaa` when translucent; any CSS colour is read, and picking or typing rewrites it in hex; empty means black |
+| `readOnly` | bool | shows the value and blocks input from changing it |
 
 ## Behaviour
 

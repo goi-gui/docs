@@ -38,6 +38,7 @@ Switch {
 |---|---|---|
 | `label` | string | the main text |
 | `disabled` | bool | dims the element and blocks input |
+| `readOnly` | bool | shows the value and blocks input from changing it |
 | `checked` | bool | on/off state |
 | `icon` | string | leading Material Symbols ligature |
 | `filledIcon` | bool | draws every icon of the element in the filled Material Symbols instance; `false` (default) keeps the outlined one |

@@ -195,6 +195,7 @@ method too.
 | `mask` | string | input mask: `#` a digit, `@` a letter, `*` either, `\` makes the next character literal, everything else literal |
 | `color` | color | value, label and placeholder colour; unset keeps onSurface |
 | `disabled` | bool | dims the element and blocks input |
+| `readOnly` | bool | shows the value and blocks input from changing it |
 | `autoFocus` | bool | focuses the field as soon as it is shown; off by default |
 | `obscureText` | bool | paints one dot per character, password-style; off by default |
 

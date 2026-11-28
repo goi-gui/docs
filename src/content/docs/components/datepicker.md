@@ -27,6 +27,7 @@ DatePicker {
 |---|---|---|
 | `label` | string | the caption above the calendar |
 | `text` | string | the picked date as `YYYY-MM-DD`; empty means none |
+| `readOnly` | bool | shows the value and blocks input from changing it |
 
 This is a container: `spacing` and its alias `gap`, `crossAxisAlign` and `mainAxisAlign` are the shared container properties described on [Common properties](/guide/common-properties/#containers-and-spacing).
 

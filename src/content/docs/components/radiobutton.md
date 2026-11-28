@@ -34,6 +34,7 @@ RadioButton {
 |---|---|---|
 | `label` | string | the main text |
 | `disabled` | bool | dims the element and blocks input |
+| `readOnly` | bool | shows the value and blocks input from changing it |
 | `checked` | bool | on/off state |
 
 ## From Go

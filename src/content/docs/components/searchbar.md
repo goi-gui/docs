@@ -76,6 +76,7 @@ SearchBar {
 | `filledIcon` | bool | draws every icon of the element in the filled Material Symbols instance; `false` (default) keeps the outlined one |
 | `filledTrailingIcon` | bool | fills only the trailing icon; `filledIcon` fills both slots |
 | `disabled` | bool | dims the element and blocks input |
+| `readOnly` | bool | shows the value and blocks input from changing it |
 | `autoFocus` | bool | focuses the field as soon as it is shown; off by default |
 
 ## From Go
