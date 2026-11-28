@@ -46,13 +46,13 @@ LinearProgress {
 
 The filled part and the track never touch: a gap the width of the stroke
 separates them, the track is only the part that is left, and both ends are
-rounded. Nothing is drawn under the progress, and the stop indicator sits at the
-end with its own small gap.
+rounded. Nothing is drawn under the progress, and the track runs to the end of
+the bar.
 
 `thickness` sets the stroke: 4dp for a normal bar, 6dp for a ribbon. The height
 follows it — a stroke is that tall, a ribbon is 1.75 times it, so the default
 wavy bar is 10.5dp. A height the design pins is honored, and the wave scales down
-to fit it. Both variants end the track with the stop indicator dot.
+to fit it. Both variants run the track to the end of the bar.
 
 ## Properties
 
