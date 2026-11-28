@@ -125,7 +125,9 @@ Slider {
   the pointer last took, so a keyboard user can adjust either.
 
 `step` snaps every handle, and `disabled` dims the track and blocks input
-without changing the shape.
+without changing the shape. `readOnly: true` keeps the fill at the value but
+draws no handle, so the slider reads as a progress bar; the value tooltip stays
+off too.
 
 ## Orientation
 
