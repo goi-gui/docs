@@ -63,7 +63,7 @@ needs no reload.
 | `scrollSnapType` | enum | `none` (default), `mandatory` or `proximity`: snap the scroll to the children's snap points, always or only when the gesture ends near one |
 | `scrollSnapAlign` | enum | `none` (default), `start`, `center` or `end`: the edge of this child that lines up with the frame |
 | `scrollSnapStop` | enum | `normal` (default) lets a gesture pass several snap points; `stop` ends it at the next one |
-| `scrollPadding` | number | inset between the frame and a `start`/`end` snap line, the way CSS `scroll-padding` insets it |
+| `scrollPadding` | number | inset between the frame and a `start`/`end` snap line; on a scroller it insets the snapport, on a child it insets that child's line (the CSS `scroll-margin` role) |
 
 `pointerEvents: none` removes the element from hit-testing without changing how
 it paints: a press lands on whatever is drawn underneath. The value inherits, so

@@ -45,7 +45,10 @@ Column {
   a fling scroll freely and settle when they end; `scrollSnapStop: stop` stops a
   fling at the first point it reaches instead of coasting through several.
 - `scrollPadding` insets the `start` and `end` lines from the frame, which is
-  what keeps a card from sitting flush against the edge. `center` ignores it.
+  what keeps a card from sitting flush against the edge. On the scroller it
+  insets the snapport; written on a child, it insets that child's own line the
+  way CSS `scroll-margin` does, and the two add when both are set. `center`
+  ignores it.
 - Snapping is a property of any scrolling element, so it works on a `Column`, a
   `Row`, a `List`, a `Carousel`, a `Table` and the panels that scroll on their
   own. `scrollSnapAlign` on a child of a non-scrolling parent does nothing.
