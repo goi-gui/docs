@@ -757,7 +757,9 @@ string, a bool or an enum can be conditional too. A reference reads another
 element's property by id (`id.property`), so the value follows that element
 automatically. A reference may also walk a shape a bridge variable or a prop
 holds: `bridge.device.Name` and `props.device.Name`, with a list field ranged
-like any other bridge list. Operators are `+ - * / %`, comparisons `== != < <= > >=`, `&& ||
+like any other bridge list. One entry of a string-keyed map or a list is read
+with brackets: `bridge.temps[k]` inside a loop, or `bridge.names["host"]`; a
+missing key or an index out of range leaves the property at its previous value. Operators are `+ - * / %`, comparisons `== != < <= > >=`, `&& ||
 !`, a conditional `cond ? a : b` and parentheses, with the usual precedence.
 `%` is modulo between two values, so `if i % 2 == 0` works. A percentage is a
 number followed by `%`: `50%` and `50 %` both work. When another value follows
