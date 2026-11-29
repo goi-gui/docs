@@ -761,7 +761,9 @@ automatically. `parent` reads the element this one lives in: `parent.width`,
 `parent` step; a block or a slot is not a step. A parent whose own property is
 an expression follows it the same way. `nil` clears a property that starts at
 "inherit" — a margin, padding, radius or border side, or a `Positioned` edge —
-and a negative number is a real value there. A reference may also walk a shape
+and a negative number is a real value there. A size (`width`, `height`, `size`)
+and the min/max limits accept `nil` too, returning them to auto, 0 or no limit;
+`-1` still means the same for them. A reference may also walk a shape
 a bridge variable or a prop holds: `bridge.device.Name` and `props.device.Name`,
 with a list field ranged like any other bridge list. One entry of a string-keyed map or a list is read
 with brackets: `bridge.temps[k]` inside a loop, or `bridge.names["host"]`; a

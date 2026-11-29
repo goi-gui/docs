@@ -23,13 +23,17 @@ real values there, so `marginTop: -10` overlaps the box above instead of
 counting as unset, and `marginLeft: parent.marginLeft` copies the parent's
 override — or clears the child's when the parent has none.
 
+`width`, `height`, `size` and the min/max limits also accept `nil`, which
+returns them to their default: auto for a size, 0 for a minimum, no limit for a
+maximum. `-1` keeps the same meaning there, so existing designs are unchanged.
+
 | Property | Type | Notes |
 |---|---|---|
 | `id` | string | assigned by the builder; the handle Go looks up |
-| `width, height` | number | declared size; `-1` (default) means auto |
-| `size` | number | both axes at once: `size: 32` is a 32 by 32 box, the same as `width: 32 height: 32` |
-| `minWidth, maxWidth` | number | bounds for the resolved width; `SetMinWidth`/`SetMaxWidth` from Go |
-| `minHeight, maxHeight` | number | bounds for the resolved height; `SetMinHeight`/`SetMaxHeight` from Go |
+| `width, height` | number | declared size; `-1` (default) or `nil` means auto |
+| `size` | number | both axes at once: `size: 32` is a 32 by 32 box, the same as `width: 32 height: 32`; `nil` returns both to auto |
+| `minWidth, maxWidth` | number | bounds for the resolved width; `nil` returns to the default (0, or no maximum) |
+| `minHeight, maxHeight` | number | bounds for the resolved height; `nil` returns to the default (0, or no maximum) |
 | `margin` | number | outer spacing on all sides |
 | `marginX`, `marginY` | number | left+right, top+bottom; `nil` follows `margin`. A negative value is a real margin |
 | `marginTop`, `marginRight`, `marginBottom`, `marginLeft` | number | per-side override; `nil` follows `marginX`/`marginY`, then `margin`. A negative value pulls the box back |
@@ -139,6 +143,15 @@ box.SetRadiusTopLeft(ui.Num(0)) // a flat top-left corner
 box.SetRadiusBottom(ui.Num(12))
 box.SetMarginLeft(nil)          // follow marginX, then margin
 ```
+
+Only the setters whose absent state has no number take a pointer. A margin or
+radius side follows its aggregate when it is unwritten, and once a negative
+margin is a real margin there is no value left to mean "none" — hence
+`ui.Num`/`nil`. The aggregate setters stay plain (`SetWidth`, `SetHeight`,
+`SetSize`, `SetMinWidth`, `SetMaxWidth`, `SetMargin`, `SetPadding`,
+`SetRadius`, …): their absent state is still a number (`-1` is auto or no
+limit, `0` is none), so a pointer would add a second spelling without a second
+meaning. An edge field on `Positioned` is cleared with `.Clear()`.
 
 Every setter marks the tree dirty, so the next frame lays out and repaints
 without a manual call. A size is dp, not a percentage: a percentage depends on
