@@ -272,6 +272,7 @@ declaration. A function call appears either as an event property's whole value
 | `hello` | identifier | used for enums and `id`; also accepted where a string is expected |
 | `480`, `32.5`, `-1` | number | one numeric type everywhere (`float64`) |
 | `true`, `false` | bool | |
+| `nil` | null | clears an inherited side or a size; see [Expressions and percentages](#expressions-and-percentages) |
 | `#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa` | color | alpha defaults to `ff`; `"#rrggbb"` quoted also works |
 | `white`, `rebeccapurple` | color | any of the 148 CSS colour names, written bare or quoted |
 | `"rgb(42, 123, 155)"`, `"rgba(42, 123, 155, .5)"` | color | CSS `rgb()`/`rgba()`; the modern `rgb(42 123 155 / 50%)` form works too |
@@ -714,8 +715,8 @@ bands, and layout insets content by each side's own width. Four equal sides stay
 one rounded shape; an uneven border is rounded only when all four corners share
 a radius.
 
-`borderThickness` is `-1` by default, which means "no border of my own": on a
-component that keeps the M3 outline it already draws. `borderThickness: 0`
+`borderThickness` is unset (`nil`) by default, which means "no border of my
+own": on a component that keeps the M3 outline it already draws. `borderThickness: 0`
 removes that outline, and a thickness with no colour restyles it. `borderType`
 picks the stroke: `solid` (the default), `dashed` or `dotted`.
 
