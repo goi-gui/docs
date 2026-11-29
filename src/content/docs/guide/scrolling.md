@@ -6,8 +6,9 @@ Any element with `scroll: true` can move its content: the wheel, a drag, a
 fling and the scrollbar all work, and the element keeps a clamped offset. A
 `Column`, `Row`, `Flex`, `Carousel` and `NavigationRail` scroll by default; a
 vertical one (`Column`, `NavigationRail`, a column `Flex`) only when it has a
-height or a `flex` share, because one without either hugs its content and must
-let the wheel reach the ancestor that does have a viewport. Horizontal strips
+height or a `flex` share, or when a `Stack` or the `Window` stretches it to
+their own box. One without either hugs its content and must let the wheel reach
+the ancestor that does have a viewport. Horizontal strips
 keep their default scrolling. On the other elements scrolling starts off. The scrollbar properties, snap
 properties and `autoScroll` are listed with the other
 [common properties](/guide/common-properties/).
