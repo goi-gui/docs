@@ -58,9 +58,11 @@ Window {
 can use them to bound its own layout; on `Window` they also constrain the native
 window. The limits are logical pixels, so they follow the display scale.
 
-Without `width`/`height`, the platform chooses the starting size: the window
-manager's default on the desktop, the browser viewport on the web. The app reads
-the size the window actually got from `Window.Size`.
+Without `width`/`height`, the starting size is a comfortable share of the
+primary display's usable area on the desktop (capped at 1280×800 and never
+smaller than 480×320), or the browser viewport on the web. A compositor may
+still tile or resize it; the app reads the size the window actually got from
+`Window.Size`.
 
 `resizable: false` removes the resize edges and the title bar's maximize
 button, and `Window.ToggleMaximize` becomes a no-op. `disableResize: true` is
