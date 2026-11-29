@@ -145,7 +145,8 @@ call, `text: greet("…")`.
 ## Props access
 
 A fragment's `props` block is readable from its setup as `props.name`, with the
-type the prop declared:
+type the prop declared. A handler prop is a real function there: the instance
+supplies a bridge handler and setup calls it like any local function.
 
 ```goi
 props {
@@ -161,7 +162,8 @@ setup {
 ```
 
 Each fragment instance sees the values its caller passed; a prop the instance
-leaves out is its type's zero value. A prop passed as a bridge value is read
+leaves out is its type's zero value. A handler prop with no supplied handler
+panics with a clear message if setup calls it. A prop passed as a bridge value is read
 again when setup runs, so it follows `ui.SetData`. The entry file has no props
 unless it is previewed as a fragment.
 
