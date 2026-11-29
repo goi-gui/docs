@@ -58,12 +58,12 @@ Window {
 can use them to bound its own layout; on `Window` they also constrain the native
 window. The limits are logical pixels, so they follow the display scale.
 
-Without `width`/`height`, the window asks for the desktop's own column: on
-Wayland, half the usable width with the full height, which is what niri's default
-column uses; other backends get half the usable area, and 1024×768 when the
-display reports none. The window is resizable, is shown, and waits for the
-compositor's first configure, so layout starts from the size the window actually
-got; `Window.Size` reports it. On the web the browser viewport is the default.
+Without `width`/`height`, Wayland decides: the window is created with no size
+and waits for the compositor's first configure, so niri's default column (half
+width, full height) is the real starting size. The app reads it from
+`Window.Size` and lays out from there. Other backends keep the 480×320 start, and
+a design that names only one side gets 480/320 for the missing one. On the web
+the browser viewport is the default.
 
 `resizable: false` removes the resize edges and the title bar's maximize
 button, and `Window.ToggleMaximize` becomes a no-op. `disableResize: true` is
