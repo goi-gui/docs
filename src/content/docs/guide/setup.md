@@ -99,6 +99,11 @@ maps and declared shapes; variadic parameters work too. A function with a
 non-primitive parameter, or a method that reads setup state, runs on the
 fallback interpreter and has the same call surface.
 
+A setup variable may hold a function too: `var f = func(id string) string { … }`,
+`var f func(id string) string = picked`, or `var f = picked`. It is callable in
+a value or event like the declaration, and can be passed as a fragment's
+handler prop.
+
 Setup functions are evaluated while the design is running. Keep them pure and
 cheap: a property that reads a setup function is evaluated again on every
 expression pass. They should not touch nodes, start goroutines or block.
