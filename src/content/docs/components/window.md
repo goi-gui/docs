@@ -58,11 +58,12 @@ Window {
 can use them to bound its own layout; on `Window` they also constrain the native
 window. The limits are logical pixels, so they follow the display scale.
 
-Without `width`/`height`, the starting size is a comfortable share of the
-primary display's usable area on the desktop (capped at 1280×800 and never
-smaller than 480×320), or the browser viewport on the web. A compositor may
-still tile or resize it; the app reads the size the window actually got from
-`Window.Size`.
+Without `width`/`height`, the window asks for half the primary display's usable
+area (1024×768 when the display reports none), and on Wayland the compositor's
+first configure has the last word — niri, for example, opens it as a half-width
+column. The app waits for that configure and starts its layout from the size the
+window actually got, which `Window.Size` reports; on the web the browser
+viewport is the default.
 
 `resizable: false` removes the resize edges and the title bar's maximize
 button, and `Window.ToggleMaximize` becomes a no-op. `disableResize: true` is
