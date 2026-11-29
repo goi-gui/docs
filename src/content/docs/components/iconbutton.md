@@ -60,6 +60,9 @@ IconButton {
 |---|---|---|
 | `icon` | string | leading Material Symbols ligature |
 | `iconColor` | color | overrides the glyph colour; zero keeps the variant's foreground |
+| `iconSize` | number | glyph box in dp for both axes; `0` keeps the automatic size |
+| `iconWidth` | number | glyph box width; the shorter side wins, `0` keeps the automatic size |
+| `iconHeight` | number | glyph box height; the shorter side wins, `0` keeps the automatic size |
 | `filledIcon` | bool | draws every icon of the element in the filled Material Symbols instance; `false` (default) keeps the outlined one |
 | `variant` | enum | `standard` (default), `filled`, `tonal`, `outlined` |
 | `disabled` | bool | dims the element and blocks input |
@@ -84,6 +87,8 @@ star.OnClick(func(ui.ClickEvent) {
 colour the variant gives them.
 
 The glyph is 24dp in the default 40dp button and keeps that 60% ratio when
-`size` (or `width`/`height`) makes the button bigger or smaller.
+`size` (or `width`/`height`) makes the button bigger or smaller. `iconSize`, or
+`iconWidth` and `iconHeight`, name the glyph box instead; the glyph fits the
+shorter side, like `Icon`.
 
 Every element also accepts the [common properties](/guide/common-properties/).
