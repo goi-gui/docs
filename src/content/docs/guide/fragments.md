@@ -125,8 +125,11 @@ Window {
 
 A slice prop is walked like a bridge list — `for _, row := range props.Rows` —
 and the instance passes a list whose type matches the declaration. A handler
-prop is called like a bridge handler; `event` is not available inside the
-fragment, because the fragment decides what it passes.
+prop is called like a bridge handler: as a value or condition when it returns
+one, or as an event property when it returns nothing. `event` is not available
+inside the fragment, because the fragment decides what it passes. The instance
+supplies the handler as a `bridge.`/`data.` reference; a setup function cannot
+be passed as a handler prop.
 
 ## Overriding the fragment's root
 

@@ -30,8 +30,10 @@ w.Bind(func(w *ui.Window) error {
 
 ## The handler call
 
-The value of an event property is always a handler call. Its arguments are
-evaluated when the event fires; `event` is the event's own payload:
+The value of an event property is always a handler call, and that handler must
+return nothing: a result belongs in a property, a comparison or a loop, not in
+an event. Its arguments are evaluated when the event fires; `event` is the
+event's own payload:
 
 ```goi
 TextField {

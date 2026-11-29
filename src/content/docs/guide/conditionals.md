@@ -174,7 +174,9 @@ for i, l := range bridge.results {
 }
 ```
 
-- The first true condition wins and the rest are never evaluated.
+- The first true condition wins and the rest are never evaluated. A condition
+  may be a bool-returning setup or handler call; a non-bool result must be
+  compared first (`count() == 1`).
 - `default` is the fallback when no condition holds; without one the property
   returns to its own declared value, the way an `if` with no matching arm shows
   nothing.

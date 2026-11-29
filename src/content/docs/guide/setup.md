@@ -63,7 +63,8 @@ import the other spelling explicitly when you need it.
 
 ## Values and functions
 
-A setup variable is an ordinary value in a property:
+A setup variable is an ordinary value in a property, when its Go type fits the
+property:
 
 ```goi
 setup {
@@ -76,8 +77,12 @@ Text { text: formatf("%d items", count) }
 ```
 
 A setup function is called with the same expression grammar as the rest of the
-design. Numbers, strings, bools and lists cross the boundary the way they do for
-a bridge handler; a function may return one value and an optional `error`.
+design. Numbers, strings, bools, lists, maps and declared shapes cross the
+boundary; a function may return one value and an optional `error`. Its result
+has to fit the property it feeds, and a boolean position needs a bool result —
+compare a number or a string first (`if count() == 1`, `scroll: status() == "active"`).
+An event property needs a function that returns nothing; the result is not
+ignored.
 
 ```goi
 setup {
@@ -88,6 +93,11 @@ setup {
 
 Text { text: formatf("%.2f", price(100, 0.2)) }
 ```
+
+A setup function called from the design takes primitive arguments, slices,
+maps and declared shapes; variadic parameters work too. A function with a
+non-primitive parameter, or a method that reads setup state, runs on the
+fallback interpreter and has the same call surface.
 
 Setup functions are evaluated while the design is running. Keep them pure and
 cheap: a property that reads a setup function is evaluated again on every
@@ -116,7 +126,21 @@ Window { Column {
 ```
 
 A bool is an `if` condition, a string or number can be a `switch` subject, and a
-slice, map or number can be ranged over.
+slice, map or number can be ranged over. A setup function follows the same rules
+when it returns one of those types: `if ready()`, `switch mode()` and
+`for _, row := range rows()`. A bare function name is not a value: write the
+call, `text: greet("…")`.
+
+## What the interpreter does not take
+
+- A generic function or type is rejected: the bundled Yaegi release does not run
+  generic setup code.
+- `onMount` and `onUnmount` take no parameters and return nothing; another
+  signature is a diagnostic rather than a silently ignored hook.
+- The generated setup program reserves its own names, including `value`, `call`,
+  `bridge`, `props` and the `goi…` helpers; a declared `type` also cannot reuse a
+  shape name. Declaring one is a diagnostic.
+- Setup code is Go 1.21/1.22 and the standard library, as above.
 
 ## Props access
 

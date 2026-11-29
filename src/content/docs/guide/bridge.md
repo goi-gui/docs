@@ -154,8 +154,9 @@ go func() {
 ## Passing handlers
 
 `ui.SetHandler(w, name, fn)` registers the Go body a design's handler calls. A
-handler is declared with its parameter types, and called as the whole value of an
-event property:
+handler is declared with its parameter types. It can be called as a value in a
+property, condition or loop, and as the whole value of an event property when it
+returns nothing:
 
 ```goi
 bridge {
@@ -188,12 +189,24 @@ ui.SetHandler(w, "onOpen", func(id string, limit uint) {
 })
 ```
 
+A handler parameter may be a primitive, a slice, a map, a declared shape or a
+variadic parameter. The design value is converted the same way for an event and
+for a setup call; a design row becomes the declared Go shape.
+
 - The call's arguments are evaluated when the event fires, not every frame, so
   `ticket.ID` is the row that exists at click time.
 - `event` is the event's own payload: `onToggle` passes a bool, `onChange` a
   number, `onEdit` and `onSubmit` a string, `onSelect` an index. `onClick`
   carries no scalar value.
-- A handler call cannot be used inside an expression or a non-event property.
+- A handler that returns a value can feed a property or a comparison, but an
+  event property needs one that returns nothing. `onClick: bridge.save()` is an
+  event; `text: bridge.title()` and `if bridge.ready() { … }` are values.
+- A boolean position (an `if`, a `conditional` key, `visible`, `scroll`) needs a
+  bool result. Any other result has to be compared first:
+  `if bridge.count() == 1` or `scroll: bridge.status() == "active"`.
+- A range may walk a handler that returns a list, a map or a number:
+  `for _, row := range bridge.rows() { … }`. The handler is called after `Bind`
+  registers it, so declare it before the loop is filled.
 - A number may feed any Go numeric type; a bool and a colour may feed a
   `string` (`true`/`false`, `#rrggbb`).
 - Calling a handler Go never registered, or passing it arguments it cannot
@@ -229,7 +242,7 @@ variable declared inside it resets.
 | `color` | a colour literal or role |
 | `[]T` | a slice, walked with `for` |
 | `map[string]T` | a map, walked with `for` |
-| `func(...)` | a handler; only callable in an event property |
+| `func(...)` | a handler; call it as a value, in a condition or as an event when it returns nothing. Its parameters may be primitive, `[]T`, `map[string]T`, a declared shape or a variadic `...T`; it returns zero or one value |
 
 Every design sees every declaration: a fragment can own its own `bridge` block,
 and the declarations merge into the one design the window loads.

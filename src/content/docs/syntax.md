@@ -260,7 +260,9 @@ by `:` and a child element when it is followed by `{`, so `Name: value` and
 `shadow`, whose layers end at the line break, because its parts are written as
 juxtaposed tokens rather than one literal. A declared type is
 `Name Type`, with no colon: the colon is what tells a property from a
-declaration. A function call appears either as an event property's whole value
+declaration. A setup or handler call can feed a property, a condition or a range, and an
+event property's call must return nothing. A function call appears either as an
+event property's whole value
 (the bridge handler) or as the `formatf` builtin inside a `Value`.
 
 ## Literals
@@ -941,8 +943,9 @@ Column {
 }
 ```
 
-A bare bool name works as a condition too when it is a setup variable
-(`isFavourite: red`) or a bool loop variable. Without a matching arm or a
+A condition may be a bool-returning setup or handler call, a comparison, or a
+bare bool setup/loop variable. A non-bool call has to be compared first
+(`bridge.count() == 1`), and a direct non-bool result is a diagnostic. Without a matching arm or a
 default, the property returns to its own declared value. See
 [Conditional](/guide/conditionals/#choosing-between-more-than-two-values).
 
