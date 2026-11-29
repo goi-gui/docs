@@ -12,8 +12,9 @@ component only lists the properties that component adds.
 The same values are available from Go through setters such as `SetWidth`,
 `SetPadding` and `SetBackground`, so a size or a colour decided at run time
 needs no reload. A property that starts at "inherit" takes a pointer from Go:
-`SetMarginTop(ui.Num(-10))` writes a negative margin, and `SetMarginTop(nil)`
-removes the override again.
+`SetMarginTop(new(-10.0))` writes a negative margin — the decimal point makes
+the untyped constant a `float64`, so `new` gives a `*float64` — and
+`SetMarginTop(nil)` removes the override again.
 
 ## The box
 
@@ -126,28 +127,28 @@ box.SetBorderColor(0x79747EFF)
 
 One side of a box is settable too, and `nil` removes the override so the side
 follows its aggregate again. A pointer writes a real value, including a
-negative margin (`ui.Num` is in the `ui` package):
+negative margin (`new(-10.0)`, not `new(-10)`, which is a `*int`):
 
 ```go
-box.SetPaddingX(ui.Num(16))     // left and right
-box.SetPaddingY(ui.Num(8))      // top and bottom
-box.SetMarginX(ui.Num(24))      // left and right
-box.SetMarginY(ui.Num(12))      // top and bottom
-box.SetMarginTop(ui.Num(-8))    // overlaps the box above
-box.SetBorderXThickness(ui.Num(2)) // left and right
-box.SetBorderYThickness(ui.Num(1)) // top and bottom
-box.SetBorderLeftThickness(ui.Num(2))
+box.SetPaddingX(new(16.0))     // left and right
+box.SetPaddingY(new(8.0))      // top and bottom
+box.SetMarginX(new(24.0))      // left and right
+box.SetMarginY(new(12.0))      // top and bottom
+box.SetMarginTop(new(-8.0))    // overlaps the box above
+box.SetBorderXThickness(new(2.0)) // left and right
+box.SetBorderYThickness(new(1.0)) // top and bottom
+box.SetBorderLeftThickness(new(2.0))
 box.SetBorderXColor(0x79747EFF)
 box.SetBorderTopColor(0x6750A4FF)
-box.SetRadiusTopLeft(ui.Num(0)) // a flat top-left corner
-box.SetRadiusBottom(ui.Num(12))
+box.SetRadiusTopLeft(new(0.0)) // a flat top-left corner
+box.SetRadiusBottom(new(12.0))
 box.SetMarginLeft(nil)          // follow marginX, then margin
 ```
 
 Only the setters whose absent state has no number take a pointer. A margin or
 radius side follows its aggregate when it is unwritten, and once a negative
 margin is a real margin there is no value left to mean "none" — hence
-`ui.Num`/`nil`. The aggregate setters stay plain (`SetWidth`, `SetHeight`,
+`new(10.0)`/`nil`. The aggregate setters stay plain (`SetWidth`, `SetHeight`,
 `SetSize`, `SetMinWidth`, `SetMaxWidth`, `SetMargin`, `SetPadding`,
 `SetRadius`, …): their absent state is still a number (`-1` is auto or no
 limit, `0` is none), so a pointer would add a second spelling without a second
