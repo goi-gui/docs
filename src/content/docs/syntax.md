@@ -755,9 +755,13 @@ See [Fonts](/guide/fonts/) for registering files, weights and variable fonts.
 Every property accepts an expression, not just the numeric ones: a color, a
 string, a bool or an enum can be conditional too. A reference reads another
 element's property by id (`id.property`), so the value follows that element
-automatically. A reference may also walk a shape a bridge variable or a prop
-holds: `bridge.device.Name` and `props.device.Name`, with a list field ranged
-like any other bridge list. One entry of a string-keyed map or a list is read
+automatically. `parent` reads the element this one lives in: `parent.width`,
+`parent.parent.width` for the one above that, and an id starts the walk too
+(`id.parent.width`). The last name is the property and every earlier one is a
+`parent` step; a block or a slot is not a step. A parent whose own property is
+an expression follows it the same way. A reference may also walk a shape a
+bridge variable or a prop holds: `bridge.device.Name` and `props.device.Name`,
+with a list field ranged like any other bridge list. One entry of a string-keyed map or a list is read
 with brackets: `bridge.temps[k]` inside a loop, or `bridge.names["host"]`; a
 missing key or an index out of range leaves the property at its previous value. Operators are `+ - * / %`, comparisons `== != < <= > >=`, `&& ||
 !`, a conditional `cond ? a : b` and parentheses, with the usual precedence.
