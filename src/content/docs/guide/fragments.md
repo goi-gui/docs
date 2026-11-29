@@ -129,7 +129,8 @@ prop is called like a bridge handler: as a value or condition when it returns
 one, or as an event property when it returns nothing. `event` is not available
 inside the fragment, because the fragment decides what it passes. The instance
 supplies the handler as a `bridge.`/`data.` reference, a setup function in the
-caller's file, or a setup variable holding one. A handler prop is also callable from the fragment's `setup`
+caller's file, or a setup variable holding one. Its parameters and result must
+match the prop's `func(...)` declaration; parameter names may differ. A handler prop is also callable from the fragment's `setup`
 block with the signature the prop declares.
 
 ## Overriding the fragment's root
