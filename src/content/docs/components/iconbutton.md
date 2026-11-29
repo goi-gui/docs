@@ -83,4 +83,7 @@ star.OnClick(func(ui.ClickEvent) {
 `iconColor` tints only the glyph. The container, border and state layer keep the
 colour the variant gives them.
 
+The glyph is 24dp in the default 40dp button and keeps that 60% ratio when
+`size` (or `width`/`height`) makes the button bigger or smaller.
+
 Every element also accepts the [common properties](/guide/common-properties/).
