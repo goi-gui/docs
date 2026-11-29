@@ -145,8 +145,8 @@ call, `text: greet("…")`.
 ## Props access
 
 A fragment's `props` block is readable from its setup as `props.name`, with the
-type the prop declared. A handler prop is a real function there: the instance
-supplies a bridge handler and setup calls it like any local function.
+type the prop declared. A handler prop is a real function there: the instance supplies a bridge handler
+or one of its own setup functions, and setup calls it like any local function.
 
 ```goi
 props {
