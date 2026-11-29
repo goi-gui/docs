@@ -941,8 +941,10 @@ Column {
 }
 ```
 
-Without a matching arm or a default, the property returns to its own declared
-value. See [Conditional](/guide/conditionals/#choosing-between-more-than-two-values).
+A bare bool name works as a condition too when it is a setup variable
+(`isFavourite: red`) or a bool loop variable. Without a matching arm or a
+default, the property returns to its own declared value. See
+[Conditional](/guide/conditionals/#choosing-between-more-than-two-values).
 
 ## State values
 

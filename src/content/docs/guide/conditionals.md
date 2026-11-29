@@ -179,6 +179,9 @@ for i, l := range bridge.results {
   returns to its own declared value, the way an `if` with no matching arm shows
   nothing.
 - Any property takes one, and each value is checked against that property's type.
+- A condition is a bool expression; a bare name works when it is a setup
+  variable or a bool loop variable (`isFavourite: red`), so a toggle declared in
+  `setup` reads without `bridge.`.
 - Like an `if`, it re-evaluates every frame, so a bridge field or a Go-set
   property changes it without a reload.
 
