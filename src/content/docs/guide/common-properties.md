@@ -12,7 +12,7 @@ component only lists the properties that component adds.
 The same values are available from Go through setters such as `SetWidth`,
 `SetPadding` and `SetBackground`, so a size or a colour decided at run time
 needs no reload. A property that starts at "inherit" takes a pointer from Go:
-`SetMarginTop(ui.Ptr(-10))` writes a negative margin, and `SetMarginTop(nil)`
+`SetMarginTop(ui.Num(-10))` writes a negative margin, and `SetMarginTop(nil)`
 removes the override again.
 
 ## The box
@@ -122,21 +122,21 @@ box.SetBorderColor(0x79747EFF)
 
 One side of a box is settable too, and `nil` removes the override so the side
 follows its aggregate again. A pointer writes a real value, including a
-negative margin (`ui.Ptr` is in the `ui` package):
+negative margin (`ui.Num` is in the `ui` package):
 
 ```go
-box.SetPaddingX(ui.Ptr(16))     // left and right
-box.SetPaddingY(ui.Ptr(8))      // top and bottom
-box.SetMarginX(ui.Ptr(24))      // left and right
-box.SetMarginY(ui.Ptr(12))      // top and bottom
-box.SetMarginTop(ui.Ptr(-8))    // overlaps the box above
-box.SetBorderXThickness(ui.Ptr(2)) // left and right
-box.SetBorderYThickness(ui.Ptr(1)) // top and bottom
-box.SetBorderLeftThickness(ui.Ptr(2))
+box.SetPaddingX(ui.Num(16))     // left and right
+box.SetPaddingY(ui.Num(8))      // top and bottom
+box.SetMarginX(ui.Num(24))      // left and right
+box.SetMarginY(ui.Num(12))      // top and bottom
+box.SetMarginTop(ui.Num(-8))    // overlaps the box above
+box.SetBorderXThickness(ui.Num(2)) // left and right
+box.SetBorderYThickness(ui.Num(1)) // top and bottom
+box.SetBorderLeftThickness(ui.Num(2))
 box.SetBorderXColor(0x79747EFF)
 box.SetBorderTopColor(0x6750A4FF)
-box.SetRadiusTopLeft(ui.Ptr(0)) // a flat top-left corner
-box.SetRadiusBottom(ui.Ptr(12))
+box.SetRadiusTopLeft(ui.Num(0)) // a flat top-left corner
+box.SetRadiusBottom(ui.Num(12))
 box.SetMarginLeft(nil)          // follow marginX, then margin
 ```
 
