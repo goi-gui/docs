@@ -203,5 +203,7 @@ From Go the same edge is `ui.Parent[T](node)` or `node.Parent()`; see
 - A reserved name is a value, not an element or a property name. Writing
   `app { }` as a child element makes it an ordinary element named `app`, which
   no component matches.
-- They work anywhere a value does: a property, a condition, a `switch` subject,
-  a loop count, a `formatf` argument or a handler argument.
+- The namespaces above work anywhere a value does: a property, a condition, a
+  `switch` subject, a loop count, a `formatf` argument or a handler argument.
+  `parent` is the exception: it needs the element whose property is being read,
+  so a block condition cannot use it.
