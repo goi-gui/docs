@@ -167,6 +167,33 @@ Passing `event` to an `onClick` handler, or to a parameter of another type, is a
 diagnostic. A fragment does not see `event` at all: the fragment decides what it
 passes to the handler it was given.
 
+## `parent` — the box an element lives in
+
+Inside an element's property, `parent` names the element that encloses it, so a
+child can size itself against its parent without an id:
+
+```goi
+Column {
+	size: 70
+	background: red
+
+	Icon { width: parent.width / 2 }
+}
+```
+
+The step chains: `parent.parent.width` is the box above the parent. Only
+`parent` may stand before the property. An id can start the walk instead, as
+`card.parent.width`. A control block or a slot is not a step, so an element
+inside an `if` has the same parent it would have without one. A parent whose
+own width is a percentage is read after it resolves; a parent whose width is
+auto has no fixed width to read.
+
+A block condition belongs to no single element, so `parent` is a property value,
+not something an `if` or `switch` condition can read.
+
+From Go the same edge is `ui.Parent[T](node)` or `node.Parent()`; see
+[Finding elements](/guide/finding-elements/#walking-up).
+
 ## Rules that apply to all of them
 
 - A reserved name cannot be declared in `bridge`, so `bridge { app string }` is
