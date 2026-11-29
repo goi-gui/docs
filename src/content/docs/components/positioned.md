@@ -42,10 +42,10 @@ Stack {
 
 | Property | Type | Notes |
 |---|---|---|
-| `left` | number | distance from the stack's left edge; `-1` is auto |
-| `top` | number | distance from the stack's top edge; `-1` is auto |
-| `right` | number | anchor to the right edge; `-1` is auto |
-| `bottom` | number | anchor to the bottom edge; `-1` is auto |
+| `left` | number | distance from the stack's left edge; `nil` is auto, and a negative value sits outside the edge |
+| `top` | number | distance from the stack's top edge; `nil` is auto |
+| `right` | number | anchor to the right edge; `nil` is auto |
+| `bottom` | number | anchor to the bottom edge; `nil` is auto |
 | `translateX` | number | post-anchor horizontal shift, for enter/exit motion |
 | `translateY` | number | post-anchor vertical shift |
 
@@ -57,5 +57,9 @@ frame.TranslateX.Set(-320)
 slide := app.Animate(&frame.TranslateX, 0, 250*time.Millisecond, ui.Emphasized)
 slide.Stop() // and it can chain with .Then(d, ease, fn)
 ```
+
+An edge is a plain property on the node, so Go clears it with
+`frame.Left.Clear()` (auto) and writes a negative offset with
+`frame.Left.Set(-8)`.
 
 Every element also accepts the [common properties](/guide/common-properties/).

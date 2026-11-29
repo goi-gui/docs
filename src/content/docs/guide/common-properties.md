@@ -11,9 +11,17 @@ component only lists the properties that component adds.
 
 The same values are available from Go through setters such as `SetWidth`,
 `SetPadding` and `SetBackground`, so a size or a colour decided at run time
-needs no reload.
+needs no reload. A property that starts at "inherit" takes a pointer from Go:
+`SetMarginTop(ui.Ptr(-10))` writes a negative margin, and `SetMarginTop(nil)`
+removes the override again.
 
 ## The box
+
+A side that inherits (margin, padding, radius and border sides) is unset by
+default; write `nil` to return it to the aggregate value. Negative numbers are
+real values there, so `marginTop: -10` overlaps the box above instead of
+counting as unset, and `marginLeft: parent.marginLeft` copies the parent's
+override — or clears the child's when the parent has none.
 
 | Property | Type | Notes |
 |---|---|---|
@@ -23,21 +31,21 @@ needs no reload.
 | `minWidth, maxWidth` | number | bounds for the resolved width; `SetMinWidth`/`SetMaxWidth` from Go |
 | `minHeight, maxHeight` | number | bounds for the resolved height; `SetMinHeight`/`SetMaxHeight` from Go |
 | `margin` | number | outer spacing on all sides |
-| `marginX`, `marginY` | number | left+right, top+bottom; unset follows `margin` |
-| `marginTop`, `marginRight`, `marginBottom`, `marginLeft` | number | per-side override; unset follows `marginX`/`marginY`, then `margin` |
+| `marginX`, `marginY` | number | left+right, top+bottom; `nil` follows `margin`. A negative value is a real margin |
+| `marginTop`, `marginRight`, `marginBottom`, `marginLeft` | number | per-side override; `nil` follows `marginX`/`marginY`, then `margin`. A negative value pulls the box back |
 | `padding` | number | inner spacing on all sides |
-| `paddingX`, `paddingY` | number | left+right, top+bottom; unset follows `padding` |
-| `paddingTop`, `paddingRight`, `paddingBottom`, `paddingLeft` | number | per-side override; unset follows its axis, then `padding` |
+| `paddingX`, `paddingY` | number | left+right, top+bottom; `nil` follows `padding` |
+| `paddingTop`, `paddingRight`, `paddingBottom`, `paddingLeft` | number | per-side override; `nil` follows its axis, then `padding` |
 | `background` | color | theme role, `#RRGGBB`, or a gradient; on a component it replaces the built-in surface, on a selection control it fills the box behind the control |
-| `borderColor`, `borderThickness` | color, number | outline around the box; `-1` (default) draws none and keeps a component's own outline, `0` removes that outline |
+| `borderColor`, `borderThickness` | color, number | outline around the box; `nil` (default) draws none and keeps a component's own outline, `0` removes that outline |
 | `borderType` | enum | `solid` (default), `dashed` or `dotted`; a thickness without a colour restyles the outline a component already draws |
-| `borderXThickness`, `borderYThickness` | number | left+right, top+bottom; unset follows `borderThickness` |
-| `borderTopThickness`, `borderRightThickness`, `borderBottomThickness`, `borderLeftThickness` | number | per-side override; unset follows its axis, then `borderThickness` |
+| `borderXThickness`, `borderYThickness` | number | left+right, top+bottom; `nil` follows `borderThickness` |
+| `borderTopThickness`, `borderRightThickness`, `borderBottomThickness`, `borderLeftThickness` | number | per-side override; `nil` follows its axis, then `borderThickness` |
 | `borderXColor`, `borderYColor` | color | left+right, top+bottom; unset follows `borderColor` |
 | `borderTopColor`, `borderRightColor`, `borderBottomColor`, `borderLeftColor` | color | per-side override; unset follows its axis colour, then `borderColor` |
 | `radius` | number | corner radius on all four corners |
-| `radiusTop`, `radiusRight`, `radiusBottom`, `radiusLeft` | number | rounds both corners on that side; unset follows `radius` |
-| `radiusTopLeft`, `radiusTopRight`, `radiusBottomRight`, `radiusBottomLeft` | number | rounds one corner; unset follows the side, then `radius` |
+| `radiusTop`, `radiusRight`, `radiusBottom`, `radiusLeft` | number | rounds both corners on that side; `nil` follows `radius` |
+| `radiusTopLeft`, `radiusTopRight`, `radiusBottomRight`, `radiusBottomLeft` | number | rounds one corner; `nil` follows the side, then `radius` |
 | `fontFamily` | string | a family installed on the machine, one the app registered with `LoadFont`, `LoadFontFamily` or `LoadVariableFont`, or built-in `Roboto`; inherited by children; see [Fonts](/guide/fonts/) |
 | `shadow` | shadow | CSS-style shadow: the box everywhere, the glyphs on `Text`; see [Shadows](/guide/shadows/) |
 | `visible` | bool | removes the element from layout, painting and hit-testing |
@@ -112,22 +120,24 @@ box.SetBorderThickness(1)
 box.SetBorderColor(0x79747EFF)
 ```
 
-One side of a box is settable too, and `-1` removes the override so the side
-follows its aggregate again:
+One side of a box is settable too, and `nil` removes the override so the side
+follows its aggregate again. A pointer writes a real value, including a
+negative margin (`ui.Ptr` is in the `ui` package):
 
 ```go
-box.SetPaddingX(16)     // left and right
-box.SetPaddingY(8)      // top and bottom
-box.SetMarginX(24)      // left and right
-box.SetMarginY(12)      // top and bottom
-box.SetMarginTop(24)
-box.SetBorderXThickness(2) // left and right
-box.SetBorderYThickness(1) // top and bottom
-box.SetBorderLeftThickness(2)
+box.SetPaddingX(ui.Ptr(16))     // left and right
+box.SetPaddingY(ui.Ptr(8))      // top and bottom
+box.SetMarginX(ui.Ptr(24))      // left and right
+box.SetMarginY(ui.Ptr(12))      // top and bottom
+box.SetMarginTop(ui.Ptr(-8))    // overlaps the box above
+box.SetBorderXThickness(ui.Ptr(2)) // left and right
+box.SetBorderYThickness(ui.Ptr(1)) // top and bottom
+box.SetBorderLeftThickness(ui.Ptr(2))
 box.SetBorderXColor(0x79747EFF)
 box.SetBorderTopColor(0x6750A4FF)
-box.SetRadiusTopLeft(0) // a flat top-left corner
-box.SetRadiusBottom(12)
+box.SetRadiusTopLeft(ui.Ptr(0)) // a flat top-left corner
+box.SetRadiusBottom(ui.Ptr(12))
+box.SetMarginLeft(nil)          // follow marginX, then margin
 ```
 
 Every setter marks the tree dirty, so the next frame lays out and repaints

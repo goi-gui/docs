@@ -16,7 +16,7 @@ the [VS Code extension](/ide-extensions/vscode/) with the same server.
 | Indent after `{` | `languages/goi/indents.scm` |
 | Outline panel (`Window › Column › Card › …`) | `languages/goi/outline.scm` |
 | Language name, `.goi` suffix, `//` comments | `languages/goi/config.toml` |
-| Diagnostics, completion, hover, go-to-definition | `goipls` |
+| Diagnostics, completion, hover, go-to-definition, find references, rename, document highlight | `goipls` |
 | Setup names, bridge access and Go completion/type errors inside `setup` | `goipls` |
 | Icon name completion (Material Symbols) | `goipls` |
 | `app.` / `window.` completion | `goipls` |

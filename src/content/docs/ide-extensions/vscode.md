@@ -16,7 +16,7 @@ source is [goi-gui/vscode-goi](https://github.com/goi-gui/vscode-goi).
 | Indent after `{` | `language-configuration.json` |
 | Outline (`Window › Column › Card › …`) | `goipls` document symbols |
 | Language name, `.goi` suffix, `//` and `/* */` comments | `language-configuration.json` |
-| Diagnostics, completion, hover, go-to-definition | `goipls` |
+| Diagnostics, completion, hover, go-to-definition, find references, rename, document highlight | `goipls` |
 | Setup names, bridge access and Go completion/type errors inside `setup` | `goipls` |
 | Formatting, also on save | `goipls` |
 | Icon-name completion (Material Symbols) | `goipls` |

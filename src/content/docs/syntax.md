@@ -759,8 +759,10 @@ automatically. `parent` reads the element this one lives in: `parent.width`,
 `parent.parent.width` for the one above that, and an id starts the walk too
 (`id.parent.width`). The last name is the property and every earlier one is a
 `parent` step; a block or a slot is not a step. A parent whose own property is
-an expression follows it the same way. A reference may also walk a shape a
-bridge variable or a prop holds: `bridge.device.Name` and `props.device.Name`,
+an expression follows it the same way. `nil` clears a property that starts at
+"inherit" — a margin, padding, radius or border side, or a `Positioned` edge —
+and a negative number is a real value there. A reference may also walk a shape
+a bridge variable or a prop holds: `bridge.device.Name` and `props.device.Name`,
 with a list field ranged like any other bridge list. One entry of a string-keyed map or a list is read
 with brackets: `bridge.temps[k]` inside a loop, or `bridge.names["host"]`; a
 missing key or an index out of range leaves the property at its previous value. Operators are `+ - * / %`, comparisons `== != < <= > >=`, `&& ||

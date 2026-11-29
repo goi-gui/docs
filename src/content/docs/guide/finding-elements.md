@@ -29,6 +29,20 @@ window and the id:
 button := ui.MustByID[*ui.Button](w, "save")
 ```
 
+## Walking up
+
+A design reads the box it lives in with `parent`; Go walks the same edge with
+`Parent`, typed like `ByID`:
+
+```go
+column, err := ui.Parent[*ui.Column](icon) // the typed parent, or an error
+row := ui.MustParent[*ui.Row](icon)        // panics when the design is wrong
+up := icon.Parent()                        // untyped ui.Node, nil at the root
+```
+
+`ui.Parent` fails at the root and on a type mismatch, which is the same rule
+`ByID` follows.
+
 ## Rows and fragments
 
 `Window.ByID` finds the ids the design declares in its tree. A row built by a
