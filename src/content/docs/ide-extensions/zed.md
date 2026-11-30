@@ -17,7 +17,9 @@ the [VS Code extension](/ide-extensions/vscode/) with the same server.
 | Outline panel (`Window › Column › Card › …`) | `languages/goi/outline.scm` |
 | Language name, `.goi` suffix, `//` comments | `languages/goi/config.toml` |
 | Diagnostics, completion, hover, go-to-definition, find references, rename, document highlight | `goipls` |
-| Setup names, bridge access and Go completion/type errors inside `setup` | `goipls` |
+| Setup names, bridge access and Go completion/type errors inside `setup`, with navigation from design uses | `goipls` |
+| Element state reads (`parent.state.hover`, `id.state.focus`) | `goipls` + `languages/goi/highlights.scm` |
+| `focusable` on any element, group focus with `parent.state.focus` | `goipls` |
 | Icon name completion (Material Symbols) | `goipls` |
 | `app.` / `window.` completion | `goipls` |
 | Auto-import a sibling fragment | `goipls` completion + quick fix |
@@ -25,9 +27,12 @@ the [VS Code extension](/ide-extensions/vscode/) with the same server.
 | `.goi` file icon | `icons/` + `icon_themes/goi.json` |
 
 The editor treats element names as types, property names as fields, and value
-identifiers (`filled`, `primary`, `dark_mode`) as constants, because those are
-names the framework resolves rather than variables. A `bridge` block reads as Go
-fields, and an event property reads as a handler call.
+identifiers as constants when they are enum words or colour roles. A bare name
+in a string property is a setup or loop variable, not text, so a string literal
+needs quotes (`text: "Kaan"`). `parent.state.hover` reads another element's
+interaction state as a bool, and `focusable: true` puts any element in the Tab
+order so its children can follow `parent.state.focus`. A `bridge` block reads as
+Go fields, and an event property reads as a handler call.
 
 ## Language server
 

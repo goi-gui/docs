@@ -334,9 +334,11 @@ screen. The error names the `.goi` file and line.
 The language server parses and type-checks each setup body with Go's own parser
 and checker. A syntax or type error gets a squiggle on the `.goi` line, setup
 values and functions complete in property values, and Go names, local variables
-and imported package members complete inside the body. Both editor extensions
-highlight the body as Go: VS Code includes its Go grammar, and Zed injects the
-Go parser into the block.
+and imported package members complete inside the body. A setup value used in a
+design is a variable: `Ctrl`-click jumps to its declaration, hover shows its Go
+type, and references, rename and document highlight work on it. Both editor
+extensions highlight the body as Go: VS Code includes its Go grammar, and Zed
+injects the Go parser into the block.
 
 `goicheck` evaluates setup blocks, so `goicheck -layout` catches a block that
 does not parse or a function that fails while the page is being checked.

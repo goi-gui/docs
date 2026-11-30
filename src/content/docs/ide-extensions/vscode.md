@@ -17,7 +17,9 @@ source is [goi-gui/vscode-goi](https://github.com/goi-gui/vscode-goi).
 | Outline (`Window › Column › Card › …`) | `goipls` document symbols |
 | Language name, `.goi` suffix, `//` and `/* */` comments | `language-configuration.json` |
 | Diagnostics, completion, hover, go-to-definition, find references, rename, document highlight | `goipls` |
-| Setup names, bridge access and Go completion/type errors inside `setup` | `goipls` |
+| Setup names, bridge access and Go completion/type errors inside `setup`, with navigation from design uses | `goipls` |
+| Element state reads (`parent.state.hover`, `id.state.focus`) | `goipls` + `syntaxes/goi.tmLanguage.json` |
+| `focusable` on any element, group focus with `parent.state.focus` | `goipls` |
 | Formatting, also on save | `goipls` |
 | Icon-name completion (Material Symbols) | `goipls` |
 | `app.` / `window.` / `bridge.` / `props.` completion | `goipls` |
@@ -29,8 +31,10 @@ source is [goi-gui/vscode-goi](https://github.com/goi-gui/vscode-goi).
 The language server is the same one the [Zed extension](/ide-extensions/zed/#language-server)
 starts, so diagnostics, completion, hover, the outline, formatting, auto-import,
 path completion and the wrap action behave the same way in both editors. An
-element read as a type, a property as a field and a value identifier as a
-constant is the same language model in both.
+element reads as a type, a property as a field and an enum word or colour role
+as a constant; a bare name in a string property is a setup or loop variable, so
+text needs quotes (`text: "Kaan"`). `parent.state.hover` reads an element's
+interaction state, and `focusable` controls the Tab order in both editors.
 
 ## Install
 
@@ -49,7 +53,7 @@ git clone https://github.com/goi-gui/vscode-goi
 cd vscode-goi
 npm install
 npm run package
-code --install-extension goi-0.2.0.vsix
+code --install-extension goi-0.2.1.vsix
 ```
 
 Either way the language server is a Go binary and is not bundled. `goi setup`

@@ -271,7 +271,7 @@ event property's whole value
 |---|---|---|
 | `"text"` | string | one line; `\" \\ \n \t \r \uXXXX` escapes; `\uD83D\uDE00` surrogate pairs work |
 | `!"line\nline"!` | string | a block that spans lines, with no escapes; see [Multi-line strings](#multi-line-strings) |
-| `hello` | identifier | used for enums and `id`; also accepted where a string is expected |
+| `hello` | identifier | an enum value, an `id`, or a setup/loop variable; text needs quotes |
 | `480`, `32.5`, `-1` | number | one numeric type everywhere (`float64`) |
 | `true`, `false` | bool | |
 | `nil` | null | clears an inherited side or a size; see [Expressions and percentages](#expressions-and-percentages) |
@@ -290,6 +290,29 @@ event property's whole value
 | `conditional { bridge.isWide: 20 default: 10 }` | modifier | first true condition picks the value, `default` is the fallback; see [Conditional values](#conditional-values) |
 | `state { default: red hover: blue }` | modifier | one value per interaction state; see [State values](#state-values) |
 | `[1, 2, 3]`, `["Jan", "Feb"]` | list | a property whose value is a list, such as a chart's `categories`, `values` or `colors`; a trailing comma is allowed, see [Lists](#lists) |
+
+A bare name is not text. It is an enum value, an `id`, or a setup or loop
+variable, and the language server jumps to the declaration for the last one:
+
+```goi
+setup {
+	var greeting = "hi"
+}
+
+Window {
+	Column {
+		Text { text: greeting }   // greeting is a setup variable
+		Text { text: "Kaan" }     // text needs quotes
+		Icon { icon: home }       // icon names are words
+	}
+}
+```
+
+A string property that the design writes literally needs quotes. The exceptions
+are properties whose value is a word from a fixed vocabulary: `icon` and its
+`leading`/`trailing`/`filled`/`on`/`off` variants, `separator`, `language`,
+`type`, `theme` and `decoration`. An `id` is an identifier too, and a colour
+name (`red`, `theme.primary`) is a colour, not a string.
 
 ## Multi-line strings
 
@@ -344,7 +367,7 @@ PieChart {
 
 The square brackets hold ordinary values, separated by commas. A trailing comma
 is allowed, so a long list reads like Go's. What an item may be is the property's
-own rule: a number for `values`, a string or bare word for `categories`, a colour
+own rule: a number for `values`, a string for `categories`, a colour
 or a `theme.` role for `colors`.
 
 An item may also be a variable or an expression, so one number of a series, or
@@ -762,7 +785,15 @@ automatically. `parent` reads the element this one lives in: `parent.width`,
 `parent.parent.width` for the one above that, and an id starts the walk too
 (`id.parent.width`). The last name is the property and every earlier one is a
 `parent` step; a block or a slot is not a step. A parent whose own property is
-an expression follows it the same way. `nil` clears a property that starts at
+an expression follows it the same way. `state.` reads an interaction state
+instead of a property: `parent.state.hover`, `id.state.focus`,
+`id.parent.state.pressed`. The key is one of the [state values](#state-values)
+except `default`, and the result is always a bool, so it feeds a property, a
+ternary, a `conditional` or `if` condition, a modifier entry and an event
+argument alike. `parent` means the same as it does for a property: the element
+this one lives in. The same values are available from Go as
+`box.StateHover()`, `StatePressed()` and `StateFocused()`. `nil` clears a
+property that starts at
 "inherit" — a margin, padding, radius or border side, or a `Positioned` edge —
 and a negative number is a real value there. A size (`width`, `height`, `size`)
 and the min/max limits accept `nil` too, returning them to auto, 0 or no limit;
@@ -969,7 +1000,8 @@ Column {
 ```
 
 `responsive`, `conditional` and `state` nest in any order. See
-[State](/guide/states/) for the table and the built-in component behaviour.
+[State](/guide/states/) for the table, reading a state from another element
+(`parent.state.hover`) and the built-in component behaviour.
 
 ## Formatting
 

@@ -55,6 +55,7 @@ maximum. `-1` keeps the same meaning there, so existing designs are unchanged.
 | `shadow` | shadow | CSS-style shadow: the box everywhere, the glyphs on `Text`; see [Shadows](/guide/shadows/) |
 | `visible` | bool | removes the element from layout, painting and hit-testing |
 | `ripple` | bool | press feedback on any element. Unwritten keeps the host's default: a component that ripples (buttons, icon buttons, FABs, chips, tabs, switches, menu and list rows) keeps it, a plain element has none. `true` adds one to a box or a picture — the element takes the press even without an `onClick` handler — and `false` removes it from a button. The disc is clipped to the element's own shape, so it never spills past a pill or a card; a press on a child that is not itself a control counts as a press on the rippling element |
+| `focusable` | bool | adds the element to the Tab order, like HTML's `tabIndex`. A control that is already keyboard-reachable (`Button`, `Slider`, `Chip`, `Checkbox`, `TextField`, …) stays focusable unless the design writes `false`; a plain element or a container such as `Column` takes focus only with `true`. A press inside a focusable element focuses it too. A child reads the result as `parent.state.focus`, which is how a group-focus look works without a bridge variable; see [Group focus](/guide/states/#group-focus) |
 | `flex` | number | share of the parent's leftover main-axis space |
 | `alignSelf` | enum | `start`, `center`, `end`, `stretch`; overrides the parent's `crossAxisAlign` |
 | `scroll` | bool | scroll when content overflows the box. On by default for `Column`, `Row`, `Flex`, `Carousel` and `NavigationRail`; a vertical container without a height or `flex` hugs its content instead, unless a `Stack` or the `Window` gives it their box. `scroll: false` turns it off, `true` turns it on anywhere |
@@ -123,6 +124,7 @@ box.SetRadius(12)
 box.SetBackground(0x6750A4FF) // a solid colour, replacing a role or a gradient
 box.SetBorderThickness(1)
 box.SetBorderColor(0x79747EFF)
+box.SetFocusable(true) // add the element to the Tab order, like focusable: true
 ```
 
 One side of a box is settable too, and `nil` removes the override so the side

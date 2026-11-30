@@ -47,6 +47,59 @@ last matching entry wins, so write the states in priority order: `hover` before
 A plain element reacts to `hover` and `active` too. Its children count as part
 of its area, so hovering a label inside a `Column` also hovers the `Column`.
 
+## Reading state from another element
+
+`state.` reads the same keys as a bool, so a child can follow its container
+without a bridge variable:
+
+```goi
+Column {
+	id:        card
+	focusable: true
+	padding:   16
+
+	IconButton {
+		visible: parent.state.hover
+		icon:    cancel
+	}
+}
+```
+
+`parent.state.hover` is true while the pointer is over `card`; it becomes false
+as the pointer leaves, and the `IconButton` hides again. `id.state.focus` and
+`id.parent.state.checked` work the same way. The value is legal anywhere a bool
+is: a property, a ternary, a `conditional` or `if` condition, a modifier entry
+and an event argument.
+
+## Group focus
+
+`focusable: true` adds any element to the Tab order, like HTML's `tabIndex`.
+A control that is already keyboard-reachable stays so unless the design writes
+`focusable: false`; a plain element or a container takes focus only with
+`true`. A press inside a focusable element focuses it too, so a child can read
+`parent.state.focus` for a group-focus look:
+
+```goi
+Column {
+	id:        group
+	focusable: true
+	radius:    12
+
+	background: state {
+		default: theme.surfaceContainer
+		focus:   theme.surfaceContainerHigh
+	}
+
+	Text {
+		text:  "Group"
+		color: conditional {
+			parent.state.focus: theme.primary
+			default:            theme.onSurface
+		}
+	}
+}
+```
+
 ## Built-in components
 
 The state writes the property before the component paints, so a Material
