@@ -146,6 +146,8 @@ ways needs:
 
 ```go
 password := w.MustByID[*ui.TextField]("password")
+password.LeadingIconColor.Set(0x6750A4FF)
+password.TrailingIconSize.Set(20)
 reveal.OnClick(func(ui.ClickEvent) {
 	password.SetObscureText(!password.Obscure.Get())
 })
@@ -186,7 +188,13 @@ method too.
 | `placeholder` | string | shown while the value is empty |
 | `supporting` | string | secondary line under the label |
 | `leadingIcon` | string | leading Material Symbols ligature; wins over `$leading` |
+| `leadingIconColor` | color | leading glyph colour; unset keeps the field's hint colour |
+| `leadingIconSize` | number | leading glyph box; 0 is the 24dp default |
+| `leadingIconWidth`, `leadingIconHeight` | number | leading glyph box on one axis; the shorter axis wins |
 | `trailingIcon` | string | trailing Material Symbols ligature; wins over `$trailing` |
+| `trailingIconColor` | color | trailing glyph colour; unset keeps the field's hint colour |
+| `trailingIconSize` | number | trailing glyph box; 0 is the 24dp default |
+| `trailingIconWidth`, `trailingIconHeight` | number | trailing glyph box on one axis; the shorter axis wins |
 | `filledIcon` | bool | draws every icon of the element in the filled Material Symbols instance; `false` (default) keeps the outlined one |
 | `filledLeadingIcon` | bool | fills only the leading icon; `filledIcon` fills both slots |
 | `filledTrailingIcon` | bool | fills only the trailing icon; `filledIcon` fills both slots |

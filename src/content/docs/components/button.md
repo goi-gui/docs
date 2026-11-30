@@ -112,6 +112,7 @@ Button {
 | Property | Type | Notes |
 |---|---|---|
 | `label` | string | the main text, ignored when the button has children |
+| `gap` | number | space between a leading/trailing icon or slot and the label, and between default children; 8 by default |
 | `leadingIcon` | string | leading Material Symbols ligature; wins over `$leading` |
 | `trailingIcon` | string | trailing Material Symbols ligature; wins over `$trailing` |
 | `filledIcon` | bool | draws every icon of the element in the filled Material Symbols instance; `false` (default) keeps the outlined one |
@@ -169,6 +170,8 @@ The label uses the Text painter, so `role`, `fontSize`, `weight`/`fontWeight`,
 btn := w.MustByID[*ui.Button]("save")
 btn.OnClick(func(ui.ClickEvent) {
 	btn.Label.Set("Saved")
+	btn.Gap.Set(12)
+	btn.LabelText.FontSize.Set(16)
 	btn.Disabled.Set(true)
 })
 ```

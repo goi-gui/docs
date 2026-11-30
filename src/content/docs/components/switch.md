@@ -37,6 +37,17 @@ Switch {
 | Property | Type | Notes |
 |---|---|---|
 | `label` | string | the main text |
+| `labelColor` | color | label colour; unset follows `onSurface` |
+| `role` | enum | the label's M3 type role; `bodyLarge` by default |
+| `fontSize` | number | label size in dp; 0 follows the role |
+| `weight`, `fontWeight` | number | label weight; 0 follows the role |
+| `fontStyle` | enum | `normal` or `italic` |
+| `align` | enum | `start`, `center` or `end`, inside the label box |
+| `wrap`, `truncate`, `maxLines` | bool, bool, number | the same label wrapping rules as `Text` and `Button` |
+| `decoration` | string | `underline`, `overline`, `line-through` or a combination |
+| `decorationStyle` | enum | `solid`, `wavy`, `dotted`, `double` or `dashed` |
+| `decorationThickness` | number | stroke thickness in dp; 0 follows the font size |
+| `decorationColor` | color | stroke colour; unset follows the label |
 | `disabled` | bool | dims the element and blocks input |
 | `readOnly` | bool | shows the value and blocks input from changing it |
 | `checked` | bool | on/off state |
@@ -47,7 +58,8 @@ Switch {
 
 A switch with a glyph uses the larger thumb in both states, with the same 4dp
 inset on every side. The glyph is `Primary` on the checked thumb and the surface
-colour (white in the light scheme) on the unchecked one.
+colour (white in the light scheme) on the unchecked one. An outer `shadow` on a
+Switch follows the track, not the label row beside it.
 
 Toggling animates: the thumb slides from one end to the other while it grows
 from 16dp to 24dp, the track fills in, the unchecked outline fades out and the
@@ -69,6 +81,9 @@ dark.OnToggle(func(on bool) {
 	}
 	w.Root().Theme.Set(theme)
 })
+
+dark.LabelColor.Set(0x6750A4FF)
+dark.LabelText.FontSize.Set(18)
 ```
 
 Every element also accepts the [common properties](/guide/common-properties/).
