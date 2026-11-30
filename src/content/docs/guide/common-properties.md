@@ -32,7 +32,7 @@ maximum. `-1` keeps the same meaning there, so existing designs are unchanged.
 |---|---|---|
 | `id` | string | assigned by the builder; the handle Go looks up |
 | `width, height` | number | declared size; `-1` (default) or `nil` means auto |
-| `size` | number | both axes at once: `size: 32` is a 32 by 32 box, the same as `width: 32 height: 32`; `nil` returns both to auto |
+| `size` | number or percentage | both axes at once: `size: 32` is a 32 by 32 box, the same as `width: 32 height: 32`; `50%` follows the parent's width and height; `nil` returns both to auto |
 | `minWidth, maxWidth` | number | bounds for the resolved width; `nil` returns to the default (0, or no maximum) |
 | `minHeight, maxHeight` | number | bounds for the resolved height; `nil` returns to the default (0, or no maximum) |
 | `margin` | number | outer spacing on all sides |
@@ -42,7 +42,7 @@ maximum. `-1` keeps the same meaning there, so existing designs are unchanged.
 | `paddingX`, `paddingY` | number | left+right, top+bottom; `nil` follows `padding` |
 | `paddingTop`, `paddingRight`, `paddingBottom`, `paddingLeft` | number | per-side override; `nil` follows its axis, then `padding` |
 | `background` | color | theme role, `#RRGGBB`, or a gradient; on a component it replaces the built-in surface, on a selection control it fills the box behind the control |
-| `borderColor`, `borderThickness` | color, number | outline around the box; `nil` (default) draws none and keeps a component's own outline, `0` removes that outline |
+| `borderColor`, `borderThickness` | color, number | outline around the box. `borderColor` alone recolours the outline the component already draws (an outlined button, card, chip or field); `borderThickness` draws the design's border instead, and `0` removes that outline. `nil` keeps the component's own outline. Both colour forms take `/ 0-100` alpha |
 | `borderType` | enum | `solid` (default), `dashed` or `dotted`; a thickness without a colour restyles the outline a component already draws |
 | `borderXThickness`, `borderYThickness` | number | left+right, top+bottom; `nil` follows `borderThickness` |
 | `borderTopThickness`, `borderRightThickness`, `borderBottomThickness`, `borderLeftThickness` | number | per-side override; `nil` follows its axis, then `borderThickness` |

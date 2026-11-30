@@ -34,7 +34,7 @@ Menu {
 
 ## Properties
 
-This is a container: `spacing` and its alias `gap`, `crossAxisAlign` and `mainAxisAlign` are the shared container properties described on [Common properties](/guide/common-properties/#containers-and-spacing).
+This is a container: `spacing` and its alias `gap`, `crossAxisAlign` and `mainAxisAlign` are the shared container properties described on [Common properties](/guide/common-properties/#containers-and-spacing). Rows stretch across the menu by default, so a selected row highlights the full width; `crossAxisAlign` overrides that.
 
 ## From Go
 

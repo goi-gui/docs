@@ -806,8 +806,9 @@ missing key or an index out of range leaves the property at its previous value. 
 `%` is modulo between two values, so `if i % 2 == 0` works. A percentage is a
 number followed by `%`: `50%` and `50 %` both work. When another value follows
 the `%` on the same line (`50 % 2`), it is modulo.
-Percentages resolve only for `width`, `height` (against the parent's space) and
-`opacity` (against the 0..1 range).
+Percentages resolve for `width`, `height` and `size` against the parent's
+space, and for `opacity` against the 0..1 range. `size: 50%` follows the
+parent's width on the horizontal axis and its height on the vertical one.
 
 `+` adds two numbers and joins anything else as text, so `bridge.Price *
 float64(bridge.Count)` is arithmetic while `"n: " + bridge.Count` is a string.

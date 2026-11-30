@@ -64,7 +64,7 @@ IconButton {
 | `iconWidth` | number | glyph box width; the shorter side wins, `0` keeps the automatic size |
 | `iconHeight` | number | glyph box height; the shorter side wins, `0` keeps the automatic size |
 | `filledIcon` | bool | draws every icon of the element in the filled Material Symbols instance; `false` (default) keeps the outlined one |
-| `variant` | enum | `standard` (default), `filled`, `tonal`, `outlined` |
+| `variant` | enum | `standard` (default), `text` (the same look, written for a button with no container), `filled`, `tonal`, `outlined` |
 | `disabled` | bool | dims the element and blocks input |
 | `selected` | bool | active/selection state |
 
