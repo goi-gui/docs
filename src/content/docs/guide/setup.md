@@ -234,7 +234,7 @@ bridge {
 	tickets []ticket
 }
 
-type ticket {
+type ticket struct {
 	title  string
 	unread bool
 }

@@ -122,7 +122,7 @@ bridge {
 	people []person
 }
 
-type person {
+type person struct {
 	name string
 	role string
 	age  int

@@ -180,8 +180,9 @@ how ids are scoped to an instance.
 ### Declarations: values and handlers
 
 A design declares its `bridge` values, handlers and `type` rows before the root
-element. [Bridge](/guide/bridge/) covers the declarations, `SetData`,
-`SetHandler` and the type table.
+element. A shape reads like Go, with the keyword and the name before the body:
+`type Ticket struct { … }`. [Bridge](/guide/bridge/) covers the declarations,
+`SetData`, `SetHandler` and the type table.
 
 ## Setup
 
@@ -217,7 +218,7 @@ Setup     = "setup" "{" GoSource "}"
 Import    = "import" Ident String [";"]
 Props     = "props" "{" { Decl } "}"
 Bridge    = ("bridge" | "data") "{" { Decl } "}"
-Shape     = ("type" | "data") Ident "{" { Decl } "}"
+Shape     = "type" Ident "struct" "{" { Decl } "}"
 Decl      = Ident Type [";"]
           | Ident "(" [ Ident Type { "," Ident Type } ] ")" [Type] [";"]
 Type      = Primitive | "[]" Type | "map" "[" Ident "]" Type

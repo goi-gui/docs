@@ -13,23 +13,23 @@ bridge {
 	onOpen  func(id string)
 }
 
-type user {
+type user struct {
 	FullName string
 	Age      int
 }
 
-type Ticket {
+type Ticket struct {
 	ID     string
 	Title  string
 	Unread bool
 }
 
-type group {
+type group struct {
 	Title string
 	Rows  []row
 }
 
-type row {
+type row struct {
 	Label string
 }
 ```

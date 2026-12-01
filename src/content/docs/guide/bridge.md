@@ -17,15 +17,16 @@ bridge {
 	getName() string
 }
 
-type Ticket {
+type Ticket struct {
 	ID     string
 	Title  string
 	Unread bool
 }
 ```
 
-`type` declares the shape of one row. `bridge` declares the values and the
-handlers with Go field syntax: `Name Type`, no colon, no default.
+`type Name struct` declares the shape of one row, with Go field syntax:
+`Name Type`, no colon, no default. `bridge` declares the values and the
+handlers the same way.
 
 ## Passing values
 
