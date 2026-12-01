@@ -110,7 +110,8 @@ the offsets and whether the user moved them; a click carries no payload at all.
 |---|---|
 | `onClick`, `onClickOutside` | `func()` |
 | `onToggle` | `func(value bool)` |
-| `onChange`, `onSelect`, `onHover`, `onPlay`, `onPause`, `onEnd` | `func(value float64)` |
+| `onChange`, `onPlay`, `onPause`, `onEnd` | `func(value float64)` |
+| `onSelect`, `onHover` | `func(value int)` |
 | `onEdit`, `onSubmit`, `onCancel`, `onOK` | `func(value string)` |
 | `onScroll` | `func(x float64, y float64, maxX float64, maxY float64, byUser bool)` |
 | gestures | `func()` |
