@@ -47,7 +47,7 @@ Window {
 
 			Button {
 				label:    "-"
-				onClick:  store.App.onDec()
+				onClick:  store.App.onDec
 				disabled: store.App.Count == 0
 			}
 
@@ -58,13 +58,13 @@ Window {
 
 			Button {
 				label:   "+"
-				onClick: store.App.onInc()
+				onClick: store.App.onInc
 			}
 		}
 
 		IconButton {
 			icon:     refresh
-			onClick:  store.App.onReset()
+			onClick:  store.App.onReset
 			disabled: store.App.Count == 0
 		}
 	}

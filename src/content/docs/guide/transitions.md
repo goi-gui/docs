@@ -100,7 +100,7 @@ Window {
 
 		Button {
 			label:   store.App.open ? "Collapse" : "Expand"
-			onClick: store.App.onToggle()
+			onClick: store.App.onToggle
 		}
 
 		Column {

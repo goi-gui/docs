@@ -56,7 +56,7 @@ SearchBar {
 	$trailing {
 		IconButton {
 			icon:    close
-			onClick: search.clear()
+			onClick: search.clear
 		}
 	}
 }

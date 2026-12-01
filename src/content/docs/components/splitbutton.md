@@ -54,12 +54,12 @@ SplitButton {
 	id:           splitBtn
 	label:        "Share"
 	trailingIcon: splitBtn.expanded ? arrow_upward : arrow_downward
-	onClick:      splitBtn.expand()
+	onClick:      splitBtn.expand
 }
 
 Button {
 	label:   "Open the menu"
-	onClick: splitBtn.expand(true)
+	onClick: func() { splitBtn.expand(true) }
 }
 ```
 

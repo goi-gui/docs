@@ -83,7 +83,7 @@ TextArea {
 
 Button {
 	label:   "Clear"
-	onClick: notes.clear()
+	onClick: notes.clear
 }
 ```
 

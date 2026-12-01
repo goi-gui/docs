@@ -72,12 +72,16 @@ Column {
 
 	Button {
 		label:   "Center the fifth card"
-		onClick: page.scrollToNthChildSmooth(5, center, 400ms)
+		onClick: func() {
+			page.scrollToNthChildSmooth(5, "center", "400ms")
+		}
 	}
 
 	Button {
 		label:   "Back to the top"
-		onClick: page.scrollToSmooth(0, 300ms)
+		onClick: func() {
+			page.scrollToSmooth(0, "300ms")
+		}
 	}
 
 	for range 10 {
@@ -128,17 +132,19 @@ A scroll area reports every movement and both edges:
 ```goi
 List {
 	id:              chat
-	onScroll:        store.App.onChatScroll(event.x, event.y, event.byUser)
-	onScrollToEnd:   store.App.onChatAtEnd()
-	onScrollToStart: store.App.onChatAtStart()
+	onScroll: func(x float64, y float64, maxX float64, maxY float64, byUser bool) {
+		store.App.onChatScroll(x, y, byUser)
+	}
+	onScrollToEnd:   store.App.onChatAtEnd
+	onScrollToStart: store.App.onChatAtStart
 }
 ```
 
-`onScroll` carries the clamped `x` and `y` offsets, the largest offsets the
+`onScroll` gives the clamped `x` and `y` offsets, the largest offsets the
 content allows as `maxX` and `maxY`, and `byUser`, which is `true` for a wheel,
 drag, fling or scrollbar grab and `false` for a programmatic move or an
-auto-scroll. `progress` is the primary axis from `0` at the start to `1` at the
-end, and `0` when the content does not overflow. `onScrollToEnd` and
+auto-scroll. The Go `ui.ScrollEvent` also has `Progress`, from `0` at the start
+to `1` at the end, and `0` when the content does not overflow. `onScrollToEnd` and
 `onScrollToStart` fire once when the primary axis arrives at that edge; a short
 area that does not overflow counts as both. The same handlers are on every
 element, because any element with `scroll: true` can move.

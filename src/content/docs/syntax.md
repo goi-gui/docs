@@ -137,7 +137,7 @@ Window {
   The instance passes a store list — `List { Rows: store.App.Tickets }` — whose
   type must match the declaration.
 - A handler prop is called like a store handler: `onClick:
-  props.OnOpen(row.ID)`. The instance passes a handler — `Row { OnOpen:
+  func() { props.OnOpen(row.ID) }`. The instance passes a handler — `Row { OnOpen:
   store.App.OnOpen }` — and `event` is not available inside the fragment, because
   the fragment decides what it passes.
 - The language server completes a call site: inside `Counter { … }` it offers the
@@ -238,8 +238,10 @@ Shadow    = "none" | ShadowLayer { "," ShadowLayer }
 ShadowLayer = Number Number [ Number [ Number ] ] [ Color | Ident ] [ "inset" ]
 EventHandler = Ident ":" ("store" | "data" | "props") "." Ident
                "(" [ Value { "," Value } ] ")"
-Value     = String | Number | Bool | Color | Ident | Map | Call | Expression
+Value     = String | Number | Bool | Color | Ident | Map | Call | FuncLit | Expression
 Call      = "formatf" "(" Value { "," Value } ")"
+FuncLit   = "func" "(" [ Param { "," Param } ] ")" [ Type ] "{" GoSource "}"
+Param     = Ident Type
 Map       = "{" [ MapEntry { "," MapEntry } [","] ] "}"
 MapEntry  = Ident ":" Value
 Expression = Or [ "?" Value ":" Value ]
@@ -261,10 +263,17 @@ by `:` and a child element when it is followed by `{`, so `Name: value` and
 `shadow`, whose layers end at the line break, because its parts are written as
 juxtaposed tokens rather than one literal. A declared type is
 `Name Type`, with no colon: the colon is what tells a property from a
-declaration. A setup or handler call can feed a property, a condition or a range, and an
-event property's call must return nothing. A function call appears either as an
-event property's whole value
-(the store handler) or as the `formatf` builtin inside a `Value`.
+declaration. A setup or handler call can feed a property, a condition or a range. An event
+property takes a function value, never a call: a store handler, a props
+callback, a setup function or an inline `func(...) { ... }` written in Go. The
+call appears as the `formatf` builtin or a setup/handler call inside a `Value`.
+
+An inline function's braces hold raw Go, formatted by `goifmt`. It captures the
+loop rows around it, the fragment's `props`, the file's setup values and
+functions, and every store. Its parameters are the event payload, so
+`onChange: func(value float64) { … }` and `onScroll: func(x float64, y float64,
+maxX float64, maxY float64, byUser bool) { … }`. A fragment prop of function
+type accepts an inline function too, and its result type must match the prop.
 
 ## Literals
 
@@ -1070,7 +1079,7 @@ mid-typing never reflows it.
 - Unknown element, unknown property, wrong literal type, unknown enum value,
   unknown or repeated breakpoint, nested modifier, responsive `id` and duplicate ids
   are errors, each reported with `file:line:col`, the offending line and a
-  caret. A small edit distance adds a "did you mean" hint. A handler call is
+  caret. A small edit distance adds a "did you mean" hint. A handler value is
   checked the same way: the name must be declared in `store`, and the argument
   count, argument types and `event` payload must match the declaration.
 - The parser recovers, so one typo does not hide the rest of the file.

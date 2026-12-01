@@ -70,6 +70,6 @@ store App {
 }
 
 GaugeChart {
-	onSelect: store.App.onPick(event)
+	onSelect: store.App.onPick
 }
 ```

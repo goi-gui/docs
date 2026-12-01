@@ -200,7 +200,8 @@ setup {
 
 `store.App.content` follows `Store.SetData`; the fields are refreshed when setup code
 runs. A handler call uses the Go function registered with `Store.SetHandler`, and
-its return value is available in setup. The handler still belongs to Go: setup
+its return value is available in setup. An event property, by contrast, takes
+the handler without parentheses. The handler still belongs to Go: setup
 only calls it.
 
 A setup function may also assign a store value:
@@ -257,8 +258,9 @@ setup function can take `[]ticket` or return `[]string` without a cast.
 
 ## Events
 
-A setup function may be an event handler. The design calls it by name, and its
-return value is ignored:
+A setup function may be an event handler. The design passes it by name, without
+parentheses, and its return value is ignored. An inline event function runs in
+the same setup scope, so it can read and write these values too:
 
 ```goi
 setup {
@@ -271,8 +273,8 @@ setup {
 Window {
 	Column {
 		Text { text: formatf("Count: %d", count) }
-		Button { label: "+" onClick: increase() }
-		Button { label: "-" onClick: decrease() }
+		Button { label: "+" onClick: increase }
+		Button { label: "-" onClick: decrease }
 	}
 }
 ```

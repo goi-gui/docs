@@ -81,7 +81,7 @@ store App {
 
 Button {
 	label:   window.maximized ? "Restore" : "Maximize"
-	onClick: store.App.ToggleMaximize()
+	onClick: store.App.ToggleMaximize
 }
 ```
 
@@ -117,54 +117,15 @@ covered on their own pages; this table is just where they fit:
 |---|---|---|
 | `store.App.Name` | `Store.SetData` and `Store.SetHandler`, read from the `store` block | [Store](/guide/store/) |
 | `props.Name` | the instance of a fragment, read from the fragment's `props` block | [Fragments](/guide/fragments/) |
-| `event` | an event property's payload, only inside a handler call | [Events](#event) |
 | `id.prop` | another element's property, by the `id` it declares | [Ids and instances](/guide/fragments/#ids-and-instances) |
 
-### `event`
+### Event payloads
 
-`event` is not a namespace but a single value: the payload of the event that
-fired. It is only valid as an argument of a handler call, and only where the
-event actually carries something.
-
-```goi
-store App {
-	onToggle func(on bool)
-	onVolume func(level float64)
-}
-
-Window {
-	Column {
-		Switch {
-			label:    "Follow the desktop"
-			onToggle: store.App.onToggle(event) // event is a bool here
-		}
-
-		Slider {
-			value:    0.4
-			onChange: store.App.onVolume(event) // event is a number here
-		}
-	}
-}
-```
-
-| Event | `event` carries |
-|---|---|
-| `onToggle` | bool |
-| `onChange` | number |
-| `onEdit` | string |
-| `onSubmit` | string |
-| `onSelect` | number (the selected index) |
-| `onHover` | number: the chart point under the pointer, -1 when it leaves |
-| `onPlay`, `onPause`, `onEnd` | number: the playback position in seconds |
-| `onCancel` | string: the time a picker is holding when Cancel is pressed |
-| `onOK` | string: the picked time when OK or Enter confirms |
-| `onDoubleTap`, `onLongPress` | no value; only on a `GestureDetector` |
-| `onPanStart`, `onPanUpdate`, `onPanEnd` | no value; only on a `GestureDetector` |
-| `onClick` | no value; `onClick` is a plain callback |
-
-Passing `event` to an `onClick` handler, or to a parameter of another type, is a
-diagnostic. A fragment does not see `event` at all: the fragment decides what it
-passes to the handler it was given.
+An event's payload is the inline function's parameter, not a reserved value.
+`func(value bool)` receives an `onToggle`, and `onScroll` gives `x`, `y`,
+`maxX`, `maxY` and `byUser`. A named handler follows the same signature, so
+`func(value bool)` can be passed as `onToggle` directly. See
+[Events](/guide/events/#payload).
 
 ## `parent` — the box an element lives in
 

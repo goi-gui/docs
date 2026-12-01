@@ -77,7 +77,7 @@ store App {
 }
 
 RadarChart {
-	onSelect: store.App.onPick(event)
+	onSelect: store.App.onPick
 }
 ```
 

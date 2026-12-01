@@ -81,7 +81,7 @@ Column {
 			ListItem {
 				label:    ticket.Title
 				selected: true
-				onClick:  store.App.onOpen(ticket.ID)
+				onClick:  func() { store.App.onOpen(ticket.ID) }
 			}
 		}
 	}

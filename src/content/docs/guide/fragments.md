@@ -100,7 +100,7 @@ Row {
 
 	Button {
 		label:   "+"
-		onClick: props.OnStep()
+		onClick: props.OnStep
 	}
 }
 ```

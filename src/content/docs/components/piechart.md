@@ -100,8 +100,8 @@ store App {
 
 ```goi
 PieChart {
-	onSelect: store.App.onPick(event)
-	onHover:  store.App.onHover(event)
+	onSelect: store.App.onPick
+	onHover:  store.App.onHover
 }
 ```
 

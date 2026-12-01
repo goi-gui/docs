@@ -184,7 +184,7 @@ SVG {
 
 Button {
 	label:   "Pause"
-	onClick: spinner.pause()
+	onClick: spinner.pause
 }
 ```
 

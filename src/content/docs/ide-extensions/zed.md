@@ -32,7 +32,8 @@ in a string property is a setup or loop variable, not text, so a string literal
 needs quotes (`text: "Kaan"`). `parent.state.hover` reads another element's
 interaction state as a bool, and `focusable: true` puts any element in the Tab
 order so its children can follow `parent.state.focus`. A `store` block reads as
-Go fields, and an event property reads as a handler call.
+Go fields, an event property takes a handler value, and an inline `func(...)` body
+is highlighted as Go.
 
 ## Language server
 
@@ -44,8 +45,8 @@ it lives in an imported fragment. Completion knows:
 - the theme's colour roles and any `Window.SetCustomColor` name the app defines;
 - the `id`s the file declares, and their properties after `panel.`;
 - `store.App.` and `props.` declarations with their Go types;
-- handler calls valid for an event property, and the builtins `formatf`, `len`,
-  `cap`, `min`, `max`;
+- handler values and inline functions valid for an event property, and the
+  builtins `formatf`, `len`, `cap`, `min`, `max`;
 - the icon names the embedded Material Symbols font actually contains;
 - for a fragment instance, its props, the root properties it lets you override
   and the slots it fills;

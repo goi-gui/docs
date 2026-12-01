@@ -68,7 +68,7 @@ store App {
 
 Popover {
 	show:           store.App.sharing
-	onClickOutside: store.App.onDismiss()
+	onClickOutside: store.App.onDismiss
 
 	Button { label: "Share" }
 
@@ -106,7 +106,7 @@ Popover {
 
 	Button {
 		label:   "Menu"
-		onClick: menu.toggle()
+		onClick: menu.toggle
 	}
 
 	$popover {
@@ -118,7 +118,7 @@ Popover {
 
 Button {
 	label:   "Close menu"
-	onClick: menu.show(false)
+	onClick: func() { menu.show(false) }
 }
 ```
 

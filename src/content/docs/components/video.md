@@ -90,7 +90,7 @@ Video {
 Button {
 	label:   "Play"
 	leadingIcon:    play_arrow
-	onClick: clip.play()
+	onClick: clip.play
 }
 ```
 
@@ -148,11 +148,11 @@ Both the design and Go drive the player through the same six operations.
 | `windowed()` | go back to the video's own box |
 | `toggleFullscreen()` | flip between the two |
 
-From a design, a method is a handler call on the element's id:
+From a design, write the method inside an inline function on the element's id:
 
 ```goi
 Button {
-	onClick: clip.seek(12)
+	onClick: func() { clip.seek(12) }
 }
 ```
 

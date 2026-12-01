@@ -56,7 +56,7 @@ Audio {
 Button {
 	label:   "Play"
 	leadingIcon:    play_arrow
-	onClick: podcast.play()
+	onClick: podcast.play
 }
 ```
 
@@ -110,11 +110,11 @@ Both the design and Go drive the player through the same six operations.
 | `volume(0..1)` | set the volume |
 | `audioTrack(0)` | pick an audio stream, 0 being the first |
 
-From a design, a method is a handler call on the element's id:
+From a design, write the method inside an inline function on the element's id:
 
 ```goi
 Button {
-	onClick: clip.seek(12)
+	onClick: func() { clip.seek(12) }
 }
 ```
 

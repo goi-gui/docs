@@ -25,7 +25,7 @@ GestureDetector {
 }
 ```
 
-The events are handler calls, like every other event:
+The events take function values, like every other event:
 
 ```goi
 store App {
@@ -35,10 +35,10 @@ store App {
 }
 
 GestureDetector {
-	onDoubleTap: store.App.onFlip()
-	onLongPress: store.App.onHold()
-	onMouseEnter: store.App.onHover(true)
-	onMouseLeave: store.App.onHover(false)
+	onDoubleTap: store.App.onFlip
+	onLongPress: store.App.onHold
+	onMouseEnter: func() { store.App.onHover(true) }
+	onMouseLeave: func() { store.App.onHover(false) }
 	// …
 }
 ```

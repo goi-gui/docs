@@ -54,7 +54,7 @@ Window {
 
 				Button {
 					label:   "Back"
-					onClick: store.App.onClose()
+					onClick: store.App.onClose
 				}
 
 				Hero {
@@ -88,7 +88,7 @@ Window {
 
 				Button {
 					label:   "Details"
-					onClick: store.App.onOpen()
+					onClick: store.App.onOpen
 				}
 			}
 		}

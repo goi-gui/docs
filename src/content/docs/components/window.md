@@ -95,7 +95,7 @@ store App {
 Button {
 	label:   "Restore"
 	visible: window.maximized
-	onClick: store.App.Restore()
+	onClick: store.App.Restore
 }
 ```
 
@@ -157,13 +157,13 @@ click on whatever is underneath.
 An event can drive the window without a store handler:
 
 ```goi
-Button { label: "Close" onClick: window.close() }
-Button { label: "Minimize" onClick: window.minimize() }
-Button { label: "Maximize" onClick: window.maximize(true) }
-Button { label: "Restore" onClick: window.maximize(false) }
-Button { label: "Toggle" onClick: window.toggleMaximize() }
-Button { label: "Fullscreen" onClick: window.fullscreen(true) }
-Button { label: "Windowed" onClick: window.fullscreen(false) }
+Button { label: "Close" onClick: window.close }
+Button { label: "Minimize" onClick: window.minimize }
+Button { label: "Maximize" onClick: func() { window.maximize(true) } }
+Button { label: "Restore" onClick: func() { window.maximize(false) } }
+Button { label: "Toggle" onClick: window.toggleMaximize }
+Button { label: "Fullscreen" onClick: func() { window.fullscreen(true) } }
+Button { label: "Windowed" onClick: func() { window.fullscreen(false) } }
 ```
 
 The names are valid only in an event property (`onClick`, `onSubmit`, ...); the

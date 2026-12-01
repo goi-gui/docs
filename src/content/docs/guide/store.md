@@ -57,7 +57,7 @@ Window {
 			ListItem {
 				label:    ticket.Title
 				selected: ticket.Unread
-				onClick:  store.App.onOpen(ticket.ID)
+				onClick:  func() { store.App.onOpen(ticket.ID) }
 			}
 		}
 	}
@@ -163,10 +163,10 @@ go func() {
 
 ## Passing handlers
 
-`w.Store("App").SetHandler(name, fn)` registers the Go body a design's handler calls. A
-handler is declared with its parameter types. It can be called as a value in a
-property, condition or loop, and as the whole value of an event property when it
-returns nothing:
+`w.Store("App").SetHandler(name, fn)` registers the Go body a design's handler
+calls. A handler is declared with its parameter types. Setup code and a value
+position call it with parentheses; an event property takes it as a function
+value, without parentheses, when it returns nothing:
 
 ```goi
 store App {
@@ -178,12 +178,12 @@ Window {
 	Column {
 		Button {
 			label:   "+"
-			onClick: store.App.onInc()
+			onClick: store.App.onInc
 		}
 
 		ListItem {
 			label:   "42"
-			onClick: store.App.onOpen("42", 10)
+			onClick: func() { store.App.onOpen("42", 10) }
 		}
 	}
 }
@@ -203,13 +203,14 @@ A handler parameter may be a primitive, a slice, a map, a declared shape or a
 variadic parameter. The design value is converted the same way for an event and
 for a setup call; a design row becomes the declared Go shape.
 
-- The call's arguments are evaluated when the event fires, not every frame, so
-  `ticket.ID` is the row that exists at click time.
-- `event` is the event's own payload: `onToggle` passes a bool, `onChange` a
-  number, `onEdit` and `onSubmit` a string, `onSelect` an index. `onClick`
-  carries no scalar value.
+- An inline event body runs when the event fires, not every frame, and captures
+  the loop row around it, so `ticket.ID` is the row that exists at click time.
+- A scalar event is the inline function's parameter: `onToggle` passes a bool,
+  `onChange` a number, `onEdit` and `onSubmit` a string, `onSelect` an index.
+  `onClick` carries no payload, and `onScroll` passes `x`, `y`, `maxX`, `maxY`
+  and `byUser`.
 - A handler that returns a value can feed a property or a comparison, but an
-  event property needs one that returns nothing. `onClick: store.App.save()` is an
+  event property needs one that returns nothing. `onClick: store.App.save` is an
   event; `text: store.App.title()` and `if store.App.ready() { … }` are values.
 - A boolean position (an `if`, a `conditional` key, `visible`, `scroll`) needs a
   bool result. Any other result has to be compared first:

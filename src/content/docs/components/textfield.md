@@ -135,7 +135,7 @@ TextField {
 	$trailing {
 		IconButton {
 			icon:    visibility
-			onClick: password.setObscureText(false)
+			onClick: func() { password.setObscureText(false) }
 		}
 	}
 }
@@ -170,7 +170,7 @@ TextField {
 	$trailing {
 		IconButton {
 			icon:    close
-			onClick: query.clear()
+			onClick: query.clear
 		}
 	}
 }

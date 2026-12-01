@@ -153,17 +153,17 @@ Image {
 
 Button {
 	label:   "Play"
-	onClick: gif.play()
+	onClick: gif.play
 }
 
 Button {
 	label:   "Pause"
-	onClick: gif.pause()
+	onClick: gif.pause
 }
 
 Button {
 	label:   "Stop"
-	onClick: gif.stop()
+	onClick: gif.stop
 }
 ```
 

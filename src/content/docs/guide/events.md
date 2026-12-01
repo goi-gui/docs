@@ -4,10 +4,11 @@ sidebar:
   label: "Events"
 ---
 
-An event property is how a design tells Go that something happened. The design
-declares the handler in its `store` block and calls it; Go registers the body
-with `Store.SetHandler`. The same handlers are available as Go subscriptions on
-the node, so a component can be driven entirely from Go when that is simpler.
+An event property is how a design tells Go that something happened. Its value
+is a function, never a call: a store handler, a props callback, a setup
+function, or an inline Go function. Go registers the handler body with
+`Store.SetHandler`. The same handlers are available as Go subscriptions on the
+node, so a component can be driven entirely from Go when that is simpler.
 
 ```goi
 store App {
@@ -17,7 +18,9 @@ store App {
 Window {
 	Button {
 		label:   "Open"
-		onClick: store.App.OnOpen("42")
+		onClick: func() {
+			store.App.OnOpen("42")
+		}
 	}
 }
 ```
@@ -28,38 +31,64 @@ w.Bind(func(w *ui.Window) error {
 })
 ```
 
-## The handler call
+## A function value
 
-The value of an event property is always a handler call, and that handler must
-return nothing: a result belongs in a property, a comparison or a loop, not in
-an event. Its arguments are evaluated when the event fires; `event` is the
-event's own payload:
+The value of an event property is a function that returns nothing. A result
+belongs in a property, a comparison or a loop, not in an event:
 
 ```goi
 TextField {
-	onEdit:   store.App.onQuery(event)
-	onSubmit: store.App.onQuery(event)
+	onEdit:   store.App.onQuery
+	onSubmit: store.App.onQuery
 }
 ```
 
-A component page lists the events it emits. A file's [setup functions](/guide/setup/#events)
-can be called from an event too, without a store handler. A fragment can also
-declare a handler prop and call it, with the instance deciding which store
-handler that is:
+Drop the parentheses from a call: `onClick: store.App.onOpen` passes the
+handler, and `onClick: store.App.onOpen("42")` is a compile error. When the
+handler needs an argument the design supplies, or when it should drive a node
+or the window, write an inline Go function:
+
+```goi
+Button {
+	onClick: func() {
+		store.App.onOpen("42")
+	}
+}
+```
+
+An inline function captures the variables around it: loop variables, the
+fragment's `props`, the file's setup values and functions, and every store.
+Its parameters must match the event payload exactly, just like a named
+handler. A payload the body ignores is Go's `_`:
+
+```goi
+Checkbox {
+	onToggle: func(_ bool) {
+		store.App.refresh()
+	}
+}
+```
+
+A component page lists the events it emits. A file's
+[setup functions](/guide/setup/#events) can be passed as the value too. A
+fragment can declare a handler prop and pass it on; the instance decides which
+function it is:
 
 ```goi
 // Toolbar.goi
 props {
-	OnOpen func(id string)
+	onOpen func(id string)
 }
 
 Button {
 	label:   "Open"
-	onClick: props.OnOpen("42")
+	onClick: func() {
+		props.onOpen("42")
+	}
 }
 ```
 
-The instance passes the store handler as a prop:
+The instance passes a store handler, a setup function, or an inline function:
 
 ```goi
 // Main.goi
@@ -67,30 +96,47 @@ import Toolbar "./Toolbar.goi"
 
 Window {
 	Toolbar {
-		OnOpen: store.App.OnOpen
+		onOpen: store.App.onOpen
 	}
 }
 ```
+
+## Payload
+
+A scalar event gives the inline function one typed parameter. `onScroll` gives
+the offsets and whether the user moved them; a click carries no payload at all.
+
+| Event | Inline signature |
+|---|---|
+| `onClick`, `onClickOutside` | `func()` |
+| `onToggle` | `func(value bool)` |
+| `onChange`, `onSelect`, `onHover`, `onPlay`, `onPause`, `onEnd` | `func(value float64)` |
+| `onEdit`, `onSubmit`, `onCancel`, `onOK` | `func(value string)` |
+| `onScroll` | `func(x float64, y float64, maxX float64, maxY float64, byUser bool)` |
+| gestures | `func()` |
+
+A named handler follows the same rule. This is why a handler declared as
+`func(id string)` cannot be the value of `onClick`: the event passes nothing.
 
 ## The events
 
 | Design property | Go call | Emitted by |
 |---|---|---|
-| `onClick: store.App.Handler(...)` | `OnClick(func(ui.ClickEvent))` | every element; `ClickEvent` has `X`, `Y`, `Button` |
-| `onClickOutside: store.App.Handler(...)` | `OnClickOutside(func(ui.ClickEvent))` | every element; a primary press outside its subtree, on the press itself |
-| `onToggle: store.App.Handler(event)` | `OnToggle(func(bool))` | Checkbox, RadioButton, Switch, Chip |
-| `onChange: store.App.Handler(event)` | `OnChangeValue(func(float64))` | Slider |
-| `onEdit: store.App.Handler(event)` | `OnEdit(func(string))` | TextField, SearchBar (every keystroke); ColorPicker (every change) |
-| `onSubmit: store.App.Handler(event)` | `OnSubmit(func(string))` | TextField, SearchBar (Enter); DatePicker, TimePicker, ColorPicker (the picked value) |
-| `onSelect: store.App.Handler(event)` | `OnSelect(func(int))` | Tabs, NavigationBar, NavigationRail, List, Menu, Table, SegmentedButton, Carousel, and every chart (the slice or point) |
-| `onHover: store.App.Handler(event)` | `OnHoverPoint(func(int))` | charts: the point under the pointer, -1 when it leaves |
-| `onPlay: store.App.Handler(event)` | `OnPlay(func(float64))` | Audio, Video (payload: position in seconds) |
-| `onPause: store.App.Handler(event)` | `OnPause(func(float64))` | Audio, Video |
-| `onEnd: store.App.Handler(event)` | `OnEnd(func(float64))` | Audio, Video |
-| `onCancel: store.App.Handler(event)` | `OnCancel(func(string))` | TimePicker, ColorPicker |
-| `onOK: store.App.Handler(event)` | `OnOK(func(string))` | TimePicker, ColorPicker |
-| `onDoubleTap: store.App.Handler()` | `OnDoubleTap(func(ui.ClickEvent))` | GestureDetector |
-| `onLongPress: store.App.Handler()` | `OnLongPress(func(ui.ClickEvent))` | GestureDetector |
+| `onClick: func() { store.App.Handler(...) }` | `OnClick(func(ui.ClickEvent))` | every element; the Go event has `X`, `Y`, `Button`; the design payload is empty |
+| `onClickOutside: func() { store.App.Handler(...) }` | `OnClickOutside(func(ui.ClickEvent))` | every element; a primary press outside its subtree, on the press itself |
+| `onToggle: store.App.Handler` | `OnToggle(func(bool))` | Checkbox, RadioButton, Switch, Chip |
+| `onChange: store.App.Handler` | `OnChangeValue(func(float64))` | Slider |
+| `onEdit: store.App.Handler` | `OnEdit(func(string))` | TextField, SearchBar (every keystroke); ColorPicker (every change) |
+| `onSubmit: store.App.Handler` | `OnSubmit(func(string))` | TextField, SearchBar (Enter); DatePicker, TimePicker, ColorPicker (the picked value) |
+| `onSelect: store.App.Handler` | `OnSelect(func(int))` | Tabs, NavigationBar, NavigationRail, List, Menu, Table, SegmentedButton, Carousel, and every chart (the slice or point) |
+| `onHover: store.App.Handler` | `OnHoverPoint(func(int))` | charts: the point under the pointer, -1 when it leaves |
+| `onPlay: store.App.Handler` | `OnPlay(func(float64))` | Audio, Video (payload: position in seconds) |
+| `onPause: store.App.Handler` | `OnPause(func(float64))` | Audio, Video |
+| `onEnd: store.App.Handler` | `OnEnd(func(float64))` | Audio, Video |
+| `onCancel: store.App.Handler` | `OnCancel(func(string))` | TimePicker, ColorPicker |
+| `onOK: store.App.Handler` | `OnOK(func(string))` | TimePicker, ColorPicker |
+| `onDoubleTap: store.App.Handler` | `OnDoubleTap(func(ui.ClickEvent))` | GestureDetector |
+| `onLongPress: store.App.Handler` | `OnLongPress(func(ui.ClickEvent))` | GestureDetector |
 | `onPanStart`, `onPanUpdate`, `onPanEnd` | `OnPanStart/Update/End(func(ui.PanEvent))` | GestureDetector |
 | `onMouseEnter`, `onMouseMove`, `onMouseLeave` | `OnMouseEnter/Move/Leave(func(ui.MouseEvent))` | GestureDetector: the pointer entering, moving over, or leaving its box |
 | `onScroll`, `onScrollToEnd`, `onScrollToStart` | `OnScroll(func(ui.ScrollEvent))`, `OnScrollToEnd(func())`, `OnScrollToStart(func())` | any element with `scroll: true`; see [Scrolling](/guide/scrolling/#scroll-events) |
