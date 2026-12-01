@@ -5,26 +5,26 @@ sidebar:
 ---
 
 An event property is how a design tells Go that something happened. The design
-declares the handler in its `bridge` block and calls it; Go registers the body
-with `ui.SetHandler`. The same handlers are available as Go subscriptions on
+declares the handler in its `store` block and calls it; Go registers the body
+with `Store.SetHandler`. The same handlers are available as Go subscriptions on
 the node, so a component can be driven entirely from Go when that is simpler.
 
 ```goi
-bridge {
+store App {
 	OnOpen func(id string)
 }
 
 Window {
 	Button {
 		label:   "Open"
-		onClick: bridge.OnOpen("42")
+		onClick: store.App.OnOpen("42")
 	}
 }
 ```
 
 ```go
 w.Bind(func(w *ui.Window) error {
-	return ui.SetHandler(w, "OnOpen", func(id string) { open(id) })
+	return w.Store("App").SetHandler("OnOpen", func(id string) { open(id) })
 })
 ```
 
@@ -37,14 +37,14 @@ event's own payload:
 
 ```goi
 TextField {
-	onEdit:   bridge.onQuery(event)
-	onSubmit: bridge.onQuery(event)
+	onEdit:   store.App.onQuery(event)
+	onSubmit: store.App.onQuery(event)
 }
 ```
 
 A component page lists the events it emits. A file's [setup functions](/guide/setup/#events)
-can be called from an event too, without a bridge handler. A fragment can also
-declare a handler prop and call it, with the instance deciding which bridge
+can be called from an event too, without a store handler. A fragment can also
+declare a handler prop and call it, with the instance deciding which store
 handler that is:
 
 ```goi
@@ -59,7 +59,7 @@ Button {
 }
 ```
 
-The instance passes the bridge handler as a prop:
+The instance passes the store handler as a prop:
 
 ```goi
 // Main.goi
@@ -67,7 +67,7 @@ import Toolbar "./Toolbar.goi"
 
 Window {
 	Toolbar {
-		OnOpen: bridge.OnOpen
+		OnOpen: store.App.OnOpen
 	}
 }
 ```
@@ -76,21 +76,21 @@ Window {
 
 | Design property | Go call | Emitted by |
 |---|---|---|
-| `onClick: bridge.Handler(...)` | `OnClick(func(ui.ClickEvent))` | every element; `ClickEvent` has `X`, `Y`, `Button` |
-| `onClickOutside: bridge.Handler(...)` | `OnClickOutside(func(ui.ClickEvent))` | every element; a primary press outside its subtree, on the press itself |
-| `onToggle: bridge.Handler(event)` | `OnToggle(func(bool))` | Checkbox, RadioButton, Switch, Chip |
-| `onChange: bridge.Handler(event)` | `OnChangeValue(func(float64))` | Slider |
-| `onEdit: bridge.Handler(event)` | `OnEdit(func(string))` | TextField, SearchBar (every keystroke); ColorPicker (every change) |
-| `onSubmit: bridge.Handler(event)` | `OnSubmit(func(string))` | TextField, SearchBar (Enter); DatePicker, TimePicker, ColorPicker (the picked value) |
-| `onSelect: bridge.Handler(event)` | `OnSelect(func(int))` | Tabs, NavigationBar, NavigationRail, List, Menu, Table, SegmentedButton, Carousel, and every chart (the slice or point) |
-| `onHover: bridge.Handler(event)` | `OnHoverPoint(func(int))` | charts: the point under the pointer, -1 when it leaves |
-| `onPlay: bridge.Handler(event)` | `OnPlay(func(float64))` | Audio, Video (payload: position in seconds) |
-| `onPause: bridge.Handler(event)` | `OnPause(func(float64))` | Audio, Video |
-| `onEnd: bridge.Handler(event)` | `OnEnd(func(float64))` | Audio, Video |
-| `onCancel: bridge.Handler(event)` | `OnCancel(func(string))` | TimePicker, ColorPicker |
-| `onOK: bridge.Handler(event)` | `OnOK(func(string))` | TimePicker, ColorPicker |
-| `onDoubleTap: bridge.Handler()` | `OnDoubleTap(func(ui.ClickEvent))` | GestureDetector |
-| `onLongPress: bridge.Handler()` | `OnLongPress(func(ui.ClickEvent))` | GestureDetector |
+| `onClick: store.App.Handler(...)` | `OnClick(func(ui.ClickEvent))` | every element; `ClickEvent` has `X`, `Y`, `Button` |
+| `onClickOutside: store.App.Handler(...)` | `OnClickOutside(func(ui.ClickEvent))` | every element; a primary press outside its subtree, on the press itself |
+| `onToggle: store.App.Handler(event)` | `OnToggle(func(bool))` | Checkbox, RadioButton, Switch, Chip |
+| `onChange: store.App.Handler(event)` | `OnChangeValue(func(float64))` | Slider |
+| `onEdit: store.App.Handler(event)` | `OnEdit(func(string))` | TextField, SearchBar (every keystroke); ColorPicker (every change) |
+| `onSubmit: store.App.Handler(event)` | `OnSubmit(func(string))` | TextField, SearchBar (Enter); DatePicker, TimePicker, ColorPicker (the picked value) |
+| `onSelect: store.App.Handler(event)` | `OnSelect(func(int))` | Tabs, NavigationBar, NavigationRail, List, Menu, Table, SegmentedButton, Carousel, and every chart (the slice or point) |
+| `onHover: store.App.Handler(event)` | `OnHoverPoint(func(int))` | charts: the point under the pointer, -1 when it leaves |
+| `onPlay: store.App.Handler(event)` | `OnPlay(func(float64))` | Audio, Video (payload: position in seconds) |
+| `onPause: store.App.Handler(event)` | `OnPause(func(float64))` | Audio, Video |
+| `onEnd: store.App.Handler(event)` | `OnEnd(func(float64))` | Audio, Video |
+| `onCancel: store.App.Handler(event)` | `OnCancel(func(string))` | TimePicker, ColorPicker |
+| `onOK: store.App.Handler(event)` | `OnOK(func(string))` | TimePicker, ColorPicker |
+| `onDoubleTap: store.App.Handler()` | `OnDoubleTap(func(ui.ClickEvent))` | GestureDetector |
+| `onLongPress: store.App.Handler()` | `OnLongPress(func(ui.ClickEvent))` | GestureDetector |
 | `onPanStart`, `onPanUpdate`, `onPanEnd` | `OnPanStart/Update/End(func(ui.PanEvent))` | GestureDetector |
 | `onMouseEnter`, `onMouseMove`, `onMouseLeave` | `OnMouseEnter/Move/Leave(func(ui.MouseEvent))` | GestureDetector: the pointer entering, moving over, or leaving its box |
 | `onScroll`, `onScrollToEnd`, `onScrollToStart` | `OnScroll(func(ui.ScrollEvent))`, `OnScrollToEnd(func())`, `OnScrollToStart(func())` | any element with `scroll: true`; see [Scrolling](/guide/scrolling/#scroll-events) |
@@ -128,15 +128,15 @@ field := w.MustByID[*ui.TextField]("query")
 field.OnEdit(func(text string) { filter(text) })
 ```
 
-`SetHandler` returns an error when the bridge declaration and the Go function
+`SetHandler` returns an error when the store declaration and the Go function
 disagree about the parameters, which catches a typo in a handler name at load
-time rather than at the first click. See [Bridge](/guide/bridge/#passing-handlers)
+time rather than at the first click. See [Store](/guide/store/#passing-handlers)
 for the declaration rules.
 
 ## Values that change
 
 An event is for a thing that happened once. A value that changes belongs in
 `SetData`, a property or a `state` block; the next frame reads it. A loop that
-rebuilds rows should use `ui.SetData` rather than an event per row, and
-`ui.OnEach` when a row needs a Go handler. See [Bridge](/guide/bridge/) and
+rebuilds rows should use `Store.SetData` rather than an event per row, and
+`ui.OnEachStore` when a row needs a Go handler. See [Store](/guide/store/) and
 [State](/guide/states/).

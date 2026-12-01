@@ -39,7 +39,7 @@ any other update that hides one Hero and shows another with the same tag in the
 next frame. That change starts the flight.
 
 ```goi
-bridge {
+store App {
 	detail  bool
 	onOpen  func()
 	onClose func()
@@ -47,14 +47,14 @@ bridge {
 
 Window {
 	Stack {
-		if bridge.detail {
+		if store.App.detail {
 			Column {
 				padding: 24
 				spacing: 16
 
 				Button {
 					label:   "Back"
-					onClick: bridge.onClose()
+					onClick: store.App.onClose()
 				}
 
 				Hero {
@@ -88,7 +88,7 @@ Window {
 
 				Button {
 					label:   "Details"
-					onClick: bridge.onOpen()
+					onClick: store.App.onOpen()
 				}
 			}
 		}

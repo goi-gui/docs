@@ -75,13 +75,13 @@ The state members are reported by the platform, so they follow the user's own
 actions, not only what the design asked for:
 
 ```goi
-bridge {
+store App {
 	ToggleMaximize func()
 }
 
 Button {
 	label:   window.maximized ? "Restore" : "Maximize"
-	onClick: bridge.ToggleMaximize()
+	onClick: store.App.ToggleMaximize()
 }
 ```
 
@@ -115,8 +115,7 @@ covered on their own pages; this table is just where they fit:
 
 | Name | Supplied by | Page |
 |---|---|---|
-| `bridge.Name` | `ui.SetData` and `ui.SetHandler`, read from the `bridge` block | [Bridge](/guide/bridge/) |
-| `data.Name` | the original spelling of `bridge`; both read the same values | [Bridge](/guide/bridge/) |
+| `store.App.Name` | `Store.SetData` and `Store.SetHandler`, read from the `store` block | [Store](/guide/store/) |
 | `props.Name` | the instance of a fragment, read from the fragment's `props` block | [Fragments](/guide/fragments/) |
 | `event` | an event property's payload, only inside a handler call | [Events](#event) |
 | `id.prop` | another element's property, by the `id` it declares | [Ids and instances](/guide/fragments/#ids-and-instances) |
@@ -128,7 +127,7 @@ fired. It is only valid as an argument of a handler call, and only where the
 event actually carries something.
 
 ```goi
-bridge {
+store App {
 	onToggle func(on bool)
 	onVolume func(level float64)
 }
@@ -137,12 +136,12 @@ Window {
 	Column {
 		Switch {
 			label:    "Follow the desktop"
-			onToggle: bridge.onToggle(event) // event is a bool here
+			onToggle: store.App.onToggle(event) // event is a bool here
 		}
 
 		Slider {
 			value:    0.4
-			onChange: bridge.onVolume(event) // event is a number here
+			onChange: store.App.onVolume(event) // event is a number here
 		}
 	}
 }
@@ -196,7 +195,7 @@ From Go the same edge is `ui.Parent[T](node)` or `node.Parent()`; see
 
 ## Rules that apply to all of them
 
-- A reserved name cannot be declared in `bridge`, so `bridge { app string }` is
+- A reserved name cannot be declared in `store`, so `store App { app string }` is
   an error.
 - An unknown member is an error with a suggestion: `app.drak` points at
   `app.dark`, and `window.widht` at `window.width`.

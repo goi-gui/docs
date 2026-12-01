@@ -72,12 +72,12 @@ Hovering picks the nearest corner and shows a tooltip; clicking fires `onSelect`
 with the category's index:
 
 ```goi
-bridge {
+store App {
 	onPick func(index int)
 }
 
 RadarChart {
-	onSelect: bridge.onPick(event)
+	onSelect: store.App.onPick(event)
 }
 ```
 

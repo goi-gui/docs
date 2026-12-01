@@ -3,16 +3,16 @@ title: "Transitions"
 ---
 
 `transition` animates a property when its value changes. The value can come from
-an expression, a conditional, a bridge field or a Go setter; the transition only
+an expression, a conditional, a store field or a Go setter; the transition only
 says how the property travels from the current value to the new one.
 
 ```goi
 Rectangle {
-	width:      bridge.isCollapsed ? 200 : 500
-	height:     bridge.isCollapsed ? 80 : 260
+	width:      store.App.isCollapsed ? 200 : 500
+	height:     store.App.isCollapsed ? 80 : 260
 	background: conditional {
-		!bridge.isCollapsed: theme.primaryContainer
-		bridge.isCollapsed: theme.surfaceContainer
+		!store.App.isCollapsed: theme.primaryContainer
+		store.App.isCollapsed: theme.surfaceContainer
 	}
 	transition: size 300ms, background 200ms
 }
@@ -57,12 +57,12 @@ Each entry is `<property> <duration> [timing-function] [delay]`:
 
 ```goi
 Column {
-	opacity:     bridge.visible ? 1 : 0
+	opacity:     store.App.visible ? 1 : 0
 	transition: opacity 250ms ease-in
 }
 
 Rectangle {
-	width:      bridge.wide ? 480 : 240
+	width:      store.App.wide ? 480 : 240
 	transition: width 400ms linear 100ms
 }
 ```
@@ -88,7 +88,7 @@ paint-only properties such as opacity or translate are cheaper.
 ## A complete example
 
 ```goi
-bridge {
+store App {
 	open    bool
 	onToggle func()
 }
@@ -99,18 +99,18 @@ Window {
 		spacing: 16
 
 		Button {
-			label:   bridge.open ? "Collapse" : "Expand"
-			onClick: bridge.onToggle()
+			label:   store.App.open ? "Collapse" : "Expand"
+			onClick: store.App.onToggle()
 		}
 
 		Column {
 			width:      320
-			height:     bridge.open ? 220 : 80
+			height:     store.App.open ? 220 : 80
 			padding:    20
 			radius:     16
 			background: conditional {
-				bridge.open: theme.primaryContainer
-				!bridge.open: theme.surfaceContainer
+				store.App.open: theme.primaryContainer
+				!store.App.open: theme.surfaceContainer
 			}
 			transition: size 300ms ease-out, background 200ms
 
@@ -129,10 +129,10 @@ The Go side only flips the value; the design owns the motion:
 open := false
 
 win.Bind(func(w *ui.Window) error {
-	ui.SetData(w, "open", open)
-	ui.SetHandler(w, "onToggle", func() {
+	w.Store("App").SetData("open", open)
+	w.Store("App").SetHandler("onToggle", func() {
 		open = !open
-		ui.SetData(w, "open", open)
+		w.Store("App").SetData("open", open)
 	})
 	return nil
 })

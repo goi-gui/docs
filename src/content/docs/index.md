@@ -20,7 +20,7 @@ expressive colour, type, shape and motion, with light and dark schemes.
 ```goi
 // assets/ui/Main.goi
 
-bridge {
+store App {
 	Count   int
 	onInc   func()
 	onDec   func()
@@ -47,25 +47,25 @@ Window {
 
 			Button {
 				label:    "-"
-				onClick:  bridge.onDec()
-				disabled: bridge.Count == 0
+				onClick:  store.App.onDec()
+				disabled: store.App.Count == 0
 			}
 
 			Text {
-				text: formatf("%02d", bridge.Count)
+				text: formatf("%02d", store.App.Count)
 				role: displayLarge
 			}
 
 			Button {
 				label:   "+"
-				onClick: bridge.onInc()
+				onClick: store.App.onInc()
 			}
 		}
 
 		IconButton {
 			icon:     refresh
-			onClick:  bridge.onReset()
-			disabled: bridge.Count == 0
+			onClick:  store.App.onReset()
+			disabled: store.App.Count == 0
 		}
 	}
 }
@@ -79,18 +79,18 @@ win, _ := app.LoadWindow("ui/Main.goi")
 count := 0
 
 win.Bind(func(w *ui.Window) error {
-	ui.SetData(w, "Count", count)
-	ui.SetHandler(w, "onInc", func() {
+	w.Store("App").SetData("Count", count)
+	w.Store("App").SetHandler("onInc", func() {
 		count++
-		ui.SetData(w, "Count", count)
+		w.Store("App").SetData("Count", count)
 	})
-	ui.SetHandler(w, "onDec", func() {
+	w.Store("App").SetHandler("onDec", func() {
 		count--
-		ui.SetData(w, "Count", count)
+		w.Store("App").SetData("Count", count)
 	})
-	ui.SetHandler(w, "onReset", func() {
+	w.Store("App").SetHandler("onReset", func() {
 		count = 0
-		ui.SetData(w, "Count", count)
+		w.Store("App").SetData("Count", count)
 	})
 	return nil
 })
@@ -98,7 +98,7 @@ win.Bind(func(w *ui.Window) error {
 app.Run()
 ```
 
-`SetData` feeds `bridge.Count`; `SetHandler` supplies the body a bridge call
+`SetData` feeds `store.App.Count`; `SetHandler` supplies the body a store call
 runs. The label follows the value without a manual repaint.
 
 ## Install
@@ -169,7 +169,7 @@ another target; the release tags come from `buildFlags`. See
   [states](/guide/states/) — a property per condition, window width or
   interaction state, nested together.
 - [Loops](/guide/loops/) — repeating elements from a list.
-- [Bridge](/guide/bridge/) — passing values and handlers from Go.
+- [Store](/guide/store/) — passing values and handlers from Go.
 - [Events](/guide/events/) — the handler properties and their Go subscriptions.
 - [Async work](/guide/async/) — updating the UI from a goroutine with `App.Post`.
 - [Finding elements](/guide/finding-elements/) — `ByID`, `MustByID` and

@@ -6,7 +6,7 @@ title: "Loops"
 list, a map or a number; behaviour stays in Go.
 
 ```goi
-bridge {
+store App {
 	users   []user
 	Tickets []Ticket
 	Groups  []group
@@ -37,7 +37,7 @@ type row struct {
 ```goi
 Window {
 	Column {
-		for i, user := range bridge.users {
+		for i, user := range store.App.users {
 			Row {
 				Text {
 					text: formatf("%d. %s", i + 1, user.FullName)
@@ -49,22 +49,22 @@ Window {
 ```
 
 ```go
-ui.SetData(w, "users", users) // any slice of structs
+w.Store("App").SetData("users", users) // any slice of structs
 ```
 
 ## The range forms
 
 | Form | Gives |
 |---|---|
-| `for i, row := range bridge.rows` | index and element |
-| `for _, row := range bridge.rows` | element only |
-| `for i := range bridge.rows` | index only (a single name binds the key) |
-| `for range bridge.rows` | neither |
-| `for k, v := range bridge.counts` | key and value of a map, in sorted key order |
+| `for i, row := range store.App.rows` | index and element |
+| `for _, row := range store.App.rows` | element only |
+| `for i := range store.App.rows` | index only (a single name binds the key) |
+| `for range store.App.rows` | neither |
+| `for k, v := range store.App.counts` | key and value of a map, in sorted key order |
 | `for i := range 5` | counts from zero to four |
 | `for range 5` | counts, without the index |
-| `for i := range len(bridge.rows)` | counts to the list's length |
-| `for i := range bridge.count` | counts to a number from Go |
+| `for i := range len(store.App.rows)` | counts to the list's length |
+| `for i := range store.App.count` | counts to a number from Go |
 
 `_` ignores one name, exactly as in Go. A map is walked in sorted key order, so a
 frame is stable.
@@ -76,12 +76,12 @@ The body is a list of members, so it can hold any element, a nested `for`, an
 
 ```goi
 Column {
-	for _, ticket := range bridge.Tickets {
+	for _, ticket := range store.App.Tickets {
 		if ticket.Unread {
 			ListItem {
 				label:    ticket.Title
 				selected: true
-				onClick:  bridge.onOpen(ticket.ID)
+				onClick:  store.App.onOpen(ticket.ID)
 			}
 		}
 	}
@@ -95,18 +95,18 @@ server checks every field against the declared row type.
 ## Rebuilding
 
 A list variable rebuilds only the loops that walk it, and only when it is set
-with `ui.SetData`. Everything else keeps its nodes:
+with `Store.SetData`. Everything else keeps its nodes:
 
 ```go
-ui.SetData(w, "Tickets", fetched) // the rows are rebuilt now
-ui.SetData(w, "Count", len(fetched)) // this only re-reads a number
+w.Store("App").SetData("Tickets", fetched) // the rows are rebuilt now
+w.Store("App").SetData("Count", len(fetched)) // this only re-reads a number
 ```
 
 Row ids are not registered, because every row would otherwise collide. Reach a
-part of a row with `ui.Descendant` — or hook each row with `ui.OnEach`:
+part of a row with `ui.Descendant` — or hook each row with `ui.OnEachStore`:
 
 ```go
-ui.OnEach[*ui.ListItem](w, "Tickets", func(row *ui.ListItem, t Ticket) {
+ui.OnEachStore[*ui.ListItem](w.Store("App"), "Tickets", func(row *ui.ListItem, t Ticket) {
 	row.OnClick(func(ui.ClickEvent) { open(t.ID) })
 })
 ```
@@ -120,7 +120,7 @@ A loop inside a loop sees both sets of variables, and the inner loop is rebuilt
 when its own list is set:
 
 ```goi
-for _, group := range bridge.Groups {
+for _, group := range store.App.Groups {
 	Column {
 		Text {
 			text: group.Title

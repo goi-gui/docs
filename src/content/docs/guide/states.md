@@ -50,7 +50,7 @@ of its area, so hovering a label inside a `Column` also hovers the `Column`.
 ## Reading state from another element
 
 `state.` reads the same keys as a bool, so a child can follow its container
-without a bridge variable:
+without a store variable:
 
 ```goi
 Column {
@@ -202,14 +202,14 @@ Switch {
 
 `state`, [`responsive`](/syntax/#responsive-values) and
 [`conditional`](/syntax/#conditional-values) nest in any order. A value can
-follow the window width, a bridge value and the pointer at once:
+follow the window width, a store value and the pointer at once:
 
 ```goi
 Column {
 	background: responsive {
 		base: theme.surface
 		sm: conditional {
-			bridge.selected: state {
+			store.App.selected: state {
 				default: theme.primaryContainer
 				hover:   theme.primary
 			}

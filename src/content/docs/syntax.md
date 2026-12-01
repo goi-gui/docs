@@ -133,20 +133,20 @@ Window {
   has to guard for a missing value.
 - The type is written the way Go writes it: a primitive, a slice (`[]Ticket`), a
   map (`map[string]int`), a handler (`func(id string)`) or a declared `type`.
-- A slice prop is walked like a bridge list: `for i, row := range props.Rows`.
-  The instance passes a bridge list — `List { Rows: bridge.Tickets }` — whose
+- A slice prop is walked like a store list: `for i, row := range props.Rows`.
+  The instance passes a store list — `List { Rows: store.App.Tickets }` — whose
   type must match the declaration.
-- A handler prop is called like a bridge handler: `onClick:
+- A handler prop is called like a store handler: `onClick:
   props.OnOpen(row.ID)`. The instance passes a handler — `Row { OnOpen:
-  bridge.OnOpen }` — and `event` is not available inside the fragment, because
+  store.App.OnOpen }` — and `event` is not available inside the fragment, because
   the fragment decides what it passes.
 - The language server completes a call site: inside `Counter { … }` it offers the
   props that fragment declares (with their Go types), the properties its root
   lets the instance override, and the slots it fills; the value after a prop
   completes like the declared type. Hover explains both the alias and the prop.
-- A fragment can take a value and a handler from the same bridge in one call:
-  `Count: bridge.Step OnStep: bridge.onStep`. The fragment shows the value and
-  calls the handler, and never mentions `bridge` itself; see
+- A fragment can take a value and a handler from the same store in one call:
+  `Count: store.App.Step OnStep: store.App.onStep`. The fragment shows the value and
+  calls the handler, and never mentions `store` itself; see
   `Counter.goi` in the examples module.
 - An instance property whose name is a prop sets that prop. Any other property
   is applied to the fragment root, replacing the fragment's own value of the same
@@ -175,13 +175,13 @@ how ids are scoped to an instance.
 
 ### Loops
 
-`for _, item := range bridge.Items` repeats elements. See [Loops](/guide/loops/).
+`for _, item := range store.App.Items` repeats elements. See [Loops](/guide/loops/).
 
 ### Declarations: values and handlers
 
-A design declares its `bridge` values, handlers and `type` rows before the root
+A design declares its `store` values, handlers and `type` rows before the root
 element. A shape reads like Go, with the keyword and the name before the body:
-`type Ticket struct { … }`. [Bridge](/guide/bridge/) covers the declarations,
+`type Ticket struct { … }`. [Store](/guide/store/) covers the declarations,
 `SetData`, `SetHandler` and the type table.
 
 ## Setup
@@ -189,8 +189,8 @@ element. A shape reads like Go, with the keyword and the name before the body:
 A file may declare a `setup` block before its root element. The body is Go
 source, and its names are visible only to the elements written in that same
 file, and each fragment instance gets its own copy of the state. It is meant
-for helpers and small local actions, not app logic; it can read `bridge.`
-values and call bridge handlers:
+for helpers and small local actions, not app logic; it can read `store.App.`
+values and call store handlers:
 
 ```goi
 setup {
@@ -213,11 +213,11 @@ The [Setup guide](/guide/setup/) covers scope, hot reload and the interpreter.
 ## Grammar
 
 ```text
-File      = { Import | Props | Bridge | Shape | Setup } Element EOF
+File      = { Import | Props | Store | Shape | Setup } Element EOF
 Setup     = "setup" "{" GoSource "}"
 Import    = "import" Ident String [";"]
 Props     = "props" "{" { Decl } "}"
-Bridge    = ("bridge" | "data") "{" { Decl } "}"
+Store    = ("store" | "data") "{" { Decl } "}"
 Shape     = "type" Ident "struct" "{" { Decl } "}"
 Decl      = Ident Type [";"]
           | Ident "(" [ Ident Type { "," Ident Type } ] ")" [Type] [";"]
@@ -236,7 +236,7 @@ Switch    = "switch" Value "{" { "case" Value { "," Value } ":" { Member } }
 Property  = Ident ":" ( Value | EventHandler ) [";"]
 Shadow    = "none" | ShadowLayer { "," ShadowLayer }
 ShadowLayer = Number Number [ Number [ Number ] ] [ Color | Ident ] [ "inset" ]
-EventHandler = Ident ":" ("bridge" | "data" | "props") "." Ident
+EventHandler = Ident ":" ("store" | "data" | "props") "." Ident
                "(" [ Value { "," Value } ] ")"
 Value     = String | Number | Bool | Color | Ident | Map | Call | Expression
 Call      = "formatf" "(" Value { "," Value } ")"
@@ -264,7 +264,7 @@ juxtaposed tokens rather than one literal. A declared type is
 declaration. A setup or handler call can feed a property, a condition or a range, and an
 event property's call must return nothing. A function call appears either as an
 event property's whole value
-(the bridge handler) or as the `formatf` builtin inside a `Value`.
+(the store handler) or as the `formatf` builtin inside a `Value`.
 
 ## Literals
 
@@ -288,7 +288,7 @@ event property's whole value
 | `2`, `50%`, `2 0.5`, `200% 50% 200%` | scale | the `scale` property only: CSS form, see [Scale](#scale) |
 | `2 2 5 #000000 inset` | shadow | the `shadow` property only: CSS form, a colour variable as `theme.<role>` or `customColor.<name>`; `none` clears it, see [Shadows](/guide/shadows/) |
 | `responsive { base: 8 md: 16 }` | modifier | responsive value, one entry per breakpoint; see [Responsive values](#responsive-values) |
-| `conditional { bridge.isWide: 20 default: 10 }` | modifier | first true condition picks the value, `default` is the fallback; see [Conditional values](#conditional-values) |
+| `conditional { store.App.isWide: 20 default: 10 }` | modifier | first true condition picks the value, `default` is the fallback; see [Conditional values](#conditional-values) |
 | `state { default: red hover: blue }` | modifier | one value per interaction state; see [State values](#state-values) |
 | `[1, 2, 3]`, `["Jan", "Feb"]` | list | a property whose value is a list, such as a chart's `categories`, `values` or `colors`; a trailing comma is allowed, see [Lists](#lists) |
 
@@ -376,17 +376,17 @@ one slice's colour, can come from Go while the rest stays in the file:
 
 ```goi
 PieChart {
-	categories: [bridge.firstLabel, "Search", "Social"]
+	categories: [store.App.firstLabel, "Search", "Social"]
 
 	ChartSeries {
-		values: [bridge.direct, 27, 18]
+		values: [store.App.direct, 27, 18]
 		colors: [theme.primary, theme.tertiary, customColor.accent]
 	}
 }
 ```
 
-`bridge.` names a value the app set with `ui.SetData`, `app.` and `window.` are
-the usual globals, and a conditional (`bridge.wide ? 40 : 12`) works too. A list
+`store.App.` names a value the app set with `Store.SetData`, `app.` and `window.` are
+the usual globals, and a conditional (`store.App.wide ? 40 : 12`) works too. A list
 with one of those is re-read every frame, and the chart rebuilds its data when a
 resolved value changed; a list of plain literals is written once.
 
@@ -561,7 +561,7 @@ separate package. Containers take children; the rest are leaves:
 with its `Geom`, `Point` and `Path` overlays, `Table` with its `TableColumn`,
 `TableRow` and `TableCell` children, and the seven charts (`LineChart`,
 `AreaChart`, `BarChart`, `PieChart`, `ScatterChart`, `RadarChart`,
-`GaugeChart`), whose `ChartSeries` children carry their data.
+`GaugeChart`), whose `ChartSeries` children carry their store.App.
 
 They share one vocabulary: `label`, `supporting`, `text`, `placeholder`,
 `leadingIcon`, `trailingIcon` (icon names are Material Symbols ligatures such as
@@ -799,9 +799,9 @@ property that starts at
 and a negative number is a real value there. A size (`width`, `height`, `size`)
 and the min/max limits accept `nil` too, returning them to auto, 0 or no limit;
 `-1` still means the same for them. A reference may also walk a shape
-a bridge variable or a prop holds: `bridge.device.Name` and `props.device.Name`,
-with a list field ranged like any other bridge list. One entry of a string-keyed map or a list is read
-with brackets: `bridge.temps[k]` inside a loop, or `bridge.names["host"]`; a
+a store variable or a prop holds: `store.App.device.Name` and `props.device.Name`,
+with a list field ranged like any other store list. One entry of a string-keyed map or a list is read
+with brackets: `store.App.temps[k]` inside a loop, or `store.App.names["host"]`; a
 missing key or an index out of range leaves the property at its previous value. Operators are `+ - * / %`, comparisons `== != < <= > >=`, `&& ||
 !`, a conditional `cond ? a : b` and parentheses, with the usual precedence.
 `%` is modulo between two values, so `if i % 2 == 0` works. A percentage is a
@@ -811,8 +811,8 @@ Percentages resolve for `width`, `height` and `size` against the parent's
 space, and for `opacity` against the 0..1 range. `size: 50%` follows the
 parent's width on the horizontal axis and its height on the vertical one.
 
-`+` adds two numbers and joins anything else as text, so `bridge.Price *
-float64(bridge.Count)` is arithmetic while `"n: " + bridge.Count` is a string.
+`+` adds two numbers and joins anything else as text, so `store.App.Price *
+float64(store.App.Count)` is arithmetic while `"n: " + store.App.Count` is a string.
 `-`, `*`, `/` and `%` are numeric only. A type mismatch, division or modulo by
 zero, or a reference cycle leaves the property at its previous value instead of
 failing the frame.
@@ -823,11 +823,11 @@ failing the frame.
 
 ```goi
 Rectangle {
-	width:       bridge.isCollapsed ? 200 : 500
-	height:      bridge.isCollapsed ? 150 : 400
+	width:       store.App.isCollapsed ? 200 : 500
+	height:      store.App.isCollapsed ? 150 : 400
 	background:  conditional {
-		bridge.isCollapsed: #411f89ff
-		!bridge.isCollapsed: #ff0000ff
+		store.App.isCollapsed: #411f89ff
+		!store.App.isCollapsed: #ff0000ff
 	}
 	transition: width 500ms, height 500ms, background 1s
 }
@@ -869,11 +869,11 @@ The full guide, with timing functions, delays and examples, is
 
 ```goi
 Text {
-	text: formatf("Count is %d", bridge.Count)
+	text: formatf("Count is %d", store.App.Count)
 }
 
 Text {
-	text: formatf("%s: %0.2f", bridge.Error, bridge.Count)
+	text: formatf("%s: %0.2f", store.App.Error, store.App.Count)
 }
 ```
 
@@ -885,7 +885,7 @@ any value as Go would, and a color prints as `#rrggbb`.
 A `formatf` result is a string, so it feeds `text`, a `string` prop, a `label` or
 an enum-or-string position; feeding a `number` property is an error. It is
 re-evaluated on every frame, exactly like any other expression, so a
-`ui.SetData` write reaches the text without extra wiring.
+`Store.SetData` write reaches the text without extra wiring.
 
 ### t
 
@@ -936,7 +936,7 @@ may call.
 
 ```goi
 Text {
-	text: formatf("%d of %d", len(bridge.Tickets), bridge.Count)
+	text: formatf("%d of %d", len(store.App.Tickets), store.App.Count)
 }
 
 Rectangle {
@@ -969,8 +969,8 @@ A one-line block is accepted too, and the older brace map still parses:
 ```goi
 Column {
 	gap: conditional {
-		!bridge.isWide: 10
-		bridge.isWide:  20
+		!store.App.isWide: 10
+		store.App.isWide:  20
 		default:        4
 	}
 }
@@ -978,7 +978,7 @@ Column {
 
 A condition may be a bool-returning setup or handler call, a comparison, or a
 bare bool setup/loop variable. A non-bool call has to be compared first
-(`bridge.count() == 1`), and a direct non-bool result is a diagnostic. Without a matching arm or a
+(`store.App.count() == 1`), and a direct non-bool result is a diagnostic. Without a matching arm or a
 default, the property returns to its own declared value. See
 [Conditional](/guide/conditionals/#choosing-between-more-than-two-values).
 
@@ -1020,7 +1020,7 @@ The layout is fixed, and running it twice changes nothing:
 
 - An import keeps the spelling the design chose, named or unnamed and relative
   or `goi://`, and the imports are followed by one blank line, then each of
-  `props`, `bridge` and every `type` block separated by one blank line.
+  `props`, `store` and every `type` block separated by one blank line.
 - A declaration's names and types line up in one column, the way gofmt aligns a
   struct:
 
@@ -1071,7 +1071,7 @@ mid-typing never reflows it.
   unknown or repeated breakpoint, nested modifier, responsive `id` and duplicate ids
   are errors, each reported with `file:line:col`, the offending line and a
   caret. A small edit distance adds a "did you mean" hint. A handler call is
-  checked the same way: the name must be declared in `bridge`, and the argument
+  checked the same way: the name must be declared in `store`, and the argument
   count, argument types and `event` payload must match the declaration.
 - The parser recovers, so one typo does not hide the rest of the file.
 - Elements, blocks, switch arms and values may nest up to 1000 levels. A file
@@ -1081,8 +1081,8 @@ mid-typing never reflows it.
 ## What is not supported
 
 No bindings and no handler bodies — a design declares a handler's name and
-parameters, but the body is always Go. A list from Go is a `bridge` variable the
-app sets with `ui.SetData`.
+parameters, but the body is always Go. A list from Go is a `store` variable the
+app sets with `Store.SetData`.
 
 Theming is not part of the language: `theme` names a scheme and every colour a
 component draws comes from it. See [Theming](/guide/theming/) for the built-in

@@ -88,14 +88,14 @@ from Go report the same live value, and so do they if a compositor refuses a
 request: the window stays honest about what it is:
 
 ```goi
-bridge {
+store App {
 	Restore func()
 }
 
 Button {
 	label:   "Restore"
 	visible: window.maximized
-	onClick: bridge.Restore()
+	onClick: store.App.Restore()
 }
 ```
 
@@ -115,12 +115,12 @@ All six are read on every frame, not just at startup, so an expression or a
 `Set` from Go reaches the platform without a reload:
 
 ```goi
-bridge {
+store App {
 	MinW float64
 }
 
 Window {
-	minWidth: bridge.MinW // -1 means no limit here too
+	minWidth: store.App.MinW // -1 means no limit here too
 }
 ```
 
@@ -154,7 +154,7 @@ click on whatever is underneath.
 
 ## From a design
 
-An event can drive the window without a bridge handler:
+An event can drive the window without a store handler:
 
 ```goi
 Button { label: "Close" onClick: window.close() }

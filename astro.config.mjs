@@ -66,7 +66,7 @@ export default defineConfig({
 				{
 					label: "Go integration",
 					items: [
-						{ label: "Bridge", slug: "guide/bridge" },
+						{ label: "Store", slug: "guide/store" },
 						{ label: "Events", slug: "guide/events" },
 						{ label: "Async work", slug: "guide/async" },
 						{ label: "Finding elements", slug: "guide/finding-elements" },

@@ -36,7 +36,7 @@ next frame; do not call a repaint function from inside the posted closure.
 
 ## Rules of thumb
 
-- Touch the tree, a property cell, `ui.SetData`, `ui.SetHandler`, a window method
+- Touch the tree, a property cell, `Store.SetData`, `Store.SetHandler`, a window method
   or `app.SetLanguage` only from a `Bind`/handler callback or from `App.Post`.
 - `App.Post` is safe from any goroutine, and safe before `app.Run`; the closure
   runs once the loop is ready.

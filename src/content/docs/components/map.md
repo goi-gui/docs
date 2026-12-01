@@ -126,10 +126,10 @@ The camera properties are the state, so a `Bind` that runs after a hot reload
 keeps the view the user left, and a design that writes `zoom: app.zoom` still
 works.
 
-A list of polygons usually comes from the bridge, one loop row per polygon:
+A list of polygons usually comes from the store, one loop row per polygon:
 
 ```goi
-for _, g := range bridge.Geoms {
+for _, g := range store.App.Geoms {
 	Geom {
 		data:      g.Data
 		lineColor: theme.primary
@@ -138,7 +138,7 @@ for _, g := range bridge.Geoms {
 }
 ```
 
-A bridge slice may feed a list property, so `g.Data` (a `[]float64`) is assigned
+A store slice may feed a list property, so `g.Data` (a `[]float64`) is assigned
 to `data` as it is. The same works for `Point.coordinate` from a `[]float64`.
 
 ## Tiles and attribution

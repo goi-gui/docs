@@ -87,7 +87,7 @@ A role keeps working when an expression picks it, so a conditional row can be
 highlighted with the scheme's colour and still follow light/dark:
 
 ```goi
-for i, row := range bridge.rows {
+for i, row := range store.App.rows {
 	TableRow {
 		background: i == 0 ? theme.primary : ""
 

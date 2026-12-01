@@ -12,7 +12,7 @@ design's [transition](/syntax/#transitions) instead:
 
 ```goi
 Rectangle {
-	width:      bridge.collapsed ? 200 : 500
+	width:      store.App.collapsed ? 200 : 500
 	transition: width 500ms
 }
 ```

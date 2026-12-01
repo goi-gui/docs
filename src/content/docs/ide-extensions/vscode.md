@@ -17,12 +17,12 @@ source is [goi-gui/vscode-goi](https://github.com/goi-gui/vscode-goi).
 | Outline (`Window › Column › Card › …`) | `goipls` document symbols |
 | Language name, `.goi` suffix, `//` and `/* */` comments | `language-configuration.json` |
 | Diagnostics, completion, hover, go-to-definition, find references, rename, document highlight | `goipls` |
-| Setup names, bridge access and Go completion/type errors inside `setup`, with navigation from design uses | `goipls` |
+| Setup names, store access and Go completion/type errors inside `setup`, with navigation from design uses | `goipls` |
 | Element state reads (`parent.state.hover`, `id.state.focus`) | `goipls` + `syntaxes/goi.tmLanguage.json` |
 | `focusable` on any element, group focus with `parent.state.focus` | `goipls` |
 | Formatting, also on save | `goipls` |
 | Icon-name completion (Material Symbols) | `goipls` |
-| `app.` / `window.` / `bridge.` / `props.` completion | `goipls` |
+| `app.` / `window.` / `store.App.` / `props.` completion | `goipls` |
 | Fragment auto-import | `goipls` completion + quick fix |
 | Wrap a component in a new component | `goipls` code action |
 | Window chrome docs (`disableResize`, `fullscreen`, limits) | `goipls` hover |

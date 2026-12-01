@@ -65,11 +65,11 @@ A press fires `onSelect` with `0`, so a design can treat the gauge like any othe
 selectable element:
 
 ```goi
-bridge {
+store App {
 	onPick func(index int)
 }
 
 GaugeChart {
-	onSelect: bridge.onPick(event)
+	onSelect: store.App.onPick(event)
 }
 ```

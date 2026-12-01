@@ -28,17 +28,17 @@ GestureDetector {
 The events are handler calls, like every other event:
 
 ```goi
-bridge {
+store App {
 	onFlip  func()
 	onHold  func()
 	onHover func(on bool)
 }
 
 GestureDetector {
-	onDoubleTap: bridge.onFlip()
-	onLongPress: bridge.onHold()
-	onMouseEnter: bridge.onHover(true)
-	onMouseLeave: bridge.onHover(false)
+	onDoubleTap: store.App.onFlip()
+	onLongPress: store.App.onHold()
+	onMouseEnter: store.App.onHover(true)
+	onMouseLeave: store.App.onHover(false)
 	// …
 }
 ```

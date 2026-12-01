@@ -128,9 +128,9 @@ A scroll area reports every movement and both edges:
 ```goi
 List {
 	id:              chat
-	onScroll:        bridge.onChatScroll(event.x, event.y, event.byUser)
-	onScrollToEnd:   bridge.onChatAtEnd()
-	onScrollToStart: bridge.onChatAtStart()
+	onScroll:        store.App.onChatScroll(event.x, event.y, event.byUser)
+	onScrollToEnd:   store.App.onChatAtEnd()
+	onScrollToStart: store.App.onChatAtStart()
 }
 ```
 

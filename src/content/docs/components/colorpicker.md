@@ -53,10 +53,10 @@ reports through `onCancel`. Both carry the current colour as `#rrggbb` or
 ColorPicker {
 	label:    "Accent"
 	text:     "#6750a4"
-	onEdit:   bridge.Preview(event)
-	onSubmit: bridge.Apply(event)
-	onOK:     bridge.Confirm(event)
-	onCancel: bridge.Dismiss(event)
+	onEdit:   store.App.Preview(event)
+	onSubmit: store.App.Apply(event)
+	onOK:     store.App.Confirm(event)
+	onCancel: store.App.Dismiss(event)
 }
 ```
 

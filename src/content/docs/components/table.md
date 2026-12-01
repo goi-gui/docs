@@ -114,11 +114,11 @@ Table {
 }
 ```
 
-Rows that come from Go are built by a `for` loop over a bridge slice. Declare
+Rows that come from Go are built by a `for` loop over a store slice. Declare
 the slice, and let the loop build one row per item:
 
 ```goi
-bridge {
+store App {
 	people []person
 }
 
@@ -150,7 +150,7 @@ Window {
 			numeric: true
 		}
 
-		for i, p := range bridge.people {
+		for i, p := range store.App.people {
 			TableRow {
 				TableCell {
 					value: p.name
@@ -182,7 +182,7 @@ Window {
 }
 ```
 
-Go fills it with `ui.SetData(w, "people", rows)`; the table rebuilds its rows.
+Go fills it with `w.Store("App").SetData("people", rows)`; the table rebuilds its rows.
 
 ## Columns
 
@@ -313,7 +313,7 @@ table.RowCount()                  // rows as shown
 ```
 
 `SetCellValue` sets the cell's `value` and, when its content is a `Text`, the
-text as well, which is useful for an inline edit; changing the bridge data and
+text as well, which is useful for an inline edit; changing the store data and
 rebuilding the loop is the usual way to replace every row.
 
 ## Properties

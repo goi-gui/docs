@@ -143,14 +143,14 @@ call, `text: greet("…")`.
 - `onMount` and `onUnmount` take no parameters and return nothing; another
   signature is a diagnostic rather than a silently ignored hook.
 - The generated setup program reserves its own names, including `value`, `call`,
-  `bridge`, `props` and the `goi…` helpers; a declared `type` also cannot reuse a
+  `store`, `props` and the `goi…` helpers; a declared `type` also cannot reuse a
   shape name. Declaring one is a diagnostic.
 - Setup code is Go 1.21/1.22 and the standard library, as above.
 
 ## Props access
 
 A fragment's `props` block is readable from its setup as `props.name`, with the
-type the prop declared. A handler prop is a real function there: the instance supplies a bridge handler,
+type the prop declared. A handler prop is a real function there: the instance supplies a store handler,
 a setup function, or a setup variable holding a function, and setup calls it
 like any local function. The supplied function has to match the prop's declared
 parameters and result; names may differ.
@@ -170,18 +170,18 @@ setup {
 
 Each fragment instance sees the values its caller passed; a prop the instance
 leaves out is its type's zero value. A handler prop with no supplied handler
-panics with a clear message if setup calls it. A prop passed as a bridge value is read
-again when setup runs, so it follows `ui.SetData`. The entry file has no props
+panics with a clear message if setup calls it. A prop passed as a store value is read
+again when setup runs, so it follows `Store.SetData`. The entry file has no props
 unless it is previewed as a fragment.
 
-## Bridge access
+## Store access
 
-Setup code can read the design's bridge values and call its handlers. The
-bridge block may declare a handler with the `func` spelling or as a method, and
+Setup code can read the design's store values and call its handlers. The
+store block may declare a handler with the `func` spelling or as a method, and
 a handler may return one value:
 
 ```goi
-bridge {
+store App {
 	content string
 	getFileName() string
 	onSave(fileName string)
@@ -191,46 +191,46 @@ setup {
 	import "fmt"
 
 	func save() {
-		name := bridge.getFileName()
-		bridge.onSave(name)
-		fmt.Println(bridge.content)
+		name := store.App.getFileName()
+		store.App.onSave(name)
+		fmt.Println(store.App.content)
 	}
 }
 ```
 
-`bridge.content` follows `ui.SetData`; the fields are refreshed when setup code
-runs. A handler call uses the Go function registered with `ui.SetHandler`, and
+`store.App.content` follows `Store.SetData`; the fields are refreshed when setup code
+runs. A handler call uses the Go function registered with `Store.SetHandler`, and
 its return value is available in setup. The handler still belongs to Go: setup
 only calls it.
 
-A setup function may also assign a bridge value:
+A setup function may also assign a store value:
 
 ```goi
-bridge {
+store App {
 	status string
 	loading bool
 }
 
 setup {
 	func loaded() {
-		bridge.loading = false
-		bridge.status = "ready"
+		store.App.loading = false
+		store.App.status = "ready"
 	}
 }
 ```
 
 The assignment reaches the design's data when the setup call returns, so
-expressions, conditions and loops that read the bridge update on the next pass.
-Setup still cannot write a design node directly. Bridge values are shared by
+expressions, conditions and loops that read the store update on the next pass.
+Setup still cannot write a design node directly. Store values are shared by
 the file, so one instance's assignment is visible to every instance of that
-fragment, the same as `ui.SetData`.
+fragment, the same as `Store.SetData`.
 
-A list keeps the type the bridge declared. Rows `ui.SetData` stores may be
+A list keeps the type the store declared. Rows `Store.SetData` stores may be
 structs (fields matched by their `goi` tag, then name, ignoring case) or maps;
 setup sees the shape from the design:
 
 ```goi
-bridge {
+store App {
 	tickets []ticket
 }
 
@@ -242,7 +242,7 @@ type ticket struct {
 setup {
 	func unread() int {
 		n := 0
-		for _, t := range bridge.tickets {
+		for _, t := range store.App.tickets {
 			if t.unread {
 				n++
 			}
@@ -307,8 +307,8 @@ them, so the window appears even when a hook does some work. They are not
 design functions: an element cannot call `onMount()` or `onUnmount()`.
 
 Keep a hook short. A slow hook delays the frame after the first paint. For real
-background work, call a Go bridge handler and let Go run it in a goroutine; the
-handler posts the result back with `ui.SetData`. Setup state is not safe to
+background work, call a Go store handler and let Go run it in a goroutine; the
+handler posts the result back with `Store.SetData`. Setup state is not safe to
 touch from another goroutine.
 
 ## What setup cannot do
@@ -324,7 +324,7 @@ touch from another goroutine.
 
 Editing a design reloads it and evaluates the setup blocks again. Setup
 variables start from their initial values on every reload; keep state that must
-survive in Go outside `Bind`, and push it into the design with `ui.SetData`.
+survive in Go outside `Bind`, and push it into the design with `Store.SetData`.
 
 A broken setup block stops the reload and leaves the last working page on
 screen. The error names the `.goi` file and line.

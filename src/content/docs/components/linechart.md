@@ -67,7 +67,7 @@ does not leave a tooltip pointing at a value that is gone.
 | Property | Type | Notes |
 |---|---|---|
 | `label` | string | the legend and tooltip name; empty draws no name |
-| `values` | list | one number per category: `[12, 18, 9]`; a short list reads as zero. An item may be a variable (`bridge.jan`) or an expression |
+| `values` | list | one number per category: `[12, 18, 9]`; a short list reads as zero. An item may be a variable (`store.App.jan`) or an expression |
 | `color` | color | paints that series; a theme role such as `theme.tertiary` follows the scheme, a literal is fixed, and unset takes the scheme's next accent |
 | `colors` | list | one colour per slice: `[theme.primary, customColor.brand, #c62828]`. A pie reads it per wedge; other kinds take `color` for the whole series |
 
@@ -104,14 +104,14 @@ plot never goes blank. From Go the state is `Hidden []bool` on the chart, and
 A design wires the two events like any other:
 
 ```goi
-bridge {
+store App {
 	onPick  func(index int)
 	onHover func(index int)
 }
 
 LineChart {
-	onSelect: bridge.onPick(event)
-	onHover:  bridge.onHover(event)
+	onSelect: store.App.onPick(event)
+	onHover:  store.App.onHover(event)
 }
 ```
 
@@ -151,6 +151,6 @@ rest of the data is already right:
 ```go
 line := w.MustByID[*ui.LineChart]("revenue")
 data := line.Data
-data.Series[0].Values[5] = 41
+store.App.Series[0].Values[5] = 41
 line.SetData(data)
 ```

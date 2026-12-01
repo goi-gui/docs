@@ -37,15 +37,15 @@ This is a container: `spacing` and its alias `gap`, `crossAxisAlign` and `mainAx
 
 ## From Go
 
-A column is also the usual list: a `for … range` over a bridge slice, which
-`ui.SetData` rebuilds when the data changes.
+A column is also the usual list: a `for … range` over a store slice, which
+`Store.SetData` rebuilds when the data changes.
 
 ```goi
 Column {
 	id:      list
 	spacing: 8
 
-	for _, it := range bridge.items {
+	for _, it := range store.App.items {
 		ListItem {
 			label: it.label
 		}
@@ -54,7 +54,7 @@ Column {
 ```
 
 ```go
-ui.SetData(w, "items", items)
+w.Store("App").SetData("items", items)
 ```
 
 Every element also accepts the [common properties](/guide/common-properties/).

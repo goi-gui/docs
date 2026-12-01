@@ -78,10 +78,10 @@ decides its own layout and the instance places it like any other child.
   a handler (`func(id string)`) or a declared `type`.
 - Fragments may import fragments. A cycle is an error.
 
-## Passing values from the bridge
+## Passing values from the store
 
-A prop can also be fed straight from the app's bridge. The fragment shows the
-value and calls the handler; it never mentions `bridge` itself:
+A prop can also be fed straight from the app's store.App. The fragment shows the
+value and calls the handler; it never mentions `store` itself:
 
 ```goi
 // Counter.goi
@@ -110,25 +110,25 @@ Row {
 
 import Counter "./Counter.goi"
 
-bridge {
+store App {
 	Count  int
 	onStep func()
 }
 
 Window {
 	Counter {
-		Count:  bridge.Count
-		OnStep: bridge.onStep
+		Count:  store.App.Count
+		OnStep: store.App.onStep
 	}
 }
 ```
 
-A slice prop is walked like a bridge list — `for _, row := range props.Rows` —
+A slice prop is walked like a store list — `for _, row := range props.Rows` —
 and the instance passes a list whose type matches the declaration. A handler
-prop is called like a bridge handler: as a value or condition when it returns
+prop is called like a store handler: as a value or condition when it returns
 one, or as an event property when it returns nothing. `event` is not available
 inside the fragment, because the fragment decides what it passes. The instance
-supplies the handler as a `bridge.`/`data.` reference, a setup function in the
+supplies the handler as a `store.App.`/`store.App.` reference, a setup function in the
 caller's file, or a setup variable holding one. Its parameters and result must
 match the prop's `func(...)` declaration; parameter names may differ. A handler prop is also callable from the fragment's `setup`
 block with the signature the prop declares.

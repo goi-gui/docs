@@ -64,15 +64,15 @@ Text {
 
 ## Supplying data and handlers
 
-`ui.SetData` writes the value a design reads as `data.name` or `bridge.Name`;
-a slice rebuilds only the loops that walk it. `ui.SetHandler` supplies the Go
-body of a `bridge` handler. `ui.OnEach` is for a row that needs its own Go
+`Store.SetData` writes the value a design reads as `store.App.name` or `store.App.Name`;
+a slice rebuilds only the loops that walk it. `Store.SetHandler` supplies the Go
+body of a `store` handler. `ui.OnEachStore` is for a row that needs its own Go
 subscription, and `ui.Remove` detaches a subtree:
 
 ```go
-ui.SetData(w, "Tickets", tickets)
-err := ui.SetHandler(w, "OnOpen", func(id string) { open(id) })
-ui.OnEach[*ui.ListItem](w, "Tickets", func(row *ui.ListItem, t Ticket) {
+w.Store("App").SetData("Tickets", tickets)
+err := w.Store("App").SetHandler("OnOpen", func(id string) { open(id) })
+ui.OnEachStore[*ui.ListItem](w.Store("App"), "Tickets", func(row *ui.ListItem, t Ticket) {
 	row.OnClick(func(ui.ClickEvent) { open(t.ID) })
 })
 ui.Remove(w, oldPanel)
@@ -80,7 +80,7 @@ ui.Remove(w, oldPanel)
 
 `SetData` and `SetHandler` belong in `Bind`; they are registered again after a
 hot reload. Keep app state outside `Bind` for the same reason. See
-[Bridge](/guide/bridge/) for the value and handler rules.
+[Store](/guide/store/) for the value and handler rules.
 
 ## The window
 

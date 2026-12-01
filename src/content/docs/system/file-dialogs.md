@@ -93,7 +93,7 @@ go func() {
 		return // canceled or unavailable
 	}
 	app.Post(func() {
-		ui.SetData(w, "Path", path)
+		w.Store("App").SetData("Path", path)
 	})
 }()
 ```

@@ -46,8 +46,8 @@ selected.
 
 ```goi
 Point {
-	visible:    bridge.HasPlace
-	coordinate: bridge.Marker
+	visible:    store.App.HasPlace
+	coordinate: store.App.Marker
 	IconButton { icon: location_on }
 }
 ```

@@ -17,7 +17,7 @@ the [VS Code extension](/ide-extensions/vscode/) with the same server.
 | Outline panel (`Window › Column › Card › …`) | `languages/goi/outline.scm` |
 | Language name, `.goi` suffix, `//` comments | `languages/goi/config.toml` |
 | Diagnostics, completion, hover, go-to-definition, find references, rename, document highlight | `goipls` |
-| Setup names, bridge access and Go completion/type errors inside `setup`, with navigation from design uses | `goipls` |
+| Setup names, store access and Go completion/type errors inside `setup`, with navigation from design uses | `goipls` |
 | Element state reads (`parent.state.hover`, `id.state.focus`) | `goipls` + `languages/goi/highlights.scm` |
 | `focusable` on any element, group focus with `parent.state.focus` | `goipls` |
 | Icon name completion (Material Symbols) | `goipls` |
@@ -31,7 +31,7 @@ identifiers as constants when they are enum words or colour roles. A bare name
 in a string property is a setup or loop variable, not text, so a string literal
 needs quotes (`text: "Kaan"`). `parent.state.hover` reads another element's
 interaction state as a bool, and `focusable: true` puts any element in the Tab
-order so its children can follow `parent.state.focus`. A `bridge` block reads as
+order so its children can follow `parent.state.focus`. A `store` block reads as
 Go fields, and an event property reads as a handler call.
 
 ## Language server
@@ -43,14 +43,14 @@ it lives in an imported fragment. Completion knows:
 - the element you are inside and the values its properties accept;
 - the theme's colour roles and any `Window.SetCustomColor` name the app defines;
 - the `id`s the file declares, and their properties after `panel.`;
-- `bridge.` and `props.` declarations with their Go types;
+- `store.App.` and `props.` declarations with their Go types;
 - handler calls valid for an event property, and the builtins `formatf`, `len`,
   `cap`, `min`, `max`;
 - the icon names the embedded Material Symbols font actually contains;
 - for a fragment instance, its props, the root properties it lets you override
   and the slots it fills;
 - the file's own declarations before the root element: `import`, `props`,
-  `bridge`, `data` and `type`;
+  `store`, `data` and `type`;
 - a switch body's arms, `case` and `default`, where an element would not fit.
 
 Inside a `!"…"!` block string the server stays quiet: the words there are a

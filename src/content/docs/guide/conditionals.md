@@ -37,14 +37,14 @@ use:
 |---|---|
 | the colour scheme | `app.dark`, `app.theme`, `app.os` |
 | the window | `window.width`, `window.height` |
-| the bridge | `bridge.Loading` |
+| the store | `store.App.Loading` |
 | a fragment's props | `props.Expanded` |
 | a declared id | `panel.checked`, `menu.visible` |
 
 and combine them with comparisons, `&&`, `||`, `!` and `?:`:
 
 ```goi
-bridge {
+store App {
 	Loading bool
 	Count   int
 	job     string
@@ -52,9 +52,9 @@ bridge {
 ```
 
 ```goi
-if bridge.Count > 0 && !bridge.Loading {
+if store.App.Count > 0 && !store.App.Loading {
 	Text {
-		text: formatf("%d items", bridge.Count)
+		text: formatf("%d items", store.App.Count)
 	}
 }
 ```
@@ -83,7 +83,7 @@ Column {
 w.MustByID[*ui.Checkbox]("detailed").Checked.Set(true)
 ```
 
-`SetData` works the same way: setting `bridge.Loading` shows and hides an arm
+`SetData` works the same way: setting `store.App.Loading` shows and hides an arm
 without rebuilding the window.
 
 ## How the arms are built
@@ -103,7 +103,7 @@ without rebuilding the window.
 
 ```goi
 Column {
-	switch bridge.job {
+	switch store.App.job {
 	case "swe", "eee", "fe":
 		Text {
 			text: "Engineer"
@@ -120,8 +120,8 @@ Column {
 }
 ```
 
-The subject is any value expression: a bridge variable, a prop, a reference to
-an `id` property, or something computed (`switch bridge.Count > 9 ? "many" :
+The subject is any value expression: a store variable, a prop, a reference to
+an `id` property, or something computed (`switch store.App.Count > 9 ? "many" :
 "few"`). A case may hold several values separated by commas.
 
 - The first arm with a matching value wins; `default` shows when none does.
@@ -155,15 +155,15 @@ The `conditional` modifier is the value form of a `switch`: each line is
 ```goi
 Column {
 	gap: conditional {
-		!bridge.isWide: 10
-		bridge.isWide: 20
+		!store.App.isWide: 10
+		store.App.isWide: 20
 		default: 4
 	}
 }
 ```
 
 ```goi
-for i, l := range bridge.results {
+for i, l := range store.App.results {
 	Text {
 		text: conditional {
 			l == "W": "✅"
@@ -183,8 +183,8 @@ for i, l := range bridge.results {
 - Any property takes one, and each value is checked against that property's type.
 - A condition is a bool expression; a bare name works when it is a setup
   variable or a bool loop variable (`isFavourite: red`), so a toggle declared in
-  `setup` reads without `bridge.`.
-- Like an `if`, it re-evaluates every frame, so a bridge field or a Go-set
+  `setup` reads without `store.App.`.
+- Like an `if`, it re-evaluates every frame, so a store field or a Go-set
   property changes it without a reload.
 
 `conditional`, [`responsive`](/syntax/#responsive-values) and [`state`](/guide/states/)

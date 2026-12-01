@@ -47,7 +47,7 @@ A press fires `onSelect` with the point's index, and the hover reports through
 `onHover` with the point under the pointer or `-1`:
 
 ```goi
-bridge {
+store App {
 	onPick  func(index int)
 	onHover func(index int)
 }
@@ -55,8 +55,8 @@ bridge {
 
 ```goi
 ScatterChart {
-	onSelect: bridge.onPick(event)
-	onHover:  bridge.onHover(event)
+	onSelect: store.App.onPick(event)
+	onHover:  store.App.onHover(event)
 }
 ```
 

@@ -32,7 +32,7 @@ One `Geom` is one polygon, so a `MultiPolygon` from a place API becomes one chil
 per part. A design usually builds them with a loop:
 
 ```goi
-for _, g := range bridge.Geoms {
+for _, g := range store.App.Geoms {
 	Geom {
 		data:      g.Data
 		lineColor: theme.primary

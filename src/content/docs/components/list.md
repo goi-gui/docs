@@ -30,14 +30,14 @@ List {
 }
 ```
 
-For rows that come from Go, loop over a bridge slice; `ui.SetData` rebuilds the
+For rows that come from Go, loop over a store slice; `Store.SetData` rebuilds the
 rows when the data changes:
 
 ```goi
 List {
 	id: results
 
-	for _, it := range bridge.items {
+	for _, it := range store.App.items {
 		ListItem {
 			label: it.label
 		}
@@ -52,7 +52,7 @@ This is a container: `spacing` and its alias `gap`, `crossAxisAlign` and `mainAx
 ## From Go
 
 ```go
-ui.SetData(w, "items", items)
+w.Store("App").SetData("items", items)
 ```
 
 `SetData` rebuilds the rows the loop built, so a refresh cannot stack duplicates.

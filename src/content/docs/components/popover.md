@@ -58,17 +58,17 @@ does the same, which is what keeps a menu-like popover inside a raised
 surface.
 
 The slot is written once; `show` decides whether the panel is on screen, so a
-bridge value can open and close it without rebuilding the tree.
+store value can open and close it without rebuilding the tree.
 
 ```goi
-bridge {
+store App {
 	sharing   bool
 	onDismiss func()
 }
 
 Popover {
-	show:           bridge.sharing
-	onClickOutside: bridge.onDismiss()
+	show:           store.App.sharing
+	onClickOutside: store.App.onDismiss()
 
 	Button { label: "Share" }
 
@@ -97,7 +97,7 @@ so a popover that stays mounted does not hear every press on the page.
 
 `show` is the state: paint, hit-testing, focus traversal and `onClickOutside`
 all follow it. It can be a design expression, as above, or a method call from an
-event when the design has no bridge value for it. A `Popover` has `toggle()` and
+event when the design has no store value for it. A `Popover` has `toggle()` and
 `show(bool)`, and both write the same property:
 
 ```goi
