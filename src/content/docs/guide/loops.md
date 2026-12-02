@@ -110,9 +110,14 @@ key: formatf("%s:%d", ticket.Tenant, ticket.Number)
   wins and the second is built as a new row, with one warning in the log.
 - **Direct children only.** A key inside an `if` or on a nested element has no
   row to name; the checker reports it.
-- **break and continue.** A loop whose body uses either keeps the position
-  fallback: the set of built members can change without the data changing, so
-  identity reuse is not safe yet.
+- **break and continue.** A reused row re-evaluates its own continue or break
+  with the new item. A row that would need nodes a continue already removed is
+  rebuilt; moving a break drops or builds the rows after it, while the rows
+  before it keep their identity.
+- A fill before the first frame is the starting state, so its rows do not play
+  `in`; an item inserted after a frame does.
+- A row that is leaving keeps playing its `out` across another data fill. If its
+  key comes back before the effect ends, the same row reverses back in place.
 - A list that becomes empty still knows which rows were showing; with `out`
   they leave one by one instead of vanishing.
 
