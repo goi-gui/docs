@@ -53,12 +53,31 @@ it; the parent's clip still cuts it at the parent's edge.
 
 An outgoing element keeps its box and its picture until the effect ends, so the
 content around it does not jump while it is still on screen. It stops taking
-input as soon as `visible` turns `false`; when the effect finishes, layout
-closes the gap in one step.
+input as soon as `visible` turns `false`; after the picture is gone, the gap
+closes over 100ms instead of disappearing in one frame.
 
 If the element becomes visible again halfway through its out, the effect
 reverses from the values the screen currently shows instead of jumping back to
 the start.
+
+## Making room
+
+In a `Column`, `Row` or `Flex`, the element's layout box opens with its `in` and
+closes after its `out`, over 100ms. The effect keeps its own duration; this is
+the speed of the room around it. The content is laid out at its full size and
+clipped at the moving edge, so the rows around it follow the animation instead
+of jumping when the box appears or goes away. The gap next to the element opens
+and closes with it, so a list only shifts by the room it actually gained.
+
+A keyed row added after the first frame opens its space the same way, and a row
+that leaves keeps its space until the picture is gone, then the gap shrinks. An
+`in` with a `delay` keeps the row closed until the delay is over, so a delayed
+element does not sit there as an empty box.
+
+A hugging parent (and any `Wrap` run) measures the opened share, so the content
+around the box moves with it too. A `Stack` or `Positioned` child takes no room
+in the flow, so only its picture animates there. A `Grid` cell keeps its slot
+at once; its space animation is not implemented yet.
 
 ## Composition
 
@@ -74,8 +93,8 @@ visibility flag.
 
 - An effect belongs to the node whose `visible` flag changes. A node nested
   under a hidden ancestor follows the ancestor and does not start its own out.
-- Removing a row from a `for` loop (or replacing a fragment) destroys the node,
-  so it cannot play an out. Put the effect on an element toggled with
-  `visible` or an `if` arm when the removal needs an animation.
+- A `for` loop only animates a removal when its direct child has a `key`: an
+  unkeyed loop rebuilds the whole block on every data change and the nodes go
+  at once. Replacing a fragment destroys its nodes for the same reason.
 - `blur` is parsed and reserved, but the renderer cannot blur one element's own
   picture yet; the checker reports it as not drawn.
