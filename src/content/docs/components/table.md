@@ -39,20 +39,20 @@ Table {
 	selectable: single
 
 	TableColumn {
-		key:      "name"
+		columnKey:      "name"
 		label:    "Name"
 		width:    200
 		sortable: true
 	}
 
 	TableColumn {
-		key:      "role"
+		columnKey:      "role"
 		label:    "Role"
 		sortable: true
 	}
 
 	TableColumn {
-		key:      "age"
+		columnKey:      "age"
 		label:    "Age"
 		width:    80
 		align:    end
@@ -133,18 +133,18 @@ Window {
 		id: people
 
 		TableColumn {
-			key:      "name"
+			columnKey:      "name"
 			label:    "Name"
 			sortable: true
 		}
 
 		TableColumn {
-			key:   "role"
+			columnKey:   "role"
 			label: "Role"
 		}
 
 		TableColumn {
-			key:     "age"
+			columnKey:     "age"
 			label:   "Age"
 			width:   80
 			numeric: true
@@ -200,7 +200,7 @@ correctly.
 `icon` draws a Material Symbols glyph before the header label, as one aligned
 pair; a column with an icon and no label draws the glyph alone.
 
-`key` names the column for Go: `table.SortBy("age", false)` needs no index.
+`columnKey` names the column for Go: `table.SortBy("age", false)` needs no index.
 `sortable: true` makes the header clickable and gives it a pointer cursor and an
 arrow, which points up for ascending and down for descending.
 
@@ -340,7 +340,7 @@ rebuilding the loop is the usual way to replace every row.
 | `label` | string | header text |
 | `icon` | string | Material Symbols glyph drawn before the label; alone when there is no label |
 | `filledIcon` | bool | draws the column glyph in the filled instance; `false` (default) is outlined |
-| `key` | string | name Go sorts by |
+| `columnKey` | string | name Go sorts by |
 | `width` | number | fixed width in dp, or a percentage of the table's content width (`25%`); omit to share the leftover space |
 | `align` | enum | `start`, `center`, `end` |
 | `numeric` | bool | right-align by default and sort by number |

@@ -69,6 +69,53 @@ w.Store("App").SetData("users", users) // any slice of structs
 `_` ignores one name, exactly as in Go. A map is walked in sorted key order, so a
 frame is stable.
 
+
+## Keys
+
+A key names the row an element belongs to. Write it on the element the loop
+repeats, next to the loop variables:
+
+```goi
+for _, ticket := range store.App.Tickets {
+	ListItem {
+		key:         ticket.ID
+		label:       ticket.Title
+		supporting:  ticket.Status
+	}
+}
+```
+
+With a key, a data fill keeps the nodes of the items whose key did not change.
+A field that is being edited keeps its focus and caret, a scroll keeps its
+offset, an open popover stays open, and a component animation keeps running.
+Only a new key builds a row, and only a missing key leaves one: a row with an
+`in` fades in when it is added, and a row with an `out` fades out before it
+is removed.
+
+`key` can be a string, a number or a bool. A number is matched by its decimal
+spelling, so `7` and `"7"` name the same row; use `formatf` for a composite
+key:
+
+```goi
+key: formatf("%s:%d", ticket.Tenant, ticket.Number)
+```
+
+- **One key per row.** The first direct child that writes a key names the
+  whole row; its siblings move with it. A loop may produce several elements per
+  iteration (`Row` and `Divider`, for example) and only the first needs the key.
+- **All rows or none.** If one iteration has no key, the whole fill falls back
+  to position: every row is rebuilt as before, and no insert or remove effect
+  plays.
+- **Duplicates.** Two rows with the same key are a data mistake: the first row
+  wins and the second is built as a new row, with one warning in the log.
+- **Direct children only.** A key inside an `if` or on a nested element has no
+  row to name; the checker reports it.
+- **break and continue.** A loop whose body uses either keeps the position
+  fallback: the set of built members can change without the data changing, so
+  identity reuse is not safe yet.
+- A list that becomes empty still knows which rows were showing; with `out`
+  they leave one by one instead of vanishing.
+
 ## Loop bodies
 
 The body is a list of members, so it can hold any element, a nested `for`, an
