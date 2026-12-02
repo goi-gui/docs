@@ -66,6 +66,7 @@ maximum. `-1` keeps the same meaning there, so existing designs are unchanged.
 | `cursor` | enum | pointer shape, named the way CSS names it: `pointer`, `text`, `move`, `grab`, `not-allowed`, the resize arrows, `wait`, `none`, … |
 | `pointerEvents` | enum | `auto` (default) or `none`; `none` lets the pointer pass through the element and its subtree, and a child can set `auto` to take presses again, like CSS |
 | `rotate` | rotate | CSS `rotate`: `45deg`, `0.25turn`, `x 90deg`, `1 1 1 90deg`; turns the element and its subtree |
+| `in`, `out` | effect | how the element enters and leaves when `visible` changes: `in: fade { duration: 200ms }`; see [Enter and exit](/guide/enter-exit/) |
 | `transition` | transition | properties that animate when their value changes, e.g. `width 500ms, background 1s`; see [Transitions](/guide/transitions/) |
 | `scale` | scale | CSS `scale`: `2`, `50%`, `2 0.5`, `200% 50% 200%`; stretches the element and its subtree about its centre, and layout is unaffected — see [Scale](/guide/scale/) |
 | `hideScrollbar` | bool | removes the scrollbar entirely |

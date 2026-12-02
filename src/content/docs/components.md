@@ -160,7 +160,7 @@ corners, shadow, opacity and transforms. Its table and Go setters are on
 - [Fonts](/guide/fonts/) and [Icons](/icons/) — the type and glyph a component
   draws.
 - [Shadows](/guide/shadows/), [Rotate](/guide/rotate/), [Scale](/guide/scale/),
-  [Transitions](/guide/transitions/) and [Tweens](/guide/tweens/) — the visual
+  [Transitions](/guide/transitions/), [Enter and exit](/guide/enter-exit/) and [Tweens](/guide/tweens/) — the visual
   properties and motion.
 - [Finding elements](/guide/finding-elements/) — `ByID`, `MustByID` and
   `Descendant` from Go.

@@ -93,6 +93,7 @@ export default defineConfig({
 						{ label: "Rotate", slug: "guide/rotate" },
 						{ label: "Scale", slug: "guide/scale" },
 						{ label: "Transitions", slug: "guide/transitions" },
+						{ label: "Enter and exit", slug: "guide/enter-exit" },
 						{ label: "Tweens", slug: "guide/tweens" },
 					],
 					collapsed: false,
