@@ -120,6 +120,10 @@ key: formatf("%s:%d", ticket.Tenant, ticket.Number)
   key comes back before the effect ends, the same row reverses back in place.
 - A list that becomes empty still knows which rows were showing; with `out`
   they leave one by one instead of vanishing.
+- A `flip` duration on the keyed child slides a row from its old slot to its
+  new one when a fill reorders the list, and gives `in`/`out` the same time to
+  open or close the room around it; see
+  [Moving rows](/guide/enter-exit/#moving-rows).
 
 ## Loop bodies
 

@@ -68,6 +68,7 @@ maximum. `-1` keeps the same meaning there, so existing designs are unchanged.
 | `pointerEvents` | enum | `auto` (default) or `none`; `none` lets the pointer pass through the element and its subtree, and a child can set `auto` to take presses again, like CSS |
 | `rotate` | rotate | CSS `rotate`: `45deg`, `0.25turn`, `x 90deg`, `1 1 1 90deg`; turns the element and its subtree |
 | `in`, `out` | effect | how the element enters and leaves when `visible` changes: `in: fade { duration: 200ms }`; see [Enter and exit](/guide/enter-exit/) |
+| `flip` | duration | time the layout box takes to open or close around an `in`/`out`, and how long a keyed row slides to a slot a fill moved it to; `0ms` (default) changes the room in one frame and does not slide |
 | `transition` | transition | properties that animate when their value changes, e.g. `width 500ms, background 1s`; see [Transitions](/guide/transitions/) |
 | `scale` | scale | CSS `scale`: `2`, `50%`, `2 0.5`, `200% 50% 200%`; stretches the element and its subtree about its centre, and layout is unaffected — see [Scale](/guide/scale/) |
 | `hideScrollbar` | bool | removes the scrollbar entirely |

@@ -53,8 +53,8 @@ it; the parent's clip still cuts it at the parent's edge.
 
 An outgoing element keeps its box and its picture until the effect ends, so the
 content around it does not jump while it is still on screen. It stops taking
-input as soon as `visible` turns `false`; after the picture is gone, the gap
-closes over 100ms instead of disappearing in one frame.
+input as soon as `visible` turns `false`. Without a `flip` the gap then closes
+in one frame; with one, it closes over the flip time.
 
 If the element becomes visible again halfway through its out, the effect
 reverses from the values the screen currently shows instead of jumping back to
@@ -62,22 +62,61 @@ the start.
 
 ## Making room
 
-In a `Column`, `Row` or `Flex`, the element's layout box opens with its `in` and
-closes after its `out`, over 100ms. The effect keeps its own duration; this is
-the speed of the room around it. The content is laid out at its full size and
-clipped at the moving edge, so the rows around it follow the animation instead
-of jumping when the box appears or goes away. The gap next to the element opens
-and closes with it, so a list only shifts by the room it actually gained.
+The picture's effect and the room around it are separate decisions. `in` and
+`out` say how the picture arrives and leaves; `flip` says how long the layout
+box takes to open or close around it. `flip` is `0ms` by default, which changes
+the room in one frame, the way a layout normally does.
+
+```goi
+Column {
+	in:   fade { duration: 200ms }
+	out:  fade { duration: 200ms }
+	flip: 200ms
+}
+```
+
+In a `Column`, `Row`, `Flex` or `Wrap`, the element's layout box now opens
+before the picture needs it and closes after the picture is gone, over the flip
+time. The content is laid out at its full size and clipped at the moving edge,
+so the rows around it follow the animation instead of jumping when the box
+appears or goes away. The gap next to the element opens and closes with it, so
+a list only shifts by the room it actually gained.
 
 A keyed row added after the first frame opens its space the same way, and a row
 that leaves keeps its space until the picture is gone, then the gap shrinks. An
 `in` with a `delay` keeps the row closed until the delay is over, so a delayed
 element does not sit there as an empty box.
 
-A hugging parent (and any `Wrap` run) measures the opened share, so the content
-around the box moves with it too. A `Stack` or `Positioned` child takes no room
+A hugging parent measures the opened share (a `Wrap` run lays its items out at
+it too), so the content around the box moves with it. A `Stack` or `Positioned` child takes no room
 in the flow, so only its picture animates there. A `Grid` cell keeps its slot
 at once; its space animation is not implemented yet.
+
+## Moving rows
+
+A keyed row can also move without appearing or leaving: sorting, inserting at
+the front or shuffling changes the order of the nodes that are already on
+screen. With a `flip` duration the row slides from its old slot to its new one
+over that time, the way Svelte's `flip` animation does.
+
+```goi
+for _, entry := range store.Todos.items {
+	Column {
+		key:  entry.id
+		flip: 200ms
+
+		Text {
+			text: entry.title
+		}
+	}
+}
+```
+
+The slide is paint-only: layout puts the row in its new slot at once and the
+picture catches up. A row that appears or disappears still uses `in` and `out`,
+and its room opens or closes with the same flip time, so a list edit reads as
+one movement. Every keyed row that a fill moves takes part, including the ones
+below an inserted row when the new row has no `in` effect.
 
 ## Composition
 

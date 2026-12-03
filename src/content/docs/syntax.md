@@ -631,6 +631,7 @@ Common to every element: `id`, `width`, `height`, `size`, `minWidth`, `maxWidth`
 `radiusTopLeft`, `radiusTopRight`, `radiusBottomRight`, `radiusBottomLeft`,
 `ripple`,
 `fontFamily`, `shadow`, `visible`, `flex`, `alignSelf`, `scroll`,
+`in`, `out`, `flip`, `key`,
 `opacity`, `backdropBlur`, `zIndex`, `cursor`, `rotate`, `scale`, `hideScrollbar`,
 `autoHideScrollbar`, `scrollbarWidth`, `scrollbarColor`, `scrollShadow`,
 `scrollShadowColor`, `scrollSnapType`, `scrollSnapStop`, `scrollSnapAlign`,
