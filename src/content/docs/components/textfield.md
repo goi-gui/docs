@@ -83,6 +83,17 @@ TextField {
 }
 ```
 
+Without a `label` there is no band to leave: the value and the placeholder are
+centered vertically in the field, which is what a search box or a compact form
+row wants.
+
+```goi
+TextField {
+	placeholder: "Search"
+	leadingIcon: "search"
+}
+```
+
 ## Leading and trailing bodies
 
 The icon properties take a Material Symbols name. When a field needs something
