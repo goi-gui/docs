@@ -17,6 +17,71 @@ The axis is the element's own, so a `Column` moves down, a `Row` or a
 `Carousel` moves sideways, and a `Table` uses its vertical axis. A scroll
 container reports its offset and both edges, and a child can snap to a line.
 
+## Long lists
+
+A list with thousands of rows does not have to build them all. Put
+`virtual: auto` on the scroll container and write the same loop:
+
+```goi
+Column {
+	height:  100%
+	scroll:  true
+	virtual: auto
+
+	for _, entry := range store.Inbox.items {
+		InboxRow {
+			key:   entry.id
+			entry: entry
+		}
+	}
+}
+```
+
+The container keeps a full extent for the scrollbar, but only the rows the
+viewport can show (plus a quarter screen of overscan) are in the tree. Layout,
+paint and the framework's row bookkeeping therefore cost the same for 500 rows
+as for 100,000. The window follows the scroll offset: moving by one row builds
+the row that enters and drops the row that leaves.
+
+- The loop must be a direct child of the scrolled element. A loop nested in
+  another row, or one that is not over a slice, a map or a count, is not
+  windowed; the design keeps every row and a warning names the reason.
+- Give each row a `key:`, as above. A keyed row keeps its nodes and its
+  fragment state while it is in the window; without a key, scrolling out and
+  back rebuilds the row. State that must survive belongs in the store.
+- `Column`, `Row`, `Flex`, `TitleBar`, `List`, `Menu`,
+  `NavigationRail`, `NavigationDrawer`, `Toolbar`, `ButtonGroup`,
+  `Breadcrumb` and `Table` can window. A container that lays its children
+  out itself (a `Wrap`, a `Grid`, a `Carousel`, a `Stack`) falls back to
+  building every row, with a warning. `mainAxisAlign` must be `start`
+  (or unwritten), because centering a short window would not describe the
+  whole list.
+- Row sizes are measured from the rows on screen, so rows of different heights
+  work: the first window sets an estimate for the rows below it, and each newly
+  measured row replaces its own estimate. The scrollbar is approximate until a
+  far row has been seen once.
+- Only the rows in the window are in the tree, so `ByID`, `Descendant`,
+  `OnEach` and `scrollToChild` reach the rows currently built. Scroll to an
+  offset or a position instead of to an off-screen row's id.
+- A keyed row that contains the focused field is kept in the tree but hidden
+  when it scrolls out, so focus and IME composition are not lost; scrolling it
+  back reuses the same nodes. A keyless row cannot be matched again and loses
+  its state, which is the other reason to write `key:`.
+- A windowed `Table` keeps its row APIs on the data index:
+  `RowCount`, `SelectedRows`, `ToggleRow`, `SelectedRow` and the
+  `selectedRow` property count from the start of the data, and the selected
+  band and stripes follow a row as the window moves. `SetCellValue` and
+  `CellValue` still need the row to be built. Sorting the window itself would
+  scramble the list, so a windowed table keeps the store's order; sort the
+  store in response to `onSort` (or before `SetData`) and let the refill show
+  the new order. `SortColumn` still sets the header arrow.
+- `in`/`out` and `flip` run on rows in the window. A row that leaves because
+  it scrolled out disappears without an out effect, which is what keeps
+  scrolling smooth.
+- The scroll container needs a bounded viewport (a height or `flex` for a
+  vertical one, a width for a horizontal one). `virtual: none`, the default,
+  builds every row as before.
+
 ## Scroll snapping
 
 A scroll container can settle on its children. The container says how strictly

@@ -631,12 +631,12 @@ Common to every element: `id`, `width`, `height`, `size`, `minWidth`, `maxWidth`
 `radius`, `radiusTop`, `radiusRight`, `radiusBottom`, `radiusLeft`,
 `radiusTopLeft`, `radiusTopRight`, `radiusBottomRight`, `radiusBottomLeft`,
 `ripple`,
-`fontFamily`, `shadow`, `visible`, `flex`, `alignSelf`, `scroll`,
+`fontFamily`, `shadow`, `visible`, `flex`, `alignSelf`, `scroll`, `virtual`,
 `in`, `out`, `flip`, `key`,
 `opacity`, `backdropBlur`, `zIndex`, `cursor`, `rotate`, `scale`, `hideScrollbar`,
 `autoHideScrollbar`, `scrollbarWidth`, `scrollbarColor`, `scrollShadow`,
 `scrollShadowColor`, `scrollSnapType`, `scrollSnapStop`, `scrollSnapAlign`,
-`scrollPadding`. `ripple` is the press feedback: unwritten follows the
+`scrollPadding`, `virtual`. `ripple` is the press feedback: unwritten follows the
 component's own default, `true` gives a plain element one, `false` takes it away
 from a component that has it. `marginTop`,
 `marginRight`, `marginBottom`, `marginLeft` and `paddingTop`, `paddingRight`,
@@ -700,6 +700,8 @@ can also settle on its children: `scrollSnapType`, `scrollSnapStop` and
 only the moving content: the bar and the shadows stay against the frame, and
 content slides under the padding, so the start padding leaves the view once you
 scroll and the end padding appears after the last child at the end.
+
+`virtual: auto` windows a direct `for` loop of a scroll container, so only the rows in view are built; `none` (the default) builds every row. It measures the rows from layout, so fixed and variable heights both work. See [Long lists](/guide/scrolling/#long-lists) for the loop rules and the fallback.
 
 `cursor` takes any CSS cursor name (`pointer`, `text`, `grab`, `not-allowed`,
 `col-resize`, `wait`, `none`, …). A child inherits it until a descendant writes

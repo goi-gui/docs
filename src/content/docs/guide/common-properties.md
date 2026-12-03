@@ -61,6 +61,7 @@ maximum. `-1` keeps the same meaning there, so existing designs are unchanged.
 | `alignSelf` | enum | `start`, `center`, `end`, `stretch`; overrides the parent's `crossAxisAlign` |
 | `scroll` | bool | scroll when content overflows the box. On by default for `Column`, `Row`, `Flex`, `Carousel` and `NavigationRail`; a vertical container without a height or `flex` hugs its content instead, unless a `Stack` or the `Window` gives it their box. `scroll: false` turns it off, `true` turns it on anywhere |
 | `autoScroll` | bool | follow the end as content grows, which keeps a chat's newest row in view. The follow pauses when the reader scrolls away and resumes at the end |
+| `virtual` | enum | `none` (default) or `auto`: build only the rows a scroll viewport shows. `auto` needs a direct `for` loop over data, and the loop rows should carry a `key`. See [Long lists](/guide/scrolling/#long-lists) |
 | `opacity` | number | 0 to 1, or a percentage such as `50%`; fades the element and its subtree |
 | `backdropBlur` | number or blur gradient | radius in dp of the blur applied to what is already painted behind the element, like CSS `backdrop-filter`, or a `linear-gradient`/`radial-gradient` of radii that fades the blur across the box; 0 (default) is no blur |
 | `zIndex` | number | paint order among siblings; a higher value paints on top, layout is unaffected. It is the stronger claim: a modal overlay names one to stay above a page whose popover panel lifts its branch |
