@@ -2,9 +2,11 @@
 title: "Skeleton"
 ---
 
-A placeholder for content that has not arrived: a rounded block with a highlight
-band that sweeps across it. It stands in for a line of text, a card or a whole
-list while the data loads, so the page keeps its shape instead of jumping.
+A placeholder for content that has not arrived: a rounded block with an animation
+that says "loading". It stands in for a line of text, a card or a whole list
+while the data loads, so the page keeps its shape instead of jumping. `variant`
+picks the animation: `shimmer` sweeps a highlight band across the block, `pulse`
+breathes the whole block.
 
 [All components](/components/)
 
@@ -36,6 +38,13 @@ Column {
 		radius:   16
 		animated: false
 	}
+
+	// A breathing block instead of a sweep.
+	Skeleton {
+		width:   320
+		height:  16
+		variant: pulse
+	}
 }
 ```
 
@@ -43,18 +52,21 @@ Column {
 
 | Property | Type | Notes |
 |---|---|---|
+| `variant` | enum | `shimmer` (default) sweeps a band; `pulse` breathes the block |
 | `color` | color | the block's colour; defaults to `surfaceContainerHighest` |
-| `highlight` | color | the band that sweeps across it; defaults to a lighter shade of `color` |
-| `animated` | bool | the sweep; `false` draws the block still, which is what a screenshot or a reduced-motion build wants |
+| `highlight` | color | the `shimmer` band; defaults to a lighter shade of `color` |
+| `animated` | bool | the animation; `false` draws the block still, which is what a screenshot or a reduced-motion build wants |
 
 Size, radius and opacity are the common box properties: `width`, `height`,
 `radius`, `radiusTop`/`radiusBottom` and the rest. Sizes smaller than the text
 that will replace them keep the page from moving when the content arrives, which
 is the point of the component.
 
-The sweep is drawn from the frame clock, so it costs no timer and no goroutine,
-and a hidden `Skeleton` stops drawing frames. One sweep takes 1.4s and the band is
-a third of the width, so a column of blocks reads as one page loading.
+The animation is drawn from the frame clock, so it costs no timer and no
+goroutine, and a hidden `Skeleton` stops drawing frames. One cycle takes 1.4s:
+`shimmer` sweeps a band a third of the width across the block, so a column of
+blocks reads as one page loading; `pulse` fades the block towards the surface
+behind it and back, which suits a card that should not draw the eye.
 
 ## From Go
 
@@ -62,7 +74,8 @@ a third of the width, so a column of blocks reads as one page loading.
 sk := w.MustByID[*ui.Skeleton]("body")
 sk.Color.Set(0xE7E0ECFF)
 sk.Highlight.Set(0xFFFFFFFF)
-sk.Animated.Set(false) // a still block, for a screenshot or a slow machine
+sk.Variant.Set("pulse") // or "shimmer", the default
+sk.Animated.Set(false)  // a still block, for a screenshot or a slow machine
 ```
 
 The usual switch is to hide the placeholder and show the real node when the
