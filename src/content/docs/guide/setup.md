@@ -43,7 +43,10 @@ import the other spelling explicitly when you need it.
   imports it.
 - Every fragment **instance** gets its own copy of the fragment's setup state.
   Two `Counter {}` calls in one page therefore have two independent `count`
-  values, not one shared value.
+  values, not one shared value, and a fragment used inside a `for` loop gets one
+  copy **per row**: an open or editing flag on one row does not reach its
+  siblings. A row that leaves releases its copy, so a list that adds and removes
+  rows does not keep their state.
 - The file is interpreted once, not once per instance. Each instance carries
   only its variables; a hundred counters cost a few kilobytes, not a hundred
   interpreters. Methods and variadic functions compile too. A file the shared
