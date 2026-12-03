@@ -76,10 +76,18 @@ files are still written and tidy can be run later.
 
 ## What the generated program does
 
-`cmd/main.go` calls:
+`cmd/main.go` opens the window and binds an empty callback:
 
 ```go
-win, err := app.LoadWindow("ui/Main.goi")
+window, err := app.LoadWindow("ui/Main.goi")
+if err != nil {
+	fmt.Fprintln(os.Stderr, err)
+	os.Exit(1)
+}
+
+err = window.Bind(func(w *ui.Window) error {
+	return nil
+})
 ```
 
 The entry is resolved inside the `assets` directory named in `goi.yaml`, so the
@@ -87,6 +95,10 @@ file it opens is `assets/ui/Main.goi`. Hot reload is on by default, so editing
 that file updates the open window. `Main.goi` is the `hello` example: an SVG
 logo from `assets/images/goi.svg` above a greeting. It is the same screen as
 `examples/hello`, so there is a working starting point to edit.
+
+`Bind` is where the app looks its elements up with `ByID`/`MustByID` and
+attaches behaviour. It runs once at start and again after every hot reload,
+which is why app state lives outside it.
 
 The generated `goi.yaml` also gives the app a name and id, names `assets` as the
 assets directory, `cmd` as the entrypoint, sets [`runFlags`](/guide/goi-yaml/) to
