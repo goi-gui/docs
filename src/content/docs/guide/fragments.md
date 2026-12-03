@@ -77,6 +77,9 @@ decides its own layout and the instance places it like any other child.
 - A prop type is written the way Go writes it: a primitive, `[]Ticket`, a map,
   a handler (`func(id string)`) or a declared `type`.
 - Fragments may import fragments. A cycle is an error.
+- Each instance keeps its own setup state and conditionals. A fragment used in a
+  `for` loop is one instance **per row**, so an editing or open flag on one row
+  does not reach its siblings, and removing the row releases that state.
 
 ## Passing values from the store
 
@@ -286,6 +289,54 @@ slot — are not scoped, because they belong to the caller. An instance without 
 
 A design can read a node's property by id, the same way it reads `window.width`:
 `width: panel.width`. The id must be declared in the same file.
+
+## Fragments in a loop
+
+A `for` loop asks one fragment for many copies, and each row is a separate
+**instance**: its props, its `setup` state, its conditionals and its inline
+handlers belong to that row alone.
+
+```goi
+// TodoItem.goi
+props {
+	Title string
+}
+
+setup {
+	var editing = false
+}
+
+Column {
+	if editing {
+		TextField {
+			text:      props.Title
+			autoFocus: true
+		}
+	} else {
+		Text {
+			text:    props.Title
+			onClick: func() { editing = true }
+		}
+	}
+}
+```
+
+```goi
+for _, todo := range store.Todos.items {
+	TodoItem {
+		key:   todo.id
+		Title: todo.title
+	}
+}
+```
+
+Opening one row leaves its siblings closed, and a handler that reads
+`props.Title` reads the title of the row it belongs to. A row the data no
+longer names releases its state, so a list that adds and removes rows does not
+keep one copy per row it ever held.
+
+A `for` loop that rebuilds its rows (no key, or a changed control arm) builds
+new instances, so their setup state starts over.
 
 ## Rules
 

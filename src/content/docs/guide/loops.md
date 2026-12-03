@@ -124,6 +124,12 @@ key: formatf("%s:%d", ticket.Tenant, ticket.Number)
   new one when a fill reorders the list, and gives `in`/`out` the same time to
   open or close the room around it; see
   [Moving rows](/guide/enter-exit/#moving-rows).
+- A fragment used as the row child is one instance per row, setup included: an
+  editing or open flag on one row stays there, and the row releases its state
+  when it leaves.
+- A fragment inside the loop is one instance **per row**: its props, setup state
+  and conditionals are not shared with its siblings, and a removed row releases
+  its copy. See [Fragments in a loop](/guide/fragments/#fragments-in-a-loop).
 
 ## Loop bodies
 

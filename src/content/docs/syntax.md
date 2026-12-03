@@ -188,9 +188,10 @@ element. A shape reads like Go, with the keyword and the name before the body:
 
 A file may declare a `setup` block before its root element. The body is Go
 source, and its names are visible only to the elements written in that same
-file, and each fragment instance gets its own copy of the state. It is meant
-for helpers and small local actions, not app logic; it can read `store.App.`
-values and call store handlers:
+file, and each fragment instance gets its own copy of the state — including
+each row when the fragment is used inside a `for` loop. It is meant for helpers
+and small local actions, not app logic; it can read `store.App.` values and
+call store handlers:
 
 ```goi
 setup {
