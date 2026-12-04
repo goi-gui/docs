@@ -60,6 +60,8 @@ the row that enters and drops the row that leaves.
   work: the first window sets an estimate for the rows below it, and each newly
   measured row replaces its own estimate. The scrollbar is approximate until a
   far row has been seen once.
+  A width or font change makes the cached sizes stale; a row is measured again
+  as it enters the window, so the scrollbar can be approximate in between.
 - Only the rows in the window are in the tree, so `ByID`, `Descendant`,
   `OnEach` and `scrollToChild` reach the rows currently built. Scroll to an
   offset or a position instead of to an off-screen row's id.

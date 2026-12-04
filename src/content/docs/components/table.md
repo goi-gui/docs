@@ -324,7 +324,7 @@ table.SelectedRows()              // []int of selected display indices
 table.ToggleRow(1)                // what a click does, mode included
 table.SetCellValue(1, 0, "Grace") // row, column, value
 table.CellValue(1, 0)             // the value sorting reads
-table.RowCount()                  // rows as shown
+table.RowCount()                  // rows in the data
 ```
 
 `SetCellValue` sets the cell's `value` and, when its content is a `Text`, the
