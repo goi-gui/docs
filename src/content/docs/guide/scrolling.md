@@ -81,6 +81,10 @@ the row that enters and drops the row that leaves.
 - The scroll container needs a bounded viewport (a height or `flex` for a
   vertical one, a width for a horizontal one). `virtual: none`, the default,
   builds every row as before.
+  A container with `scrollSnapType` other than `none` falls back to building
+  every row too: a snap point names a child edge, and rows outside the window
+  have no child to snap to. `virtual` is read while the design is built, so set
+  it in the file; changing the property at run time does not build or drop rows.
 
 ## Scroll snapping
 

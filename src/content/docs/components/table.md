@@ -245,12 +245,27 @@ band so no text shows through it. The header still moves sideways with its
 columns. It needs `showHeader: true` (the default) and `scroll: true`; without
 one of those it does nothing.
 
+### Windowed rows
+
+A table with a large data list can set `virtual: auto` to build only the rows
+in view. `RowCount()` then counts the whole data list, `RowIndex(row)` is the
+row's data index, and `SelectedRows`, `SetSelectedRows`, `ToggleRow` and
+`selectedRow` keep working in data indices as the window moves. Stripes and the
+selected band follow that index too.
+
+A windowed table keeps the store's order: sorting the built window alone would
+scramble the list. Sort the store and let `SetData` rebuild the rows; the header
+still shows the arrow for `sortColumn`. `SetCellValue` and `CellValue` only
+reach a row that is currently built. See [Long lists](/guide/scrolling/#long-lists).
+
 ## Sorting
 
 Clicking a sortable header sorts ascending; clicking it again reverses. The
 order is stable, so equal values keep declaration order. Sorting reorders the
 rows only — no other layout changes — and a selection keeps its meaning, because
-selection counts the rows as they are shown.
+selection counts the rows as they are shown. A table with `virtual: auto`
+keeps its rows in store order and leaves sorting to the store, as described
+above.
 
 ## Selection
 
