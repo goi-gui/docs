@@ -143,10 +143,9 @@ call, `text: greet("…")`.
 
 - A generic function or type is rejected: the bundled Yaegi release does not run
   generic setup code.
-- An inline event function is compiled by the shared setup program. A file whose
-  setup falls back to the per-instance interpreter — a method that reads setup
-  state, a non-primitive parameter, or a variable that holds a function —
-  cannot run inline event functions yet; move that body into a setup function.
+- A variable initializer runs when the setup file is created. Reading `props`
+  or `store` there may see the zero value before the instance is bound; use a
+  function when the value has to follow the current store or props.
 - `onMount` and `onUnmount` take no parameters and return nothing; another
   signature is a diagnostic rather than a silently ignored hook.
 - The generated setup program reserves its own names, including `value`, `call`,
@@ -294,8 +293,10 @@ new value.
 
 Two names are reserved for the framework. `onMount` runs once for each visible
 instance after the page's first frame is painted, and again whenever a condition
-shows it after it was hidden. `onUnmount` runs when a condition hides it, when
-the window closes, or when a hot reload replaces the design:
+shows it after it was hidden, or a virtual row scrolls back into the window.
+`onUnmount` runs when a condition hides it, when the window closes, when a hot
+reload replaces the design, or when a list removes its row (including a virtual
+row scrolling out):
 
 ```goi
 setup {
