@@ -147,8 +147,9 @@ call, `text: greet("…")`.
   or `store` there is not reliable — it may see the zero value, or the
   interpreter may reject the initialization; use a function when the value has
   to follow the current store or props.
-- `onMount` and `onUnmount` take no parameters and return nothing; another
-  signature is a diagnostic rather than a silently ignored hook.
+- `onBeforeMount`, `onMount` and `onUnmount` take no parameters and return
+  nothing; another signature is a diagnostic rather than a silently ignored
+  hook.
 - The generated setup program reserves its own names, including `value`, `call`,
   `store`, `props` and the `goi…` helpers; a declared `type` also cannot reuse a
   shape name. Declaring one is a diagnostic.
@@ -292,16 +293,24 @@ new value.
 
 ## Lifecycle
 
-Two names are reserved for the framework. `onMount` runs once for each visible
-instance after the page's first frame is painted, and again whenever a condition
-shows it after it was hidden, or a virtual row scrolls back into the window.
-`onUnmount` runs when a condition hides it, when the window closes, when a hot
-reload replaces the design, or when a list removes its row (including a virtual
-row scrolling out):
+Three names are reserved for the framework. `onBeforeMount` runs once for each
+visible instance when the design is bound, before the first frame is painted,
+and again just before a hidden instance is shown (a condition, or a virtual row
+scrolling back into the window). It may read `props` and `store` and set up the
+state the first frame uses. `onMount` runs after the page's first frame is
+painted, and again whenever a condition shows an instance after it was hidden,
+or a virtual row scrolls back into the window. `onUnmount` runs when a condition
+hides it, when the window closes, when a hot reload replaces the design, or when
+a list removes its row (including a virtual row scrolling out):
 
 ```goi
 setup {
 	var loading = true
+
+	func onBeforeMount() {
+		// runs before the first frame, so this state is already set when it paints
+		loading = true
+	}
 
 	func onMount() {
 		loading = true
@@ -313,11 +322,14 @@ setup {
 }
 ```
 
-Both hooks run on the UI goroutine. Loading and the first paint never wait for
-them, so the window appears even when a hook does some work. They are not
-design functions: an element cannot call `onMount()` or `onUnmount()`.
+All three hooks run on the UI goroutine. `onBeforeMount` runs while the design
+loads, so the first paint waits for it; keep it short. `onMount` and
+`onUnmount` are queued, so loading and the first paint never wait for them.
+None is a design function: an element cannot call `onBeforeMount()`,
+`onMount()` or `onUnmount()`.
 
-Keep a hook short. A slow hook delays the frame after the first paint. For real
+Keep a hook short. A slow `onBeforeMount` delays the first frame; a slow
+`onMount` or `onUnmount` delays the frame after the first paint. For real
 background work, call a Go store handler and let Go run it in a goroutine; the
 handler posts the result back with `Store.SetData`. Setup state is not safe to
 touch from another goroutine.
