@@ -335,8 +335,8 @@ Editing a design reloads it and evaluates the setup blocks again. Setup
 variables start from their initial values on every reload; keep state that must
 survive in Go outside `Bind`, and push it into the design with `Store.SetData`.
 
-A broken setup block stops the reload and leaves the last working page on
-screen. The error names the `.goi` file and line.
+A broken setup block or inline handler stops the reload and leaves the last
+working page on screen. The error names the `.goi` file and line.
 
 ## Tools
 
@@ -349,8 +349,10 @@ type, and references, rename and document highlight work on it. Both editor
 extensions highlight the body as Go: VS Code includes its Go grammar, and Zed
 injects the Go parser into the block.
 
-`goicheck` evaluates setup blocks, so `goicheck -layout` catches a block that
-does not parse or a function that fails while the page is being checked.
+`goicheck` evaluates setup blocks and type-checks inline event bodies, so
+`goicheck -layout` catches a block that does not parse, an inline handler that
+names something undefined, or a function that fails while the page is being
+checked.
 
 Setup support is a build feature. `auto` in `runFlags` or `buildFlags` detects a
 setup block and adds the `setup` tag; `all` includes it too. Without the tag a
