@@ -144,8 +144,9 @@ call, `text: greet("…")`.
 - A generic function or type is rejected: the bundled Yaegi release does not run
   generic setup code.
 - A variable initializer runs when the setup file is created. Reading `props`
-  or `store` there may see the zero value before the instance is bound; use a
-  function when the value has to follow the current store or props.
+  or `store` there is not reliable — it may see the zero value, or the
+  interpreter may reject the initialization; use a function when the value has
+  to follow the current store or props.
 - `onMount` and `onUnmount` take no parameters and return nothing; another
   signature is a diagnostic rather than a silently ignored hook.
 - The generated setup program reserves its own names, including `value`, `call`,
