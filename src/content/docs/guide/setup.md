@@ -350,7 +350,9 @@ variables start from their initial values on every reload; keep state that must
 survive in Go outside `Bind`, and push it into the design with `Store.SetData`.
 
 A broken setup block or inline handler stops the reload and leaves the last
-working page on screen. The error names the `.goi` file and line.
+working page on screen. The error names the `.goi` file and line. The first
+load checks inline handlers the same way, so a handler that would not compile is
+reported before the window opens.
 
 ## Tools
 
