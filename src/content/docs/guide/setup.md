@@ -143,6 +143,10 @@ call, `text: greet("…")`.
 
 - A generic function or type is rejected: the bundled Yaegi release does not run
   generic setup code.
+- An inline event function is compiled by the shared setup program. A file whose
+  setup falls back to the per-instance interpreter — a method that reads setup
+  state, a non-primitive parameter, or a variable that holds a function —
+  cannot run inline event functions yet; move that body into a setup function.
 - `onMount` and `onUnmount` take no parameters and return nothing; another
   signature is a diagnostic rather than a silently ignored hook.
 - The generated setup program reserves its own names, including `value`, `call`,
