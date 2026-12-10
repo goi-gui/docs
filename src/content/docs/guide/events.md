@@ -140,6 +140,10 @@ A named handler follows the same rule. This is why a handler declared as
 | `onLongPress: store.App.Handler` | `OnLongPress(func(ui.ClickEvent))` | GestureDetector |
 | `onPanStart`, `onPanUpdate`, `onPanEnd` | `OnPanStart/Update/End(func(ui.PanEvent))` | GestureDetector |
 | `onMouseEnter`, `onMouseMove`, `onMouseLeave` | `OnMouseEnter/Move/Leave(func(ui.MouseEvent))` | GestureDetector: the pointer entering, moving over, or leaving its box |
+| `onDragStart`, `onDragEnd` | `OnDragStart/End(func(ui.DragEvent))` | Draggable; the start and the end of one drag |
+| `onDragEnter`, `onDragLeave`, `onDrop` | `OnDragEnter/Leave/Drop(func(ui.DragEvent))` | DropTarget; a drop carries data and index (-1) |
+| `onDropFile` | `OnDropFile(func(ui.DropFileEvent))` | DropTarget and Flex; one path per event |
+| `onMove`, `onDrop`, `onDropFile` | `OnMove(func(ui.ReorderEvent))`, `OnDrop(func(ui.DragEvent))`, `OnDropFile(func(ui.DropFileEvent))` | Flex; see [Drag and drop](/guide/drag-and-drop/) |
 | `onScroll`, `onScrollToEnd`, `onScrollToStart` | `OnScroll(func(ui.ScrollEvent))`, `OnScrollToEnd(func())`, `OnScrollToStart(func())` | any element with `scroll: true`; see [Scrolling](/guide/scrolling/#scroll-events) |
 
 ### Go-only subscriptions

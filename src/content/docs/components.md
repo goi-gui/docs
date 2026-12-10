@@ -24,6 +24,8 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 - [Divider](/components/divider/) — A one-pixel rule between content.
 - [TitleBar](/components/titlebar/) — A Row that moves the window when dragged.
 - [GestureDetector](/components/gesturedetector/) — Wraps a child and reports a double tap, a long press and a pan.
+- [Draggable](/components/draggable/) — Lifts its content for a drag and paints a ghost at the pointer.
+- [DropTarget](/components/droptarget/) — Accepts a dragged element or a desktop file.
 - [Hero](/components/hero/) — Flies a shared element from one page to the same tag on another.
 
 ## Text and content

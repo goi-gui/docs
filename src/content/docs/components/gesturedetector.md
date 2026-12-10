@@ -58,6 +58,7 @@ The child is laid out like a `Stack`: an undeclared child fills the box, and
 | `onMouseEnter` | event | the pointer entered the detector's box |
 | `onMouseMove` | event | the pointer moved while over it, once per move |
 | `onMouseLeave` | event | the pointer left the box, or the window |
+| `dragHandle` | bool | marks this detector as the only place a surrounding [Draggable](/components/draggable/) may be grabbed |
 
 `onClick` comes from every element and fires on a tap without a pan or a long
 press. A double tap fires `onDoubleTap` instead of `onClick` for its second tap,

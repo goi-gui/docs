@@ -59,6 +59,54 @@ other without changing how the page looks.
 
 This is a container: `spacing` and its alias `gap`, `crossAxisAlign` and `mainAxisAlign` are the shared container properties described on [Common properties](/guide/common-properties/#containers-and-spacing).
 
+## Reordering and dropping
+
+A `Flex` is also the list that owns drag and drop. Its direct `Draggable`
+children can be reordered with `onMove`; a child from another list can be
+dropped with `onDrop`; and desktop files arrive through `onDropFile`. Each
+row should carry a `key` and a `flip` duration:
+
+```goi
+Flex {
+	direction: column
+	gap:       8
+	onMove:    store.App.move
+	onDrop:    store.App.drop
+
+	for _, p := range store.App.packages {
+		Draggable {
+			key:    p.id
+			flip:   120ms
+			data:   formatf("%d", p.id)
+			height: 56
+
+			Row {
+				GestureDetector {
+					dragHandle: true
+					width:      32
+					height:     40
+				}
+				Text { text: p.name }
+			}
+		}
+	}
+}
+```
+
+| Property | Type | Notes |
+|---|---|---|
+| `accepts` | enum | `any` (default) internal drags, `files` desktop files, or `all` |
+
+| Event | Handler | Notes |
+|---|---|---|
+| `onMove` | `func(from int, to int)` | A live reorder step; the app moves its slice and calls `Store.SetData` |
+| `onDrop` | `func(data string, index int)` | A drag released from another list |
+| `onDropFile` | `func(path string, index int)` | One desktop file released on the list |
+
+The target `Flex` draws the outline automatically. `onDragEnter` and
+`onDragLeave` are available on `DropTarget` when a design wants its own
+feedback.
+
 ## From Go
 
 ```go

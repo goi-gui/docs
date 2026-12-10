@@ -444,12 +444,14 @@ See [Scale](/guide/scale/) for the worked example and the Go setter.
 | `Window` | yes | `title`, `theme` (`light`, `dark`, or a name the app registered), `themeTransition`, `titleBar` (`system`, `custom`), `resizable`, `minimizable`, `maximizable`, `minimized`, `maximized`, `fullscreen` (all bool; `disableResize` is the older inverse of `resizable`) |
 | `Column` | yes | `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign` |
 | `Row` | yes | `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign` |
-| `Flex` | yes | `direction` (`row`, `column`), and the Row/Column layout properties: `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign` |
+| `Flex` | yes | `direction` (`row`, `column`), `accepts`, and the Row/Column layout properties: `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign`; `onMove`, `onDrop` and `onDropFile` make it a reorderable drop list |
 | `TitleBar` | yes | `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign`; a press that misses its clickable children moves the window |
 | `Stack` | yes | `crossAxisAlign`, `mainAxisAlign` |
 | `ClipRRect` | yes | `crossAxisAlign`, `mainAxisAlign`; clips its children to its rounded box |
 | `Hero` | yes | `tag`, `duration`; a shared element that flies to the same tag on another page (see [Hero](/components/hero/)) |
-| `GestureDetector` | yes | `onDoubleTap`, `onLongPress`, `onPanStart`, `onPanUpdate`, `onPanEnd`, `onMouseEnter`, `onMouseMove`, `onMouseLeave`; lays children out like a `Stack` |
+| `GestureDetector` | yes | `dragHandle`, `onDoubleTap`, `onLongPress`, `onPanStart`, `onPanUpdate`, `onPanEnd`, `onMouseEnter`, `onMouseMove`, `onMouseLeave`; lays children out like a `Stack` |
+| `Draggable` | yes | `data`, `disabled`, `onDragStart`, `onDragEnd`; paints a ghost at the pointer |
+| `DropTarget` | yes | `accepts`, `onDragEnter`, `onDragLeave`, `onDrop`, `onDropFile`; lays children out like a `Stack` |
 | `Positioned` | yes | `left`, `top`, `right`, `bottom`, `translateX`, `translateY` |
 | `Wrap` | yes | `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign` |
 | `Grid` | yes | `columns`, `variant` (`normal`, `masonry`), `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign` |

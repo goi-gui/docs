@@ -78,6 +78,7 @@ export default defineConfig({
 					items: [
 						{ label: "Common properties", slug: "guide/common-properties" },
 						{ label: "Scrolling", slug: "guide/scrolling" },
+						{ label: "Drag and drop", slug: "guide/drag-and-drop" },
 					],
 					collapsed: false,
 				},
@@ -118,6 +119,8 @@ export default defineConfig({
 								{ label: "Divider", slug: "components/divider" },
 								{ label: "TitleBar", slug: "components/titlebar" },
 								{ label: "GestureDetector", slug: "components/gesturedetector" },
+								{ label: "Draggable", slug: "components/draggable" },
+								{ label: "DropTarget", slug: "components/droptarget" },
 								{ label: "Hero", slug: "components/hero" },
 							],
 							collapsed: true,
