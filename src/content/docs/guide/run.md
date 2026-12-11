@@ -74,8 +74,10 @@ The phone app looks like the design from the first pixel:
   resampled into one PNG per density; a project that names none gets the goi
   mark instead of the Android robot.
 - the window background is the framework's surface role in the light and dark
-  schemes, so the moment between the system splash and the first WebGPU frame is
-  the app's own colour rather than black.
+  schemes, and the generated activity keeps its own splash, the icon on that
+  colour, over the surface until the app has presented a frame. Android drops
+  the system splash as soon as the activity draws, so without it the bare
+  surface showed through for about a second before the design was up.
 - coming back from the background redraws: Android hands over a new surface, and
   the renderer is pointed at it instead of presenting into the one it lost.
 
