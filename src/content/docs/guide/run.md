@@ -28,6 +28,50 @@ go run -tags nofakecgo,<runFlags...> ./<entrypoint>
 A project without `<entrypoint>/main.go` or without a `goi.yaml` gets a hint from
 the command.
 
+## Android device
+
+`-d android` builds the project for a phone plugged in over USB and keeps it in
+step with the project while it runs:
+
+```sh
+goi run -d android
+```
+
+The first run generates an `android/` Gradle project next to `goi.yaml` if there
+is none, builds the entrypoint as the `c-shared` library SDLActivity loads,
+installs the debug APK and pushes the design to the app's private directory. The
+app starts from that copy, so a design edit only has to be pushed again.
+
+- `adb devices -l` lists the phones. With one plugged in it is used directly;
+  with several, a terminal prompt asks which one.
+- A design edit (`.goi`, an image, a locale catalog) is pushed to the device and
+  the app reloads it through its own watcher: the edit shows up in about a
+  second.
+- Any other edit, and every `.go` file, rebuilds the library, the APK and
+  reinstalls it, then starts the app again.
+- `Ctrl-C` ends the session; the app stays installed.
+
+It needs an arm64 phone with USB debugging enabled and, on this computer:
+
+| What | Where |
+| --- | --- |
+| Android SDK | `ANDROID_HOME`, else `~/Android/Sdk` |
+| NDK (29 or newer) | `ANDROID_NDK_HOME`, else the newest under `<sdk>/ndk` |
+| Gradle 9 | `GOI_GRADLE`, else `gradle` in `PATH`, else `~/android-deps/gradle-*` |
+| SDL3 Android package | `GOI_SDL3_AAR`, else the newest `*.aar` in `~/android-deps/sdl3-android` |
+| JDK for Gradle | `JAVA_HOME`, else `/opt/android-studio/jbr` |
+
+A missing piece is named in the error, so the command says what to install
+rather than failing inside Gradle.
+
+The generated `android/` is a normal Gradle project: edit it if the app needs an
+activity of its own, a permission or a different icon. `goi run -d android`
+leaves an existing directory alone.
+
+The app id in `goi.yaml` is the Android application id, and the entry point needs
+no Android code of its own: a development build writes a `SDL_main` for the
+package, which prefers the pushed design over the embedded one and otherwise
+runs the same `main` the desktop build runs.
 ## Development logs
 
 `goi run` turns the framework's own logs on. It sets:
