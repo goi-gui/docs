@@ -213,6 +213,11 @@ off := w.OnKey(func(e ui.KeyEvent) {
 })
 _ = off // see Keyboard: do not unsubscribe at the end of Bind
 
+// Files dropped on the window outside a DropTarget.
+w.OnDropFile(func(e ui.DropFileEvent) {
+	openFile(e.Path)
+})
+
 // The size limits are properties, so state lives where every other property
 // does.
 w.Root().SetMinWidth(600)
@@ -236,6 +241,8 @@ a background goroutine updates the window (see [Async work](/guide/async/)).
 
 `OnKey` reports every key press without consuming it; see
 [Keyboard](/system/keyboard/) for the key list and the editing shortcuts.
+`OnDropFile` receives a desktop file dropped outside every `DropTarget`; see
+[Drag and drop](/guide/drag-and-drop/) for card-level drops.
 
 The desktop's language is available to both sides as
 `app.systemLanguage` / `Window.SystemLanguage()`:
