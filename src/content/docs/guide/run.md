@@ -66,12 +66,24 @@ rather than failing inside Gradle.
 
 The generated `android/` is a normal Gradle project: edit it if the app needs an
 activity of its own, a permission or a different icon. `goi run -d android`
-leaves an existing directory alone.
+leaves an existing directory alone, and only adds what is missing.
+
+The phone app looks like the design from the first pixel:
+
+- the launcher icon and Android 12's splash icon come from `goi.yaml`'s `icon:`,
+  resampled into one PNG per density; a project that names none gets the goi
+  mark instead of the Android robot.
+- the window background is the framework's surface role in the light and dark
+  schemes, so the moment between the system splash and the first WebGPU frame is
+  the app's own colour rather than black.
+- coming back from the background redraws: Android hands over a new surface, and
+  the renderer is pointed at it instead of presenting into the one it lost.
 
 The app id in `goi.yaml` is the Android application id, and the entry point needs
 no Android code of its own: a development build writes a `SDL_main` for the
 package, which prefers the pushed design over the embedded one and otherwise
 runs the same `main` the desktop build runs.
+
 ## Development logs
 
 `goi run` turns the framework's own logs on. It sets:
