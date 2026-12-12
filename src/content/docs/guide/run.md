@@ -88,10 +88,13 @@ The phone app looks like the design from the first pixel:
 - the bar icons follow the design: the framework measures the colour behind each
   bar and asks Android for light or dark icons to match, again when the backdrop
   scrolls or a picture changes. `Window.barIcons` forces the choice.
-- the design sits above the keyboard rather than behind it, and a keyboard the
-  system takes away (back, or the keyboard's own hide button) makes the focused
-  field let go, so it does not come back into a field that can no longer be
-  typed into.
+- the design sits above the keyboard rather than behind it, and it moves there
+  with the keyboard: the surface keeps the whole window, so the layout eases its
+  client area up over the same quarter second the keyboard slides instead of
+  snapping a frame ahead of it. A design's own background still reaches the
+  screen edge behind the keyboard. A keyboard the system takes away (back, or
+  the keyboard's own hide button) makes the focused field let go, so it does not
+  come back into a field that can no longer be typed into.
 
 The app id in `goi.yaml` is the Android application id, and the entry point needs
 no Android code of its own: a development build writes a `SDL_main` for the
