@@ -32,6 +32,8 @@ Rectangle {
 | `app.language` | string | the active language: `SetLanguage`'s code, or the desktop's when none was set |
 | `app.systemLanguage` | string | the desktop's language as an ISO 639-1 code: `tr`, `en`, `de`; empty when the platform does not report one |
 | `app.os` | string | `runtime.GOOS`: `linux`, `darwin`, `windows`, `freebsd` |
+| `app.statusBarHeight` | number | the status bar's height in logical pixels; `0` without one |
+| `app.navigationBarHeight` | number | the navigation bar's height in logical pixels; `0` without one |
 
 - `app.mode` is the string form of the scheme's mood, so it feeds any string
   property; `app.theme` is the scheme's own name. A design follows the desktop's
@@ -52,6 +54,23 @@ Rectangle {
   locale change. It is the language, not the region: `tr-TR` reads `tr`.
 - `app.os` is fixed for the life of the process; use it for the one or two
   places where a platform genuinely differs, not to fork a whole design.
+- `app.statusBarHeight` and `app.navigationBarHeight` are the system bars a phone
+  draws over the window. A phone app is edge-to-edge: the design paints under the
+  bars, so a design that would rather not pads with them
+
+  ```goi
+  Column {
+  	paddingTop:    app.statusBarHeight
+  	paddingBottom: app.navigationBarHeight
+  }
+  ```
+
+  Both are logical pixels already, so they compare and add like `padding`. A
+  desktop window has no bars over it and reads `0`, which makes the same design
+  work everywhere. The values arrive with the first insets the phone reports, so
+  a design that pads may see one frame without the padding on startup. The
+  status bar height includes a display cutout. The bars' icons pick light or dark
+  by what the design draws behind them; `barIcons` on `Window` overrides that.
 
 ## `window` — the client area
 

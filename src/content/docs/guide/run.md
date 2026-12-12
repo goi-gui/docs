@@ -80,6 +80,14 @@ The phone app looks like the design from the first pixel:
   surface showed through for about a second before the design was up.
 - coming back from the background redraws: Android hands over a new surface, and
   the renderer is pointed at it instead of presenting into the one it lost.
+- the design draws edge-to-edge, under the status and navigation bars, and pads
+  with `app.statusBarHeight` and `app.navigationBarHeight` when it wants to keep
+  clear of them. A design that does neither keeps the whole window, which is what
+  a full-bleed picture or a gradient behind the bars wants. Android 10 keeps its
+  safe-area layout and the design reads zero.
+- the bar icons follow the design: the framework measures the colour behind each
+  bar and asks Android for light or dark icons to match, again when the backdrop
+  scrolls or a picture changes. `Window.barIcons` forces the choice.
 - the design sits above the keyboard rather than behind it, and a keyboard the
   system takes away (back, or the keyboard's own hide button) makes the focused
   field let go, so it does not come back into a field that can no longer be

@@ -33,6 +33,7 @@ Window {
 	minimized:   false // the live state; the platform reports it back
 	maximized:   false
 	fullscreen:  false // true: fill the display
+	barIcons:    auto  // auto | light | dark: the system bar icons
 }
 ```
 
@@ -53,6 +54,17 @@ Window {
 | `minimized` | bool | asks the window to minimize; `window.minimized` reports the live state |
 | `maximized` | bool | asks the window to maximize; `window.maximized` reports the live state |
 | `fullscreen` | bool | `true` fills the display |
+| `barIcons` | enum | `auto` (default) picks light or dark system bar icons from what the design draws behind them; `light` and `dark` force it |
+
+A phone draws the window edge-to-edge, under the status and navigation bars. The
+design reads their heights as `app.statusBarHeight` and `app.navigationBarHeight`
+when it wants to keep clear of them. The bars' own icons follow the colour behind
+them: `barIcons: auto` measures the band each bar covers and picks light icons
+over a dark backdrop and dark icons over a light one, again whenever the content
+scrolls or a picture changes. `light` and `dark` force the choice, which is what
+a design wants when it knows better than the average colour — a mostly dark photo
+with a white strip under the bar, say. A desktop window has no system bars and
+ignores the property.
 
 `minWidth`/`maxWidth` (and their height pair) are common properties, so a child
 can use them to bound its own layout; on `Window` they also constrain the native
