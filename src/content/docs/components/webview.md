@@ -3,9 +3,10 @@ title: WebView
 ---
 
 A native system web view embedded in the window: **WebKitGTK** on Linux,
-**WebView2** on Windows and **WKWebView** on macOS. The engine draws the page and
-handles pointer and keyboard input itself, and Go can load URLs, run JavaScript
-and receive messages from the page.
+**WebView2** on Windows, **WKWebView** on macOS and the system **WebView** on
+Android. The engine draws the page and handles pointer and keyboard input
+itself, and Go can load URLs, run JavaScript and receive messages from the
+page.
 
 [All components](/components/)
 
@@ -94,11 +95,18 @@ WebView2 has its own channel object, so a page that runs on Windows uses:
 window.chrome.webview.postMessage("ready");
 ```
 
-A page that has to run everywhere can pick one at load time:
+Android's WebView has a JavaScript interface instead, named `goiHost`:
 
 ```js
-(window.chrome?.webview?.postMessage ?? window.webkit.messageHandlers.goi.postMessage)
-	.call(window.chrome?.webview ?? window.webkit.messageHandlers.goi, "ready");
+window.goiHost.postMessage("ready");
+```
+
+The Android backend also installs a shim so the WebKit form keeps working, and
+the portable snippet below picks whichever exists:
+
+```js
+(window.chrome?.webview?.postMessage ?? window.webkit?.messageHandlers?.goi?.postMessage)
+	?.call(window.chrome?.webview ?? window.webkit?.messageHandlers?.goi, "ready");
 ```
 
 ## Limits
@@ -113,6 +121,11 @@ The web view is a **native layer above the GPU surface**, not a painted node:
   `onClick` on the view itself does not fire. Use the page for interaction.
 - On Linux the view needs a Wayland session and the WebKitGTK 4.1 runtime
   (`libwebkit2gtk-4.1-0` on Debian, `webkit2gtk-4.1` on Arch).
+- On Android a `goi://` page is extracted from the design into the app's own
+  temporary directory and loaded as a `file://` page, so its relative CSS,
+  scripts and images travel with it; the system view needs no runtime, and the
+  page's own keyboard is the phone's. `devtools` does nothing there, and `zoom`
+  takes effect on the next load.
 - On Windows the view needs the Edge WebView2 runtime, which current Windows 10
   and 11 install by default. No loader DLL has to ship with the app.
 - On Linux the page's context menu and a `<select>` menu are drawn inside the
