@@ -87,6 +87,19 @@ puts @ and .com in reach, `keyboardType: number` a keypad. The text inputs take
 it, and the [TextField](/components/textfield/#properties) page lists the
 values.
 
+## On a phone
+
+A long press on a field selects the word under the finger and opens a small bar
+above it: copy, paste and select all. Dragging after the press extends the
+selection from the word, a tap anywhere else puts the caret back, and the phone
+gives a light tick as the bar opens. The bar is the framework's, drawn in the
+scheme's colours, so a design needs to do nothing; it appears over the field and
+drops below it when the field starts too near the top of the window.
+
+The keyboard also shapes itself to the field: `keyboardType: emailAddress` puts
+@ and .com in reach, `keyboardType: number` a keypad. The
+[TextField](/components/textfield/#properties) page lists the values.
+
 ## Focus and editing
 
 Text fields and other focusable elements share one focus per window:
