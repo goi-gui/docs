@@ -211,6 +211,45 @@ Window {
 is not valid Go. A setup function may also be called from an event property.
 The [Setup guide](/guide/setup/) covers scope, hot reload and the interpreter.
 
+### Watching values: `effect`
+
+`onMount` may register an effect: a function that runs when one of the values it
+depends on changes. Dependencies are passed as addresses, like any Go code that
+keeps a reference:
+
+```goi
+setup {
+	var name string
+	var saved int
+
+	func onMount() {
+		effect(func() {
+			saved++
+			fmt.Println("name is now", name)
+		}, &name, &store.App.count)
+	}
+}
+```
+
+- Every dependency is written with `&`; a value would be a copy and could never
+  change. `goipls` reports a dependency without it.
+- There must be at least one dependency. `effect(func() {})` is reported by
+  `goipls` and refused at run time.
+- An effect belongs in `onMount`. A handler that calls it would add a
+  registration per call, so anywhere else is an error.
+- The first run is the frame after registration: the value the dependency had
+  when `effect` was called is the baseline, so opening a page does not fire it.
+- The callback runs when a frame starts, once even when several dependencies
+  changed in that frame, and again while a callback changes a value another
+  effect watches. A chain that does not settle is stopped after a few rounds and
+  reported.
+- `onUnmount` (and hiding a fragment, and hot reload) drops the registrations:
+  the instance's effects go with the instance.
+
+A dependency can be a setup variable, a store field, or a prop of the fragment
+instance the setup belongs to. Reading a store field from Go (`SetData`) and
+writing one from setup both count as changes.
+
 ## Grammar
 
 ```text

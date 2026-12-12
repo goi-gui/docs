@@ -285,6 +285,28 @@ The hook runs again for every rebuilt row, so it must be safe to call twice.
 A single row is a loop over a one item list: keep the row in the design and call
 `Store.SetData` with a slice of one. There is no cloned prototype node.
 
+## Watching a field
+
+`Watch` calls a function when a field is written with a value that differs from
+the one it had. It is the Go-side answer to "when this changes, do that": saving
+a board, validating a form, or filling a field derived from another one.
+
+```go
+unwatch := w.Store("Board").Watch("cards", func() { save(board) })
+defer unwatch()
+```
+
+- The callback runs on the UI goroutine **when the next frame starts**, not
+  inside `SetData`, so a frame that writes three fields calls each watcher once.
+- A value written twice with the same contents does not fire: the comparison is
+  by value (`reflect.DeepEqual`), so a rebuilt list with the same rows is quiet.
+- A watcher that writes another watched field runs that field's watcher in the
+  same frame. A watcher that keeps changing its own field is stopped after a few
+  rounds and reported, instead of hanging the frame.
+- The returned function removes the watcher. Hot reload replaces the tree, so
+  every watcher goes with it and `Bind` registers them again.
+- A field the store does not declare is reported when `Watch` is called, the same
+  way `SetData` reports it.
 ## Background work
 
 Store handlers run on the UI goroutine. A slow fetch belongs in a goroutine;

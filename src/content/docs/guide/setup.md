@@ -334,6 +334,40 @@ background work, call a Go store handler and let Go run it in a goroutine; the
 handler posts the result back with `Store.SetData`. Setup state is not safe to
 touch from another goroutine.
 
+## Watching values
+
+`onMount` may register an effect: a callback that runs when one of the values it
+depends on changes. The dependencies are passed as **addresses**, because a
+plain value would be a copy the framework could never see change:
+
+```goi
+setup {
+	var name string
+	var saved int
+
+	func onMount() {
+		effect(func() {
+			saved++
+			fmt.Println("name is now", name)
+		}, &name, &store.App.count)
+	}
+}
+```
+
+- At least one dependency is required, and every one is written with `&`.
+  `goipls` reports both mistakes, and the run refuses them too.
+- An effect belongs in `onMount`; a handler that calls it would register one more
+  watch per call.
+- Registering does not run the callback. The value a dependency had at that
+  moment is the baseline, so showing a page does not fire its effects.
+- Effects run when a frame starts, before layout: once per frame even when
+  several dependencies changed, and again while a callback changes a value
+  another effect watches. A chain that does not settle is stopped after a few
+  rounds and reported.
+- A dependency may be a setup variable, a store field (`&store.App.count`) or a
+  prop of this fragment instance (`&props.count`).
+- `onUnmount`, a hidden instance and a hot reload drop the registrations with the
+  instance; nothing outlives it.
 ## What setup cannot do
 
 - Importing application packages is not supported yet: the interpreter has the
