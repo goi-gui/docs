@@ -185,6 +185,7 @@ android:
   versionCode: 7
   keystore: release.jks
   keyAlias: app
+  orientation: portrait
 ```
 
 - `permissions` are written into the generated `AndroidManifest.xml` once each,
@@ -198,6 +199,10 @@ android:
   `goi pack --os android`. The passwords come from
   `GOI_ANDROID_KEYSTORE_PASSWORD` and `GOI_ANDROID_KEY_PASSWORD`, so they stay out
   of the file.
+- `android.orientation` pins the activity: `portrait`, `landscape`, `sensor`,
+  `sensorPortrait`, `fullSensor` and the other `android:screenOrientation`
+  values. Without it the app follows the phone's rotation setting, and a design
+  written for a phone should usually say `portrait`.
 - `INTERNET` is always declared: a design may load images, a map or a video
   without saying so, and a missing permission there fails deep inside the
   framework instead of at the manifest.

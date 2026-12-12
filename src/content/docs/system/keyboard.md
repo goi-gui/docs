@@ -82,6 +82,11 @@ field.OnSubmit(func(value string) { search(value) })
 `OnSubmit` runs on Enter. Use it instead of comparing `KeyEnter` in `OnKey`
 when the key should act on the focused field.
 
+On a phone the field also chooses its keyboard: `keyboardType: emailAddress`
+puts @ and .com in reach, `keyboardType: number` a keypad. The text inputs take
+it, and the [TextField](/components/textfield/#properties) page lists the
+values.
+
 ## Focus and editing
 
 Text fields and other focusable elements share one focus per window:

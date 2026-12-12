@@ -273,6 +273,7 @@ export default defineConfig({
 						{ label: "File dialogs", slug: "system/file-dialogs" },
 						{ label: "Notifications", slug: "system/notifications" },
 						{ label: "Keyboard", slug: "system/keyboard" },
+						{ label: "Haptics and sharing", slug: "system/mobile" },
 					],
 					collapsed: false,
 				},
