@@ -80,6 +80,10 @@ The phone app looks like the design from the first pixel:
   surface showed through for about a second before the design was up.
 - coming back from the background redraws: Android hands over a new surface, and
   the renderer is pointed at it instead of presenting into the one it lost.
+- the design sits above the keyboard rather than behind it, and a keyboard the
+  system takes away (back, or the keyboard's own hide button) makes the focused
+  field let go, so it does not come back into a field that can no longer be
+  typed into.
 
 The app id in `goi.yaml` is the Android application id, and the entry point needs
 no Android code of its own: a development build writes a `SDL_main` for the
