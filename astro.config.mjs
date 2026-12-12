@@ -274,6 +274,7 @@ export default defineConfig({
 						{ label: "Notifications", slug: "system/notifications" },
 						{ label: "Keyboard", slug: "system/keyboard" },
 						{ label: "Haptics and sharing", slug: "system/mobile" },
+						{ label: "Permissions", slug: "system/permissions" },
 					],
 					collapsed: false,
 				},
