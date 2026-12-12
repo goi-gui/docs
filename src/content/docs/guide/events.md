@@ -184,6 +184,29 @@ disagree about the parameters, which catches a typo in a handler name at load
 time rather than at the first click. See [Store](/guide/store/#passing-handlers)
 for the declaration rules.
 
+## The app leaving the foreground
+
+A phone backgrounds the app when the user presses home or switches away, and a
+desktop hides the tab the same way in a browser. Media players pause at that
+point, because the surface is gone and the sound should stop with the picture;
+the ones that were playing resume when the user comes back. An app that has
+state to save or a list to refresh subscribes to the change:
+
+```go
+w.Bind(func(w *ui.Window) error {
+	w.OnLifecycle(func(paused bool) {
+		if paused {
+			saveDraft()
+		}
+	})
+	return nil
+})
+```
+
+Register it in Bind, like every other window subscription: a hot reload
+replaces the callback. The pause and resume of media is the framework's; the
+callback only tells the app.
+
 ## Values that change
 
 An event is for a thing that happened once. A value that changes belongs in
