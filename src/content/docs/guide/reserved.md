@@ -37,6 +37,7 @@ Rectangle {
 | `app.safeAreaLeft` | number | the display cutout on the left edge in logical pixels, for a phone held sideways |
 | `app.safeAreaRight` | number | the display cutout on the right edge in logical pixels |
 | `app.keyboardHeight` | number | how much of the window the on-screen keyboard takes, eased with the design |
+| `app.textScale` | number | the phone's font-size setting: `1` when it has none, `1.3` for the third larger step |
 
 - `app.mode` is the string form of the scheme's mood, so it feeds any string
   property; `app.theme` is the scheme's own name. A design follows the desktop's
@@ -88,6 +89,20 @@ Rectangle {
   with the layout, so a design can hide a bottom bar while typing:
   `visible: app.keyboardHeight == 0`. It is `0` on a desktop and while the
   keyboard is closed.
+- `app.textScale` is the phone's font-size setting — the accessibility slider in
+  Android's display settings. A design that wants to follow it multiplies its
+  type:
+
+  ```goi
+  Text {
+  	text:     "Inbox"
+  	fontSize: 24 * app.textScale
+  }
+  ```
+
+  The framework's own text keeps the sizes the design gave it, so a card does not
+  grow a title without the design asking. A desktop reads `1`, which leaves the
+  multiplication alone.
 
 ## `window` — the client area
 

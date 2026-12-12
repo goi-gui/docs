@@ -65,3 +65,9 @@ Hit-testing follows the layout box, not the stretched picture, the same way
 `rotate` is drawn without moving the press area. A control scaled up to be easier
 to see still takes a press where it was laid out; give it the larger `width` and
 `height` and scale it below 1 when the box itself should grow.
+
+## The phone's font size
+
+Logical pixels do not follow the system font-size setting; a design that wants
+larger type when the user asks for it multiplies by `app.textScale`. See
+[Reserved names](/guide/reserved/#app--the-scheme-and-the-platform).
