@@ -77,6 +77,7 @@ SearchBar {
 | `filledTrailingIcon` | bool | fills only the trailing icon; `filledIcon` fills both slots |
 | `disabled` | bool | dims the element and blocks input |
 | `readOnly` | bool | shows the value and blocks input from changing it |
+| `keyboardType` | enum | the on-screen keyboard: `text` (default), `number`, `emailAddress`, `url`, `phone`, `name`, `multiline`, `visiblePassword`, `streetAddress` or `datetime` |
 | `autoFocus` | bool | focuses the field as soon as it is shown; off by default |
 
 ## From Go

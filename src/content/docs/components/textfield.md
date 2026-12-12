@@ -34,8 +34,9 @@ An editable single-line field with a label that floats out of the way.
 
 ```goi
 TextField {
-	label: "Email"
-	width: 320
+	label:        "Email"
+	keyboardType: emailAddress
+	width:        320
 }
 
 TextField {
@@ -211,6 +212,7 @@ method too.
 | `filledTrailingIcon` | bool | fills only the trailing icon; `filledIcon` fills both slots |
 | `variant` | enum | `filled` (default), `outlined` |
 | `type` | string | what can be entered: `text` (default), `numeric`, `alpha`, `alphanumeric`, or the characters themselves |
+| `keyboardType` | enum | the on-screen keyboard: `text` (default), `multiline`, `number`, `phone`, `datetime`, `emailAddress`, `url`, `visiblePassword`, `name` or `streetAddress` |
 | `mask` | string | input mask: `#` a digit, `@` a letter, `*` either, `\` makes the next character literal, everything else literal |
 | `color` | color | value, label and placeholder colour; unset keeps onSurface |
 | `disabled` | bool | dims the element and blocks input |

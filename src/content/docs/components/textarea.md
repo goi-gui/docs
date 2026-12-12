@@ -49,6 +49,7 @@ TextArea {
 | `variant` | enum | `filled` (default) or `outlined` |
 | `disabled` | bool | mutes the field and stops edits |
 | `readOnly` | bool | shows the value and blocks input from changing it |
+| `keyboardType` | enum | the on-screen keyboard; `text` (default) takes the multiline keyboard and any other value shapes it, e.g. `emailAddress` |
 | `autoFocus` | bool | focuses the field as soon as it is shown; off by default |
 
 ## Filled and outlined
