@@ -169,6 +169,31 @@ the app. The editor's auto import searches this directory, and its path
 completion offers container paths from it. See [Assets](/guide/assets/) for the
 path forms and the files a picker returns.
 
+## `android`
+
+What the generated phone project asks the system for. It only matters for
+[`goi run -d android`](/guide/run/#android-device).
+
+```yaml
+android:
+  permissions:
+    - internet
+    - camera
+    - android.permission.READ_CONTACTS
+```
+
+- `permissions` are written into the generated `AndroidManifest.xml` once each,
+  in the order given. A bare name is what a person writes and becomes
+  `android.permission.<NAME>`; a dotted name is used as it stands, which is what
+  a permission outside `android.permission` needs.
+- `INTERNET` is always declared: a design may load images, a map or a video
+  without saying so, and a missing permission there fails deep inside the
+  framework instead of at the manifest.
+- A permission the platform grants at runtime still has to be requested: the
+  entry declares it, the app asks for it when it needs it.
+
+An app that adds a `permission` later gets it on the next run; the generator
+adds what is missing and leaves the rest of the manifest alone.
 ## `entrypoint`
 
 The Go package directory [`goi run`](/guide/run/) and [`goi build`](/guide/build/)
