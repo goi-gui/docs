@@ -257,3 +257,13 @@ chat.AutoScrollSmooth(true, 300*time.Millisecond)
 
 The `ScrollEvent` type also carries `MaxX`, `MaxY` and `Progress`, so a handler
 can render a scrollbar or a "jump to latest" button from the same event.
+
+## A pull past the edge
+
+A drag a scroll area cannot follow does not move the content; on a phone it
+answers with a glow instead. The band takes the scheme's `primary` colour, grows
+with the pull up to a small cap, holds while the finger stays down and fades out
+a moment after it lifts. A real scroll clears it, and the wheel does not start
+one: the glow is the touch gesture's answer.
+
+The card in the keyboard demo has one, and nothing in a design turns it on.
