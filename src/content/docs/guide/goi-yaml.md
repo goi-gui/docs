@@ -12,6 +12,8 @@ name: myapp
 id: com.example.myapp
 # Icon for goi pack; without it the usual asset names are tried.
 # icon: assets/icon.png
+# Release version: the Android versionName and the phone package name.
+# version: 1.0.0
 
 # Build tags passed to goi run. nofakecgo and CGO_ENABLED=0 are always
 # used; all turns on every optional feature.
@@ -171,8 +173,8 @@ path forms and the files a picker returns.
 
 ## `android`
 
-What the generated phone project asks the system for. It only matters for
-[`goi run -d android`](/guide/run/#android-device).
+What the generated phone project asks the system for, and how
+[`goi pack --os android`](/guide/pack/#android) signs the package.
 
 ```yaml
 android:
@@ -180,12 +182,22 @@ android:
     - internet
     - camera
     - android.permission.READ_CONTACTS
+  versionCode: 7
+  keystore: release.jks
+  keyAlias: app
 ```
 
 - `permissions` are written into the generated `AndroidManifest.xml` once each,
   in the order given. A bare name is what a person writes and becomes
   `android.permission.<NAME>`; a dotted name is used as it stands, which is what
   a permission outside `android.permission` needs.
+- `android.versionCode` is the integer Android and the Play Store compare; it has
+  to grow with every upload. Without one a release carries 1 and `goi pack` says
+  so.
+- `android.keystore` and `android.keyAlias` are the release signing identity for
+  `goi pack --os android`. The passwords come from
+  `GOI_ANDROID_KEYSTORE_PASSWORD` and `GOI_ANDROID_KEY_PASSWORD`, so they stay out
+  of the file.
 - `INTERNET` is always declared: a design may load images, a map or a video
   without saying so, and a missing permission there fails deep inside the
   framework instead of at the manifest.

@@ -34,6 +34,9 @@ Rectangle {
 | `app.os` | string | `runtime.GOOS`: `linux`, `darwin`, `windows`, `freebsd` |
 | `app.statusBarHeight` | number | the status bar's height in logical pixels; `0` without one |
 | `app.navigationBarHeight` | number | the navigation bar's height in logical pixels; `0` without one |
+| `app.safeAreaLeft` | number | the display cutout on the left edge in logical pixels, for a phone held sideways |
+| `app.safeAreaRight` | number | the display cutout on the right edge in logical pixels |
+| `app.keyboardHeight` | number | how much of the window the on-screen keyboard takes, eased with the design |
 
 - `app.mode` is the string form of the scheme's mood, so it feeds any string
   property; `app.theme` is the scheme's own name. A design follows the desktop's
@@ -71,6 +74,20 @@ Rectangle {
   a design that pads may see one frame without the padding on startup. The
   status bar height includes a display cutout. The bars' icons pick light or dark
   by what the design draws behind them; `barIcons` on `Window` overrides that.
+- `app.safeAreaLeft` and `app.safeAreaRight` are the display cutout on the sides,
+  which only shows when a phone is held sideways. They are `0` in portrait and on
+  a desktop, so a design can always pad with them:
+
+  ```goi
+  Column {
+  	paddingLeft:  app.safeAreaLeft
+  	paddingRight: app.safeAreaRight
+  }
+  ```
+- `app.keyboardHeight` is what the keyboard takes at the bottom right now, eased
+  with the layout, so a design can hide a bottom bar while typing:
+  `visible: app.keyboardHeight == 0`. It is `0` on a desktop and while the
+  keyboard is closed.
 
 ## `window` — the client area
 

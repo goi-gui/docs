@@ -12,6 +12,7 @@ expects:
 | `linux` | `dist/linux-<arch>/<name>-<x86_64\|aarch64>.AppImage` |
 | `darwin` | `dist/darwin-<arch>/<name>.app` |
 | `windows` | `dist/windows-<arch>/<name>-<arch>-setup.exe` |
+| `android` | `dist/android-arm64/<name>-<version>.apk` and `.aab` |
 
 The target defaults to the host, so `goi pack` on Linux writes an AppImage, on
 macOS a `.app` bundle, on Windows an NSIS installer. `--os` and `--arch` choose
@@ -29,6 +30,44 @@ The plain build [`goi build`](/guide/build/) writes stays in the same `dist`
 directory, so the binary can still be run directly. SDL3 is the only thing
 `goi pack` downloads; the external packagers come from the machine and
 [`goi doctor`](/guide/cli/) reports whether they are installed.
+
+## Android
+
+A phone package is a release APK to install and an AAB to upload:
+
+```sh
+goi pack --os android
+```
+
+The design is embedded, so the app runs without a computer, and the
+development log and the pushed-design directory of `goi run -d android` are not
+part of it. `version:` in `goi.yaml` names the package, `android.versionCode`
+is the integer the Play Store compares, and `android.keystore`/`android.keyAlias`
+are the signing identity. The passwords come from the environment, so they never
+land in the project:
+
+```sh
+export GOI_ANDROID_KEYSTORE_PASSWORD=…
+export GOI_ANDROID_KEY_PASSWORD=…        # defaults to the store password
+goi pack --os android
+```
+
+A new keystore is one `keytool` call; keep it out of version control:
+
+```sh
+keytool -genkeypair -v -keystore release.jks -alias app \
+  -keyalg RSA -keysize 2048 -validity 10000
+```
+
+`--debug-sign` signs with the machine's debug keystore instead: the phone
+installs that APK, but the Play Store will not take it. A phone will not install
+a release APK over the debug build of the same app — they carry different
+signatures — so uninstall the development build first or the install fails with
+`INSTALL_FAILED_UPDATE_INCOMPATIBLE`.
+
+`goi pack` updates the version in an `android/` project it generated; a project
+whose Gradle files were edited by hand keeps them, and a release build needs its
+own `signingConfig` (or `apply from: 'goi-release.gradle'`) in that case.
 
 ## Identity and icon
 

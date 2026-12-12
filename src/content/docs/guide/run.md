@@ -71,8 +71,8 @@ leaves an existing directory alone, and only adds what is missing.
 The phone app looks like the design from the first pixel:
 
 - the launcher icon and Android 12's splash icon come from `goi.yaml`'s `icon:`,
-  resampled into one PNG per density; a project that names none gets the goi
-  mark instead of the Android robot.
+  resampled into one PNG per density and an adaptive icon for Android 8+; a
+  project that names none gets the goi mark instead of the Android robot.
 - the window background is the framework's surface role in the light and dark
   schemes, and the generated activity keeps its own splash, the icon on that
   colour, over the surface until the app has presented a frame. Android drops
@@ -88,6 +88,9 @@ The phone app looks like the design from the first pixel:
 - the bar icons follow the design: the framework measures the colour behind each
   bar and asks Android for light or dark icons to match, again when the backdrop
   scrolls or a picture changes. `Window.barIcons` forces the choice.
+- a dark-mode or language change reaches the running app instead of restarting
+  it: `theme: app.systemMode` and `app.systemLanguage` follow the phone, and a
+  hot-reloaded design keeps its state.
 - the design sits above the keyboard rather than behind it, and it moves there
   with the keyboard: the surface keeps the whole window, so the layout eases its
   client area up over the same quarter second the keyboard slides instead of
@@ -100,6 +103,10 @@ The app id in `goi.yaml` is the Android application id, and the entry point need
 no Android code of its own: a development build writes a `SDL_main` for the
 package, which prefers the pushed design over the embedded one and otherwise
 runs the same `main` the desktop build runs.
+
+This is the development build. For a package to install or upload, see
+[Packaging an Android app](/guide/pack/#android): `goi pack --os android` builds a
+release APK and AAB with the design embedded and no development log.
 
 ## Development logs
 
