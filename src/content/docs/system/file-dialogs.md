@@ -34,6 +34,17 @@ if err != nil {
 A dismissed dialog returns `ui.ErrDialogCanceled`, so test it with `errors.Is`
 rather than comparing the error directly.
 
+On a phone the system picks the file, so `OpenFile` and `OpenFiles` work and the
+other two do not:
+
+- **Android** shows the Storage Access Framework picker. The app never sees the
+  document's own path, so the framework copies the chosen file into the app's
+  cache and returns that path. It is the app's to read, and the system may clear
+  it later; `DialogFilters` become the picker's MIME type. `SaveFile` and
+  `OpenFolder` have no equivalent that fits a path-returning call, so they report
+  an error, and an app that exports content shares it instead
+  ([Haptics and sharing](/system/mobile/)).
+
 The calls above block. `app.PickFiles` is the non-blocking form, used by the
 browser and available on the desktop:
 
