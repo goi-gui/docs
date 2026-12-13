@@ -196,8 +196,9 @@ player shows `LoadErr` in its box instead of failing the frame.
 
 A phone has no ffmpeg to install, so `goi` ships one. The first `goi run -d
 android` or `goi pack --os android` downloads ffmpeg's source, builds it with
-the NDK, and caches the binary in `~/android-deps/ffmpeg-android`; every build
-after that copies it into the APK as `libffmpeg.so`. The activity hands Go the
+the NDK together with a static OpenSSL for https, and caches both in
+`~/android-deps`; every build after that copies the player into the APK as
+`libffmpeg.so`. The activity hands Go the
 directory Android extracted the libraries into, because that is the one place an
 app is allowed to execute a binary. The first phone build takes a few minutes
 and the binary adds about 19 MB to the package. `GOI_FFMPEG_ANDROID` names an
