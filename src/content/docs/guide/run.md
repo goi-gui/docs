@@ -50,6 +50,10 @@ app starts from that copy, so a design edit only has to be pushed again.
 - Any other edit, and every `.go` file, rebuilds the library, the APK and
   reinstalls it, then starts the app again.
 - `Ctrl-C` ends the session; the app stays installed.
+- The first phone build also builds ffmpeg for Android, which the
+  [video player](/components/video/#requirements) needs. It downloads the
+  source once, is cached in `~/android-deps/ffmpeg-android`, and adds about
+  14 MB to the package; later builds reuse it.
 
 It needs an arm64 phone with USB debugging enabled and, on this computer:
 

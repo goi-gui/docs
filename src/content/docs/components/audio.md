@@ -194,6 +194,22 @@ single dependency that covers every container and codec a desktop app meets, and
 it is packaged on Linux, macOS and Windows. An app without it still runs: the
 player shows `LoadErr` in its box instead of failing the frame.
 
+A phone has no ffmpeg to install, so `goi` ships one. The first `goi run -d
+android` or `goi pack --os android` downloads ffmpeg's source, builds it with
+the NDK, and caches the binary in `~/android-deps/ffmpeg-android`; every build
+after that copies it into the APK as `libffmpeg.so`. The activity hands Go the
+directory Android extracted the libraries into, because that is the one place an
+app is allowed to execute a binary. The first phone build takes a few minutes
+and the binary adds about 14 MB to the package. `GOI_FFMPEG_ANDROID` names an
+already built binary to use instead of building one.
+
+That build is LGPL: a release that carries it includes the licence as
+`assets/ffmpeg/COPYING.LGPLv2.1`. It keeps every demuxer and decoder a phone
+meets — mp4, m4a, webm, mkv, mp3, flac, ogg, aac, mpeg-ts and HLS — and the
+file, pipe, http, rtmp, rtsp and udp protocols. `https` needs a TLS backend this
+build does not carry yet, so a stream on a phone should be a local file, an
+embedded asset or an `http` URL.
+
 `ui.MediaAvailable()` reports whether a decoder was found, which is what a
 settings page or a fallback message reads.
 
