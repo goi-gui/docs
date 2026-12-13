@@ -187,6 +187,8 @@ export default defineConfig({
 							items: [
 								{ label: "Card", slug: "components/card" },
 								{ label: "Accordion", slug: "components/accordion" },
+								{ label: "TreeView", slug: "components/treeview" },
+								{ label: "TreeItem", slug: "components/treeitem" },
 								{ label: "List", slug: "components/list" },
 								{ label: "ListItem", slug: "components/listitem" },
 								{ label: "Table", slug: "components/table" },

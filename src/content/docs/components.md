@@ -77,6 +77,8 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 
 - [Card](/components/card/) — A Material 3 surface that groups related content.
 - [Accordion](/components/accordion/) — A header with a body that opens and closes under it.
+- [TreeView](/components/treeview/) — A vertical group of tree items, for a file tree or a nested menu.
+- [TreeItem](/components/treeitem/) — One row in a tree: an expanding arrow, leading and trailing bodies, a label and nested rows.
 - [List](/components/list/) — A vertical container for `ListItem`s and `MenuItem`s.
 - [ListItem](/components/listitem/) — One row in a list: leading icon, label, optional supporting line, trailing affordance.
 - [Table](/components/table/) — A sortable data grid with declared columns and rows, selectable and sortable from a design or from Go.
