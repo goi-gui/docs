@@ -199,6 +199,7 @@ method too.
 | `text` | string | current value |
 | `placeholder` | string | shown while the value is empty |
 | `supporting` | string | secondary line under the label |
+| `error` | bool | paints the outline, label and supporting line in the error role |
 | `leadingIcon` | string | leading Material Symbols ligature; wins over `$leading` |
 | `leadingIconColor` | color | leading glyph colour; unset keeps the field's hint colour |
 | `leadingIconSize` | number | leading glyph box; 0 is the 24dp default |
@@ -278,6 +279,32 @@ gradient), `borderColor`/`borderThickness` with the per-side properties, `radius
 `shadow` replace the variant's fill, outline, shape and elevation. A design
 border also wins over the focus colour, so a custom field keeps its own look
 while focused.
+
+## Error state
+
+`error: true` paints the outline (or the filled indicator), the label and the
+supporting line in the theme's error role, and leaves the value readable. The
+message is the design's `supporting` text, so one line says what went wrong:
+
+```goi
+TextField {
+	id:         email
+	label:      "Email"
+	supporting: "Enter a full address"
+	error:      store.Form.emailInvalid
+}
+```
+
+A form checks its fields when the submit button is pressed and sets the flag
+from Go; nothing is validated by the field itself:
+
+```go
+submit.OnClick(func(ui.ClickEvent) {
+	email.Error.Set(!strings.Contains(email.Text.Get(), "@"))
+})
+```
+
+A disabled field keeps its disabled look even with `error: true`.
 
 ## From Go
 

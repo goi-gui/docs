@@ -46,6 +46,7 @@ TextArea {
 | `text` | string | the value; `\n` separates lines |
 | `placeholder` | string | shown while the value is empty |
 | `supporting` | string | helper line under the field |
+| `error` | bool | paints the outline, label and helper line in the error role |
 | `variant` | enum | `filled` (default) or `outlined` |
 | `disabled` | bool | mutes the field and stops edits |
 | `readOnly` | bool | shows the value and blocks input from changing it |
@@ -60,6 +61,16 @@ floating label onto the border and cuts the line behind it; the value starts at
 the top padding, since the label no longer takes a band inside the box. A
 placeholder floats the label in both variants and keeps its own line, and the
 travel is animated the same way as a single-line field.
+
+## Error state
+
+`error: true` paints the outline (or the filled indicator), the label and the
+helper line in the theme's error role; the text itself stays readable. Put the
+reason in `supporting` and set the flag from Go when the form is submitted:
+
+```go
+body.Error.Set(len(strings.TrimSpace(body.Text.Get())) == 0)
+```
 
 ## Behaviour
 
