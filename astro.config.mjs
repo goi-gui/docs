@@ -205,6 +205,7 @@ export default defineConfig({
 								{ label: "MenuItem", slug: "components/menuitem" },
 								{ label: "Popover", slug: "components/popover" },
 								{ label: "Snackbar", slug: "components/snackbar" },
+								{ label: "Banner", slug: "components/banner" },
 								{ label: "Tooltip", slug: "components/tooltip" },
 							],
 							collapsed: true,

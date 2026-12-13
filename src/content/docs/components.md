@@ -90,6 +90,7 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 - [MenuItem](/components/menuitem/) — One row in a menu.
 - [Popover](/components/popover/) — A panel that floats against the box of its children.
 - [Snackbar](/components/snackbar/) — A short, transient message at the bottom of the screen.
+- [Banner](/components/banner/) — A message the page keeps: a severity, optional detail and one action.
 - [Tooltip](/components/tooltip/) — A hint that wraps the control it explains and floats above it on hover.
 
 ## Navigation
