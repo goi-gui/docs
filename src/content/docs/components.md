@@ -101,6 +101,7 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 - [NavigationDrawer](/components/navigationdrawer/) — A modal drawer that lists the same destinations as the rail and bar.
 - [NavigationItem](/components/navigationitem/) — One destination in a navigation bar, rail or drawer.
 - [Breadcrumb](/components/breadcrumb/) — A trail of destinations, with the separators between them.
+- [Pagination](/components/pagination/) — A row of page numbers with previous and next arrows.
 - [Tabs](/components/tabs/) — A tab bar that groups `Tab` children.
 - [Tab](/components/tab/) — One tab in a tab bar.
 
