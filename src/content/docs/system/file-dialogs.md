@@ -30,6 +30,7 @@ if err != nil {
 | `ui.OpenFiles(opts...)` | several selected file paths |
 | `ui.SaveFile(opts...)` | the chosen path, after asking before overwrite |
 | `ui.OpenFolder(opts...)` | one selected directory |
+| `ui.SaveBytes(name, data)` | writes `data` wherever the user chooses; no path returned |
 
 A dismissed dialog returns `ui.ErrDialogCanceled`, so test it with `errors.Is`
 rather than comparing the error directly.
@@ -40,10 +41,21 @@ other two do not:
 - **Android** shows the Storage Access Framework picker. The app never sees the
   document's own path, so the framework copies the chosen file into the app's
   cache and returns that path. It is the app's to read, and the system may clear
-  it later; `DialogFilters` become the picker's MIME type. `SaveFile` and
-  `OpenFolder` have no equivalent that fits a path-returning call, so they report
-  an error, and an app that exports content shares it instead
-  ([Haptics and sharing](/system/mobile/)).
+  it later; `DialogFilters` become the picker's MIME type. A save has the same
+  problem in reverse: the system hands out a document URI, not a path. Use
+  `ui.SaveBytes`, which asks the user where to put the file and writes the bytes
+  there:
+
+  ```go
+  if err := ui.SaveBytes("backup.json", data); err != nil {
+  	if !errors.Is(err, ui.ErrDialogCanceled) {
+  		log.Print(err)
+  	}
+  }
+  ```
+
+  `SaveFile` (a path to write later) and `OpenFolder` (a tree URI, not a
+  directory) keep reporting an error there.
 
 The calls above block. `app.PickFiles` is the non-blocking form, used by the
 browser and available on the desktop:

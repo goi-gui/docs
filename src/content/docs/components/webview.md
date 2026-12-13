@@ -126,6 +126,14 @@ The web view is a **native layer above the GPU surface**, not a painted node:
   scripts and images travel with it; the system view needs no runtime, and the
   page's own keyboard is the phone's. `devtools` does nothing there, and `zoom`
   takes effect on the next load.
+- On Android the view behaves like the browser the phone ships: `alert`,
+  `confirm` and `prompt` are real dialogs, a file input opens the document
+  picker, and a site's camera or microphone request is granted only when the
+  app itself holds that permission (declare it in `goi.yaml` and ask for it with
+  `ui.RequestPermission`). A link the page opens with another scheme (`mailto:`,
+  `tel:`, a custom one) goes to the app that handles it; `http` and `https`
+  pages stay inside the view, and a `target="_blank"` page loads in the same
+  view rather than in a window of its own.
 - On Windows the view needs the Edge WebView2 runtime, which current Windows 10
   and 11 install by default. No loader DLL has to ship with the app.
 - On Linux the page's context menu and a `<select>` menu are drawn inside the
