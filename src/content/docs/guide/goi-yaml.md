@@ -186,6 +186,7 @@ android:
   keystore: release.jks
   keyAlias: app
   orientation: portrait
+  scheme: auth
 ```
 
 - `permissions` are written into the generated `AndroidManifest.xml` once each,
@@ -203,6 +204,11 @@ android:
   `sensorPortrait`, `fullSensor` and the other `android:screenOrientation`
   values. Without it the app follows the phone's rotation setting, and a design
   written for a phone should usually say `portrait`.
+- `android.scheme` is the URL scheme the app answers links on (`auth://...`).
+  Without one the last part of the app id is used, so `id: com.example.auth`
+  answers `auth://`. The activity also becomes a share target for plain text,
+  and Go reads both with `ui.TakeOpenURL` and `ui.TakeSharedText`; see
+  [Mobile](/system/mobile/#links-and-shared-text).
 - `INTERNET` is always declared: a design may load images, a map or a video
   without saying so, and a missing permission there fails deep inside the
   framework instead of at the manifest.

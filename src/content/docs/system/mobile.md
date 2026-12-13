@@ -1,12 +1,13 @@
 ---
-title: "Haptics and sharing"
+title: "Mobile"
 sidebar:
-  label: "Haptics and sharing"
+  label: "Mobile"
 ---
 
-Two calls a phone makes that a desktop does not: a short vibration under the
-finger and the system share sheet. Both are safe to call anywhere; where the
-platform has nothing to do, they do nothing.
+Calls a phone makes that a desktop does not: a vibration under the finger, the
+share sheet, the screen kept on, the app's own directory, whether there is a
+network, and the links and shares the app was opened with. All are safe to call
+anywhere; where the platform has nothing to do, they do nothing.
 
 ## Haptics
 
@@ -53,3 +54,94 @@ if err := ui.Share(link); errors.Is(err, ui.ErrNoShare) {
 The chooser belongs to the system and is fire-and-forget: there is no callback
 that says which application the user picked, and the call returns before the
 sheet is shown.
+## Keeping the screen on
+
+```go
+ui.SetAwake(true)   // while a video, a recipe or a boarding pass is on screen
+ui.SetAwake(false)  // the display may sleep again
+```
+
+A phone keeps its display awake while the request stands; a desktop turns its
+screen saver off and back on. Ask for it when the content starts showing and let
+go when it stops, also when the app goes home, or the phone stays awake behind
+the lock screen:
+
+```go
+w.OnLifecycle(func(paused bool) {
+	ui.SetAwake(!paused && playing)
+})
+```
+
+## The app's own directory
+
+```go
+dir := ui.DataDir()
+if dir == "" {
+	log.Print("this platform has no app directory")
+	return
+}
+path := filepath.Join(dir, "settings.json")
+```
+
+On a phone this is the app's files directory: no other app can read it, it needs
+no permission, and it survives an update. On a desktop it is a directory named
+after the executable inside the user's config directory. The directory exists
+after the call, so a file can be written straight into it.
+
+Do not use it for files the user should find in their own storage; a phone has
+the document picker for those, and `ui.OpenFile` returns a copy of what was
+picked.
+
+## Online or not
+
+```go
+status := w.MustByID[*ui.Label]("status")
+if !ui.Online() {
+	status.Set("Offline")
+}
+```
+
+A phone updates the answer four times a second, so an app can show its offline
+banner and retry button from a tick, before a request fails. A network without
+internet access, such as a captive portal before the login, counts as offline. A
+desktop is assumed online, since the platform does not report it.
+
+## Links and shared text
+
+An app answers its own scheme, `auth://` for `id: com.example.auth` or whatever
+`android.scheme` sets in `goi.yaml`, and appears in every app's share sheet for
+plain text. Try both from a computer:
+
+```sh
+adb shell am start -a android.intent.action.VIEW -d "auth://hello"
+adb shell am start -a android.intent.action.SEND -t text/plain \
+    --es android.intent.extra.TEXT "shared from adb"
+```
+
+Go reads what arrived, once each:
+
+```go
+func Bind(w *ui.Window) error {
+	read := func() {
+		if url := ui.TakeOpenURL(); url != "" {
+			// auth://hello
+		}
+		if text := ui.TakeSharedText(); text != "" {
+			// shared from adb
+		}
+	}
+	read()
+	// A link that arrives while the app is open reuses it, so it is read when
+	// the app comes back rather than at load.
+	w.OnLifecycle(func(paused bool) {
+		if !paused {
+			read()
+		}
+	})
+	return nil
+}
+```
+
+Each value is returned once and then cleared. The system reuses the open app
+instead of starting a second copy, which is why a link that arrives while the
+app is in front lands on the same window.
