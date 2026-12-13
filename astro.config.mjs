@@ -114,6 +114,7 @@ export default defineConfig({
 								{ label: "Positioned", slug: "components/positioned" },
 								{ label: "Wrap", slug: "components/wrap" },
 								{ label: "Grid", slug: "components/grid" },
+								{ label: "SplitView", slug: "components/splitview" },
 								{ label: "AspectRatio", slug: "components/aspectratio" },
 								{ label: "ClipRRect", slug: "components/cliprrect" },
 								{ label: "Divider", slug: "components/divider" },

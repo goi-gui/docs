@@ -19,6 +19,7 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 - [Positioned](/components/positioned/) — Anchors a child inside a Stack.
 - [Wrap](/components/wrap/) — Flows children left to right and starts a new run when the next child does not fit.
 - [Grid](/components/grid/) — Places children in equal-width columns, as rows or packed like a pinboard.
+- [SplitView](/components/splitview/) — Two panes with a draggable divider, for a sidebar and a page.
 - [AspectRatio](/components/aspectratio/) — Sizes its box from a width/height ratio and lets the other axis follow.
 - [ClipRRect](/components/cliprrect/) — Cuts its children to a rounded box.
 - [Divider](/components/divider/) — A one-pixel rule between content.
