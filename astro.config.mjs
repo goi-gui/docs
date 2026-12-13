@@ -173,6 +173,7 @@ export default defineConfig({
 								{ label: "TextField", slug: "components/textfield" },
 								{ label: "SearchBar", slug: "components/searchbar" },
 								{ label: "TextArea", slug: "components/textarea" },
+								{ label: "Select", slug: "components/select" },
 								{ label: "DatePicker", slug: "components/datepicker" },
 								{ label: "TimePicker", slug: "components/timepicker" },
 								{ label: "ColorPicker", slug: "components/colorpicker" },

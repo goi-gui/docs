@@ -66,6 +66,7 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 - [TextField](/components/textfield/) — An editable single-line field with a floating label.
 - [SearchBar](/components/searchbar/) — A text field shaped as a search input, with a leading search glyph.
 - [TextArea](/components/textarea/) — A multiline text field.
+- [Select](/components/select/) — A field that opens a list of options and keeps one.
 - [DatePicker](/components/datepicker/) — A calendar surface for picking a date.
 - [TimePicker](/components/timepicker/) — An M3 time picker with a clock dial or two typed fields, a 12-hour display and AM/PM.
 - [ColorPicker](/components/colorpicker/) — A saturation/value square, hue and alpha bars, and a hex field for picking a colour.
