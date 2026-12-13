@@ -67,6 +67,7 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 - [Rating](/components/rating/) — A row of stars for a small score.
 - [TextField](/components/textfield/) — An editable single-line field with a floating label.
 - [SearchBar](/components/searchbar/) — A text field shaped as a search input, with a leading search glyph.
+- [NumberField](/components/numberfield/) — A numeric text field with a stepper and a range.
 - [TextArea](/components/textarea/) — A multiline text field.
 - [Select](/components/select/) — A field that opens a list of options and keeps one.
 - [DatePicker](/components/datepicker/) — A calendar surface for picking a date.

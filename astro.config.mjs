@@ -174,6 +174,7 @@ export default defineConfig({
 								{ label: "Rating", slug: "components/rating" },
 								{ label: "TextField", slug: "components/textfield" },
 								{ label: "SearchBar", slug: "components/searchbar" },
+								{ label: "NumberField", slug: "components/numberfield" },
 								{ label: "TextArea", slug: "components/textarea" },
 								{ label: "Select", slug: "components/select" },
 								{ label: "DatePicker", slug: "components/datepicker" },
