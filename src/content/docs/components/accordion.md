@@ -48,8 +48,11 @@ A press in the body belongs to the body, so a button there does not close the
 accordion. The box hugs its content: closed it is the header band, open it adds
 the body's height, and a column around it follows without a declared height.
 
-There is no height animation yet: the body appears and disappears with the press,
-and the room it takes changes in the same frame.
+The body opens and closes over 200ms with an ease-in-out curve: its room grows
+(or shrinks) every frame and the content below moves with it instead of jumping.
+A design that loads with `expanded: true` starts open without playing the
+motion, and a press in the middle of the motion turns it around from the share
+already open rather than restarting.
 
 ## Events
 
