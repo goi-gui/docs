@@ -75,6 +75,7 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 ## Containers and lists
 
 - [Card](/components/card/) — A Material 3 surface that groups related content.
+- [Accordion](/components/accordion/) — A header with a body that opens and closes under it.
 - [List](/components/list/) — A vertical container for `ListItem`s and `MenuItem`s.
 - [ListItem](/components/listitem/) — One row in a list: leading icon, label, optional supporting line, trailing affordance.
 - [Table](/components/table/) — A sortable data grid with declared columns and rows, selectable and sortable from a design or from Go.

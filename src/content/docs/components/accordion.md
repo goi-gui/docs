@@ -1,0 +1,68 @@
+---
+title: "Accordion"
+---
+
+A header with a body that opens and closes under it, for details a page keeps
+out of the way until someone asks for them.
+
+[All components](/components/)
+
+## In a .goi file
+
+```goi
+Accordion {
+	label:      "Shipping details"
+	supporting: "Takes 3-5 working days"
+	width:      100%
+
+	Column {
+		padding: 16
+		gap:     8
+
+		Text { text: "Orders leave the warehouse the next working day." role: bodyMedium }
+		Text { text: "Tracking arrives by e-mail." role: bodyMedium }
+	}
+}
+```
+
+The children are the body. A header is painted by the accordion itself, so a
+body starts with the content, not a row of its own.
+
+## Properties
+
+| Property | Type | Notes |
+|---|---|---|
+| `label` | string | the header title |
+| `supporting` | string | a second header line; the band grows from 56 to 72dp |
+| `leadingIcon` | string | a Material Symbols glyph before the title |
+| `trailingIcon` | string | overrides the arrow; by default it is `expand_more` closed and `expand_less` open |
+| `expanded` | bool | whether the body is showing; `false` by default |
+| `disabled` | bool | mutes the header and stops it from opening |
+
+Every element also accepts the [common properties](/guide/common-properties/).
+
+## Behaviour
+
+A press on the header flips `expanded` and fires `onToggle` with the new state.
+A press in the body belongs to the body, so a button there does not close the
+accordion. The box hugs its content: closed it is the header band, open it adds
+the body's height, and a column around it follows without a declared height.
+
+There is no height animation yet: the body appears and disappears with the press,
+and the room it takes changes in the same frame.
+
+## Events
+
+| Event | Payload | Notes |
+|---|---|---|
+| `onToggle` | `bool` | the header was pressed; the payload is the new state |
+
+## From Go
+
+```go
+details := w.MustByID[*ui.Accordion]("details")
+details.Expanded.Set(true)
+details.OnToggle(func(open bool) {
+	log.Print("details: ", open)
+})
+```

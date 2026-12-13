@@ -185,6 +185,7 @@ export default defineConfig({
 							label: "Containers and lists",
 							items: [
 								{ label: "Card", slug: "components/card" },
+								{ label: "Accordion", slug: "components/accordion" },
 								{ label: "List", slug: "components/list" },
 								{ label: "ListItem", slug: "components/listitem" },
 								{ label: "Table", slug: "components/table" },
