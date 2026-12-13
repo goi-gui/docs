@@ -72,7 +72,7 @@ own `signingConfig` (or `apply from: 'goi-release.gradle'`) in that case.
 A phone package also carries goi's ffmpeg, which the
 [video player](/components/video/#requirements) decodes with: the first Android
 build compiles it once (a few minutes, cached in `~/android-deps/ffmpeg-android`)
-and adds about 14 MB. It is LGPL, so the package includes
+and adds about 19 MB. It is LGPL, so the package includes
 `assets/ffmpeg/COPYING.LGPLv2.1`.
 
 ## Identity and icon
