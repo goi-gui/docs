@@ -136,6 +136,11 @@ An explicit value wins, so `GOI_DEBUG=FALSE` and `GOI_DEBUG=0` both disable the
 lines. `LOGGER_OUTPUT_FORMAT=logfmt` is sent by `goi run` regardless of the
 environment, so a run always uses that format.
 
+A phone has no console, so `goi run -d android` holds the development build's
+output in the app's private `files/goi.log` and prints it in this terminal as it
+grows. That covers the framework's lines and the app's own `fmt.Println`. After
+the session, `adb shell run-as <id> cat files/goi.log` reads the same file.
+
 The same switch works on a built app. [`goi build`](/guide/build/) leaves the logs
 off by default, and the operator can turn them on:
 
