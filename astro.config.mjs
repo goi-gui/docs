@@ -207,6 +207,8 @@ export default defineConfig({
 								{ label: "BottomSheet", slug: "components/bottomsheet" },
 								{ label: "SideSheet", slug: "components/sidesheet" },
 								{ label: "Menu", slug: "components/menu" },
+								{ label: "Menubar", slug: "components/menubar" },
+								{ label: "ContextMenu", slug: "components/contextmenu" },
 								{ label: "MenuItem", slug: "components/menuitem" },
 								{ label: "Popover", slug: "components/popover" },
 								{ label: "Snackbar", slug: "components/snackbar" },

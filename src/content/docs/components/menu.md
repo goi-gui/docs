@@ -36,6 +36,11 @@ Menu {
 
 This is a container: `spacing` and its alias `gap`, `crossAxisAlign` and `mainAxisAlign` are the shared container properties described on [Common properties](/guide/common-properties/#containers-and-spacing). Rows stretch across the menu by default, so a selected row highlights the full width; `crossAxisAlign` overrides that.
 
+## In a bar or at the pointer
+
+A `Menu` is also the panel a [Menubar](/components/menubar/) and a
+[ContextMenu](/components/contextmenu/) open: write it in their `$menu` slot.
+
 ## From Go
 
 ```go

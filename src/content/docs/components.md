@@ -93,6 +93,8 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 - [SideSheet](/components/sidesheet/) — A surface anchored to a side edge, for settings or detail.
 - [Menu](/components/menu/) — A popup list of `MenuItem`s.
 - [MenuItem](/components/menuitem/) — One row in a menu.
+- [Menubar](/components/menubar/) — A row of menu titles, each opening a menu under it.
+- [ContextMenu](/components/contextmenu/) — Content that opens a menu where the pointer was.
 - [Popover](/components/popover/) — A panel that floats against the box of its children.
 - [Snackbar](/components/snackbar/) — A short, transient message at the bottom of the screen.
 - [Banner](/components/banner/) — A message the page keeps: a severity, optional detail and one action.
