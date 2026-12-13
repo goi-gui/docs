@@ -39,6 +39,14 @@ A phone package is a release APK to install and an AAB to upload:
 goi pack --os android
 ```
 
+It is built for `arm64-v8a`, which every phone and the Play Store take. For an
+emulator or an x86 Chromebook, ask for the other ABI — the output lands in
+`dist/android-x86_64/`:
+
+```sh
+goi pack --os android --abi x86_64
+```
+
 The design is embedded, so the app runs without a computer, and the
 development log and the pushed-design directory of `goi run -d android` are not
 part of it. `version:` in `goi.yaml` names the package, `android.versionCode`

@@ -44,6 +44,12 @@ app starts from that copy, so a design edit only has to be pushed again.
 
 - `adb devices -l` lists the phones. With one plugged in it is used directly;
   with several, a terminal prompt asks which one.
+- The ABI comes from the device: a phone answers `arm64-v8a`, an emulator on a
+  computer `x86_64`, and goi builds the app, SDL3 and the player for that one.
+  Switching between a phone and an emulator rebuilds for the other ABI instead
+  of installing a package the device cannot run.
+- `ANDROID_SERIAL` picks the device without the prompt, the way `adb` reads it.
+  Set it to `emulator-5554` (or a phone's serial) when both are connected.
 - A design edit (`.goi`, an image, a locale catalog) is pushed to the device and
   the app reloads it through its own watcher: the edit shows up in about a
   second.
