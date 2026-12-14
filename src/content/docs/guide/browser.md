@@ -151,6 +151,35 @@ The wasm file, `wasm_exec.js` and `index.html` are the whole page; serving that
 directory is enough. `goi build` adds `buildFlags` and embeds the design, so the
 browser and desktop builds start from the same `goi.yaml`.
 
+## Installable and offline
+
+`goi build --os js --arch wasm` writes a complete installable site into
+`dist/js-wasm/` beside the wasm:
+
+- `index.html` — a full-viewport canvas page with a small loading overlay that
+  fades on `goi-ready`, the WebAssembly loader and service-worker registration.
+- `wasm_exec.js` — copied from Go's `GOROOT`.
+- `manifest.webmanifest` — standalone display, the app name, id from
+  `goi.yaml` and 192px/512px icons.
+- `icon-192.png` and `icon-512.png` — resized from the project's `icon:` file,
+  or a generated purple mark when the project has no usable icon.
+- `service-worker.js` — precaches the page, wasm, shim, manifest and icons.
+  Navigation requests use the network first and fall back to the cached
+  `index.html`; other same-origin GET requests use the cache first and fill it
+  from the network. The cache name includes a hash of the wasm, manifest and
+  icons, so a new build replaces the old cache on the next online visit.
+- `<name>.wasm` — the same browser build as before.
+
+Serve the directory over HTTPS (or `http://localhost` for testing) to get the
+service worker and install prompt. After the first load, opening the app
+offline shows the cached page and wasm; an online load refreshes the
+navigation cache for the next visit. The development server (`goi serve`) does
+not write these production sidecars because it serves its own hot-reload page.
+
+Your own `index.html` or asset files with the same names in the output
+directory are overwritten by the next browser build; put custom pages outside
+`dist/js-wasm/` or build with your own script if you need a hand-written shell.
+
 ## What a design can rely on
 
 Everything the painter draws works the same way: shapes, gradients, shadows,
