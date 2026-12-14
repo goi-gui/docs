@@ -85,8 +85,7 @@ uitest.GoldenImage(t, "save_button", img)
 tolerance for GPU-driver and multisample rounding (mean channel difference at
 most 2 of 255, no single channel over 128). Run `go test -update` to accept a
 changed image and commit the PNG with the test. The headless renderer follows
-the window renderer's shaders, fonts, image atlas and gradients; backdrop blur
-(`Backdrop`) and theme `Wipe` passes need a window surface and return an error
-in headless mode. Skip the test when `Image` reports that no headless adapter or
-device is available so the suite stays runnable on machines without a GPU or
-software Vulkan.
+the window renderer's shaders, fonts, image atlas and gradients, including
+backdrop blur (`Backdrop`) and theme `Wipe` passes. Skip the test when `Image`
+reports that no headless adapter or device is available so the suite stays
+runnable on machines without a GPU or software Vulkan.
