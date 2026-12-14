@@ -304,6 +304,56 @@ above.
 Indices are display indices, so a selection stays on the row the reader sees
 after a sort. The `OnSelect` event reports the row that was toggled.
 
+## Filtering and grouping
+
+`filter` narrows the visible rows without rebuilding them: every whitespace-
+separated word of the query has to appear in the row's cell values,
+case-insensitively. Go can set it with `table.SetFilter(query)`; the selection
+and sort indexes follow the rows that remain.
+
+`groupBy` names a column key and inserts a header band above each run of rows
+with the same value in that column. Rows are kept contiguous by group and the
+active sort still decides the order inside a group. `table.GroupBy("role")`
+sets it from Go, and `table.GroupBy("")` clears it.
+
+```go
+people.SetFilter("engineer")
+people.GroupBy("role")
+```
+
+## Moving and freezing columns
+
+`table.MoveColumn(from, to)` reorders a column and the matching cell in every
+row; `MoveColumnByKey("age", 0)` finds it by its `columnKey`. The sorted column
+follows its column, and sort indexes remain display indexes.
+
+```go
+people.MoveColumnByKey("age", 0)
+```
+
+`frozenColumns: 1` keeps the leading columns in place while the rest of a wide
+table scrolls horizontally. The header and each row inside that strip stay at
+the leading edge, with the stripes and selection band repainted behind them;
+clicks and header sorts land on the frozen cells. In a right-to-left window the
+strip sits on the trailing edge.
+
+## Editing cells
+
+A `TableCell` with `editable: true` opens an inline editor on a click. The
+first `Text` child is what the editor commits into, the `value` becomes the
+sort key, and Enter or leaving the cell commits; Escape discards the edit. The
+table reports the committed value with `OnCellEdit`, using display indexes
+after filtering, sorting and column moves:
+
+```go
+people.OnCellEdit(func(e ui.CellEditEvent) {
+	store.SaveCell(e.Row, e.Column, e.Value)
+})
+```
+
+Passing a cell to `SetCellValue(row, column, value)` still edits it
+programmatically without opening the editor.
+
 ## From Go
 
 ```go
@@ -347,6 +397,9 @@ rebuilding the loop is the usual way to replace every row.
 | `selectable` | enum | `none` (default), `single`, `multiple`; see [Selection](#selection) |
 | `selectedRow` | number | selected row index, `-1` (default) for none; seeds single mode |
 | `selectionColor` | color | the band under selected rows; defaults to `secondaryContainer` |
+| `filter` | string | show rows whose values contain every word of the query; Go's `SetFilter` sets it |
+| `groupBy` | string | column key to group rows by, with a header band for each group; Go's `GroupBy` sets it |
+| `frozenColumns` | number | keep this many leading columns fixed while the rest scroll sideways |
 
 ### `TableColumn`
 
@@ -405,6 +458,7 @@ column's. The usual child is a single `Text`, but a `Chip`, a `Switch` or a smal
 | `icon` | string | optional Material Symbols glyph drawn before the children |
 | `filledIcon` | bool | draws the cell glyph in the filled instance; `false` (default) is outlined |
 | `align` | enum | overrides the column's alignment for the cell's content |
+| `editable` | bool | click opens an inline editor; committing emits `CellEdit` from Go |
 
 `value` is what `sortColumn`, `Table.Sort` and `SortBy` compare, so a column of
 formatted dates can still sort by ISO text:
