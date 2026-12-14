@@ -279,7 +279,7 @@ ShadowLayer = Number Number [ Number [ Number ] ] [ Color | Ident ] [ "inset" ]
 EventHandler = Ident ":" ("store" | "data" | "props") "." Ident
                "(" [ Value { "," Value } ] ")"
 Value     = String | Number | Bool | Color | Ident | Map | Call | FuncLit | Expression
-Call      = "formatf" "(" Value { "," Value } ")"
+Call      = Ident "(" [ Value { "," Value } ] ")"
 FuncLit   = "func" "(" [ Param { "," Param } ] ")" [ Type ] "{" GoSource "}"
 Param     = Ident Type
 Map       = "{" [ MapEntry { "," MapEntry } [","] ] "}"
@@ -306,7 +306,7 @@ juxtaposed tokens rather than one literal. A declared type is
 declaration. A setup or handler call can feed a property, a condition or a range. An event
 property takes a function value, never a call: a store handler, a props
 callback, a setup function or an inline `func(...) { ... }` written in Go. The
-call appears as the `formatf` builtin or a setup/handler call inside a `Value`.
+call appears as a builtin (`formatf`, `t`, `formatNumber`, …) or a setup/handler call inside a `Value`.
 
 An inline function's braces hold raw Go, formatted by `goifmt`. It captures the
 loop rows around it, the fragment's `props`, the file's setup values and
@@ -965,6 +965,44 @@ like `formatf`. A missing key falls back to the fallback language, then to the
 key itself, and the i18n folder is optional: without it every call shows its
 key.
 
+`tn` chooses a plural form from the active language's rules, and `tg` chooses a
+gender-specific form:
+
+```goi
+Text {
+	text: tn("cart.items", store.App.Count, formatNumber(store.App.Count))
+}
+
+Text {
+	text: tg("friend.label", person.gender, person.name)
+}
+```
+
+The catalog writes those forms as nested objects: `cart.items.one`,
+`cart.items.other`, and `friend.female`, `friend.male`, `friend.other`.
+`tn` falls back to `.other` and then the bare key; `tg` does the same after the
+requested gender. Later arguments fill the chosen pattern's verbs.
+
+### formatNumber, formatPercent, formatCurrency and formatDate
+
+These format a value for the active language instead of with Go's fixed
+`fmt` rules:
+
+```goi
+Text { text: formatNumber(1234567.89, 2) }
+Text { text: formatPercent(0.125, 1) }
+Text { text: formatCurrency(1234.5, "TRY") }
+Text { text: formatDate("2026-12-14", "medium") }
+```
+
+`formatNumber` uses the locale's separators and digits; its optional second
+argument caps fraction digits. `formatCurrency` takes an ISO code and uses the
+locale's symbol placement. `formatDate` takes an ISO date, RFC 3339 value or
+Unix timestamp (seconds or milliseconds) and one of `short`, `medium` (the
+default), `long`, `time` or `datetime`. The month names ship for English,
+Turkish, German, French, Spanish, Italian, Portuguese, Russian, Japanese,
+Chinese and Korean; other codes use English month names.
+
 ### Builtins
 
 Go's pure builtins are available in a value:
@@ -973,6 +1011,12 @@ Go's pure builtins are available in a value:
 |---|---|
 | `formatf(pattern, …)` | a string built with Go's `fmt` verbs |
 | `t(key, …)` | a translation from the `i18n` catalogs |
+| `tn(key, count, …)` | a plural translation chosen by count |
+| `tg(key, gender, …)` | a gender-specific translation |
+| `formatNumber(value, decimals?)` | the number with the active language's separators |
+| `formatPercent(value, decimals?)` | a fraction as a local percentage |
+| `formatCurrency(value, code)` | an amount in an ISO currency |
+| `formatDate(value, style?)` | an ISO date or Unix timestamp as a local date |
 | `len(x)` | the length of a string, a list or a map, or a slot's element count (`len($children)`) |
 | `cap(x)` | a list's capacity; a design list has no spare capacity, so this is its length |
 | `min(a, b, …)` | the smallest number or string |

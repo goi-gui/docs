@@ -46,7 +46,8 @@ it lives in an imported fragment. Completion knows:
 - the `id`s the file declares, and their properties after `panel.`;
 - `store.App.` and `props.` declarations with their Go types;
 - handler values and inline functions valid for an event property, and the
-  builtins `formatf`, `len`, `cap`, `min`, `max`;
+  builtins `formatf`, `t`, `tn`, `tg`, `formatNumber`, `formatCurrency`,
+  `formatDate`, `len`, `cap`, `min`, `max`;
 - the icon names the embedded Material Symbols font actually contains;
 - for a fragment instance, its props, the root properties it lets you override
   and the slots it fills;
