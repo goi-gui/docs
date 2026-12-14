@@ -254,6 +254,7 @@ export default defineConfig({
 								{ label: "CircularProgress", slug: "components/circularprogress" },
 								{ label: "LoadingIndicator", slug: "components/loadingindicator" },
 								{ label: "Skeleton", slug: "components/skeleton" },
+								{ label: "Timeline", slug: "components/timeline" },
 							],
 							collapsed: true,
 						},

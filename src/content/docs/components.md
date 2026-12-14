@@ -130,6 +130,7 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 - [CircularProgress](/components/circularprogress/) — A circular progress ring.
 - [LoadingIndicator](/components/loadingindicator/) — The M3 indeterminate loading shape.
 - [Skeleton](/components/skeleton/) — A shimmering placeholder for content that has not arrived.
+- [Timeline](/components/timeline/) — A vertical feed of events with a rail, time, title, supporting text and optional icon markers.
 
 ## Media
 
