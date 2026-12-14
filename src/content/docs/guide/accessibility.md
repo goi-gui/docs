@@ -75,14 +75,20 @@ reader cannot see — a saved file, a failed request, a new message.
 ui.Announce("Saved")
 ```
 
-## Current limits
+## Android
 
-The semantic tree and overrides are in place, and Android announcements are
-wired. The platform **node bridge** — the tree a screen reader explores with
-swipe and focus — is the next step: Android's `AccessibilityNodeProvider`, then
-AT-SPI on Linux and UIA on Windows. Until then a screen reader cannot navigate
-the design by itself, and keyboard traversal is the accessible path: `Tab`
-moves between focusable elements, and controls answer their own keys.
+The generated activity carries a transparent `GoiA11yView` with an
+`AccessibilityNodeProvider`. TalkBack can explore the tree, focus a node, click
+it, and replace a text field's value; those actions come back to the UI
+goroutine through `ui.PerformAccessibilityAction`. Announcements go through
+`ui.Announce`. The virtual nodes carry the same bounds as the drawing, so
+exploring by touch follows what is on screen.
+
+The remaining limits are desktop bridges (AT-SPI on Linux, UIA on Windows) and
+fine-grained actions: a slider or rating focuses rather than steps, a banner's
+action is part of the banner rather than a separate node, and a table cell
+selects its row through a normal click rather than a row action. Expanded state
+is read from the name and role for now.
 
 `semanticsHidden` and `semanticsLabel` do not change layout or painting. A node
 whose box is empty is left out of the tree because there is nothing to point at.
