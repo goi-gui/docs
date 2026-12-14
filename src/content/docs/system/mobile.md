@@ -277,6 +277,39 @@ Desktop webcams need no permission, and browser builds return
 the screen. A front camera is not mirrored automatically; `Facing` reports
 `"front"`, `"back"` or `"unknown"`.
 
+## Background tasks
+
+A goroutine keeps running while the app is alive, but Android may freeze or kill
+a backgrounded app. `ui.StartBackground` keeps the process alive with a
+foreground service and an ongoing notification while long work is running. On a
+desktop or browser the call only tracks state, since a goroutine already keeps
+running there.
+
+```go
+task := ui.StartBackground("Syncing", "Starting")
+go func() {
+	for pct := 0; pct <= 100; pct += 10 {
+		time.Sleep(time.Second)
+		task.Update("Syncing", fmt.Sprintf("%d%%", pct))
+	}
+	task.Stop()
+}()
+```
+
+`Update` changes the notification title and body (the service picks it up within
+about half a second); `Stop` ends the task and, when it was the last one, stops
+the service and removes the notification. Calling `Stop` twice is safe. If
+several tasks are active, the most recently started or updated one supplies the
+notification text and the body gets a `(+N more)` suffix. The Android project's
+manifest already declares `FOREGROUND_SERVICE_DATA_SYNC`, so no extra permission
+is needed. On Android 13 and newer the first task asks for notification
+permission; denying it still keeps the service running, but Android hides the
+notification. Start tasks while the app is visible: Android 12 and newer block
+foreground-service starts from the background. Background tasks are not
+persisted across process death, and Android's own limits on data-sync
+foreground services still apply; use `NotifyAt` for reminders that must survive
+a restart.
+
 ## Home screen shortcuts and widgets
 
 `goi.yaml` can add launcher shortcuts and a small home-screen widget without
