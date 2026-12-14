@@ -2,9 +2,9 @@
 title: "Select"
 ---
 
-A field that opens a list of options and keeps one. The options are a plain
-string list, so a design can write them inline and an app can replace them from
-Go.
+A field that opens a list of options and keeps one, or several. The options are
+a plain string list, so a design can write them inline and an app can replace
+them from Go.
 
 [All components](/components/)
 
@@ -25,6 +25,20 @@ list opens on a press and closes when a row is picked, when the same field is
 pressed again, when Escape is pressed, or when a press lands anywhere else. A
 second select closes the first.
 
+`multiple: true` turns the same field into a multi-select: every row carries a
+checkbox, a press toggles it and the list stays open. The choices are written as
+a number list, and the field shows the values joined by a comma.
+
+```goi
+Select {
+	label:           "Toppings"
+	options:         ["Cheese", "Olives", "Mushrooms", "Peppers"]
+	multiple:        true
+	selectedIndices: [0, 2]
+	width:           280
+}
+```
+
 ## Properties
 
 | Property | Type | Notes |
@@ -32,7 +46,9 @@ second select closes the first.
 | `label` | string | floats above the value once there is one |
 | `placeholder` | string | shown while nothing is chosen |
 | `options` | list of strings | the choices, in order |
-| `selectedIndex` | number | the chosen option; `-1` means none |
+| `selectedIndex` | number | the chosen option in single mode; `-1` means none |
+| `multiple` | bool | keeps several choices instead of one |
+| `selectedIndices` | list of numbers | the chosen options in multiple mode |
 | `open` | bool | whether the list is showing; the design can read it |
 | `supporting` | string | helper line under the field |
 | `error` | bool | paints the field and its helper line in the error role |
@@ -47,10 +63,11 @@ Every element also accepts the [common properties](/guide/common-properties/).
 
 A click opens the list under the field, or above it when that leaves more room.
 Long lists show at most six rows and scroll with the wheel or by dragging the
-list; a chosen row carries a check. A drag does not pick a row, so a finger can
-scroll a list on a phone and a tap then picks. The keyboard works once the field has focus: Up and Down move the
-highlighted row, Home and End jump to the ends, Enter picks it, Escape closes,
-and Tab closes the list and moves on.
+list; a chosen row carries a check, or a filled checkbox in multiple mode. A
+drag does not pick a row, so a finger can scroll a list on a phone and a tap
+then picks. The keyboard works once the field has focus: Up and Down move the
+highlighted row, Home and End jump to the ends, Enter picks the row (or toggles
+it in multiple mode), Escape closes, and Tab closes the list and moves on.
 
 A press outside the field and its list dismisses the list and still reaches what
 it hit, so a click on a button next to an open select does both.
@@ -67,8 +84,16 @@ country.Select.On(func(index int) {
 country.SelectIndex(2) // writes the choice, fires Select and closes
 country.SetOpen(true)
 country.Toggle()
+
+toppings := w.MustByID[*ui.Select]("toppings")
+toppings.Select.On(func(index int) { save(toppings.SelectedValues()) })
+toppings.ToggleIndex(1)                          // add 1, or remove it
+toppings.SetSelectedIndices([]int{0, 3})         // replace the whole set
+toppings.SelectedIndices()                       // [0 3]
+toppings.SelectedValues()                        // ["Cheese" "Peppers"]
 ```
 
-`Selected()` returns the chosen option, or `""` when none is chosen. The field
-validates nothing itself: a form checks the choice when it is submitted and sets
-`error` (and `supporting`) the way a text field does.
+`Selected()` returns the chosen option, or the chosen values joined by a comma,
+and `""` when nothing is chosen; a screen reader reads the same string. The
+field validates nothing itself: a form checks the choice when it is submitted
+and sets `error` (and `supporting`) the way a text field does.
