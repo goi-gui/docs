@@ -60,8 +60,13 @@ application rather than one window, so with a single window it follows
 - **macOS** builds native `NSMenu` / `NSMenuItem` objects through the
   Objective-C runtime: labels, separators, submenus, key equivalents,
   disabled and checked items, and Quit.
-- **Linux, Windows, Android and the browser** return `ui.ErrMenuUnsupported`.
-  Linux desktops do not agree on a global application menu; use the in-app
+- **Windows** builds a Win32 menu bar on the SDL window's HWND through
+  `CreateMenu`/`AppendMenuW`/`SetMenu`. A comctl32 window subclass receives
+  `WM_COMMAND` and handles menu shortcuts (`Ctrl` for `Mod`); the menu displays
+  the shortcut beside each label. Labels and submenus, separators, disabled and
+  checked items work; rebuilding the menu replaces it.
+- **Linux, Android and the browser** return `ui.ErrMenuUnsupported`. Linux
+  desktops do not agree on a global application menu; use the in-app
   [Menubar](/components/menubar/) for a menu that works everywhere, or treat
   `ErrMenuUnsupported` as the signal to fall back to it. Keep the same menu data
   and handlers so one design serves both paths.
