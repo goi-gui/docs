@@ -77,6 +77,7 @@ export default defineConfig({
 					label: "Layout",
 					items: [
 						{ label: "Common properties", slug: "guide/common-properties" },
+						{ label: "Accessibility", slug: "guide/accessibility" },
 						{ label: "Scrolling", slug: "guide/scrolling" },
 						{ label: "Drag and drop", slug: "guide/drag-and-drop" },
 					],
