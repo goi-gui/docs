@@ -209,6 +209,7 @@ export default defineConfig({
 								{ label: "TableColumn", link: "/components/table/#tablecolumn" },
 								{ label: "TableRow", link: "/components/table/#tablerow" },
 								{ label: "TableCell", link: "/components/table/#tablecell" },
+								{ label: "TreeTable", slug: "components/treetable" },
 								{ label: "Carousel", slug: "components/carousel" },
 								{ label: "CarouselItem", slug: "components/carouselitem" },
 							],

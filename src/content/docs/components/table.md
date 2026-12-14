@@ -420,6 +420,7 @@ rebuilding the loop is the usual way to replace every row.
 |---|---|---|
 | `selected` | bool | this row's selection flag; in `multiple` mode it is the state a design can seed |
 | `disabled` | bool | dims the row's text |
+| `expanded` | bool | parent rows in a `TreeTable` start collapsed unless this is `true`; unused by `Table` |
 | `background` | colour | the row's own fill, drawn over the table's stripes and selection band |
 
 A row's height follows its tallest cell; `rowHeight` and a row `height` are

@@ -94,6 +94,7 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 - [ListItem](/components/listitem/) — One row in a list: leading icon, label, optional supporting line, trailing affordance.
 - [Table](/components/table/) — A sortable data grid with declared columns and rows, selectable and sortable from a design or from Go.
 - [TableColumn](/components/table/#tablecolumn), [TableRow](/components/table/#tablerow), [TableCell](/components/table/#tablecell) — the parts of a table, documented with it.
+- [TreeTable](/components/treetable/) — A hierarchical data grid with indented, expandable rows.
 - [Carousel](/components/carousel/) — A horizontally snapping strip of cards.
 - [CarouselItem](/components/carouselitem/) — One card in a carousel: clipped child, label over a scrim, and press feedback.
 
