@@ -46,6 +46,7 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 ## Graphics
 
 - [Rectangle](/components/rectangle/) — A plain colored box.
+- [Canvas](/components/canvas/) — A box painted with Go drawing commands.
 - [Image](/components/image/) — Draws a decoded bitmap.
 - [SVG](/components/svg/) — Draws an SVG file, with `currentColor` set from the design.
 

@@ -149,6 +149,7 @@ export default defineConfig({
 							label: "Graphics",
 							items: [
 								{ label: "Rectangle", slug: "components/rectangle" },
+								{ label: "Canvas", slug: "components/canvas" },
 								{ label: "Image", slug: "components/image" },
 								{ label: "SVG", slug: "components/svg" },
 							],
