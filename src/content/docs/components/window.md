@@ -79,10 +79,18 @@ its action on the left, and a `Select` puts its drop arrow on the left with the
 value against the right edge. A `TreeItem`'s nested rows indent from the right,
 and a `Pagination` row starts with its previous arrow on the right.
 
-What is still LTR: text fields and areas (their value, icons and caret),
-sliders and ratings, table columns, horizontal scrolling and carousels, and
-`Wrap`/`Grid` runs. A design that needs one of those mirrored today can place it
-inside a `Row` and give the parts explicit positions.
+Text fields, search bars and number fields mirror too: the leading icon or slot
+takes the right edge, the trailing one the left, the value and label sit against
+the right, the caret starts at the right and a number field's stepper column
+moves to the left. A left-to-right value in that field is right-aligned; an
+Arabic or Hebrew value starts at the right. The value still scrolls to the
+caret; mixed right-to-left spans use the paragraph's base direction for the
+caret, which is exact for a single-direction value.
+
+What is still LTR: `TextArea` (its value, label and caret), sliders and ratings,
+table columns, horizontal scrolling and carousels, and `Wrap`/`Grid` runs. A
+design that needs one of those mirrored today can place it inside a `Row` and
+give the parts explicit positions.
 
 A phone draws the window edge-to-edge, under the status and navigation bars. The
 design reads their heights as `app.statusBarHeight` and `app.navigationBarHeight`
