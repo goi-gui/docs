@@ -187,6 +187,16 @@ android:
   keyAlias: app
   orientation: portrait
   scheme: auth
+  shortcuts:
+    - id: inbox
+      label: Inbox
+      description: Open unread mail
+      url: auth://inbox
+    - id: compose
+      label: Compose
+  widget: true
+  widgetLabel: Mail
+  widgetText: 3 unread
 ```
 
 - `permissions` are written into the generated `AndroidManifest.xml` once each,
@@ -209,6 +219,18 @@ android:
   answers `auth://`. The activity also becomes a share target for plain text,
   and Go reads both with `ui.TakeOpenURL` and `ui.TakeSharedText`; see
   [Mobile](/system/mobile/#links-and-shared-text).
+- `android.shortcuts` adds up to five static launcher shortcuts (long-press the
+  app icon). Each needs a resource-safe `id` (lowercase letters, digits and
+  `_`, starting with a letter) and a `label`; `description` defaults to the
+  label and `url` defaults to `<scheme>://shortcuts/<id>`. The shortcut opens
+  the app with `ACTION_VIEW` and that URL; read it with `ui.TakeOpenURL` in
+  `Bind` and after the app returns from the background. See
+  [Mobile](/system/mobile/#home-screen-shortcuts-and-widgets).
+- `android.widget: true` adds a home-screen widget that shows the app name (or
+  `widgetLabel`) and a short line (or `widgetText`, default `Tap to open`) and
+  opens the app when tapped. Pick it from the launcher's widget list. It is a
+  static launcher, not a live-updating widget; turning the setting off removes
+  generated widget files and manifest entries on the next run.
 - `INTERNET` is always declared: a design may load images, a map or a video
   without saying so, and a missing permission there fails deep inside the
   framework instead of at the manifest.

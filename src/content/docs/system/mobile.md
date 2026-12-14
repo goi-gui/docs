@@ -145,3 +145,40 @@ func Bind(w *ui.Window) error {
 Each value is returned once and then cleared. The system reuses the open app
 instead of starting a second copy, which is why a link that arrives while the
 app is in front lands on the same window.
+
+## Home screen shortcuts and widgets
+
+`goi.yaml` can add launcher shortcuts and a small home-screen widget without
+editing the generated Android project. Shortcuts appear when the user
+long-presses the app icon and open the app with a URL, so the same
+`ui.TakeOpenURL` code that handles `auth://` links handles them:
+
+```yaml
+android:
+  scheme: auth
+  shortcuts:
+    - id: inbox
+      label: Inbox
+      description: Open unread mail
+      url: auth://inbox
+    - id: compose
+      label: Compose
+  widget: true
+  widgetLabel: Mail
+  widgetText: 3 unread
+```
+
+Up to five shortcuts are accepted. Their `id` starts with a lowercase letter
+and uses only lowercase letters, digits and `_`. `description` defaults to the
+label, and `url` defaults to `<scheme>://shortcuts/<id>`. A tap starts or
+returns to `MainActivity` with `ACTION_VIEW`, so a link that arrives while the
+app is open is read the same way as any other incoming link.
+
+`widget: true` declares a home-screen widget the user can place from the
+launcher's widget picker. It shows `widgetLabel` (default the app name) over
+`widgetText` (default `Tap to open`) on a rounded surface, and tapping it brings
+the app to the front. It is deliberately a static launcher instead of a
+live-updating widget: goi apps do not run a separate widget background process.
+Run `goi run -d android` after changing these settings to regenerate the
+shortcut XML, widget provider/layout and manifest entries; clearing them removes
+the generated files on the next run.
