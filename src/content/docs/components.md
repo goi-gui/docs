@@ -27,6 +27,8 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 - [GestureDetector](/components/gesturedetector/) — Wraps a child and reports a double tap, a long press and a pan.
 - [Draggable](/components/draggable/) — Lifts its content for a drag and paints a ghost at the pointer.
 - [DropTarget](/components/droptarget/) — Accepts a dragged element or a desktop file.
+- [Dismissible](/components/dismissible/) — Wraps a row that can be swiped away.
+- [RefreshIndicator](/components/refreshindicator/) — Turns a pull at the top of a scroll view into a refresh.
 - [Hero](/components/hero/) — Flies a shared element from one page to the same tag on another.
 
 ## Text and content

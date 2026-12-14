@@ -124,6 +124,8 @@ export default defineConfig({
 								{ label: "GestureDetector", slug: "components/gesturedetector" },
 								{ label: "Draggable", slug: "components/draggable" },
 								{ label: "DropTarget", slug: "components/droptarget" },
+								{ label: "Dismissible", slug: "components/dismissible" },
+								{ label: "RefreshIndicator", slug: "components/refreshindicator" },
 								{ label: "Hero", slug: "components/hero" },
 							],
 							collapsed: true,
