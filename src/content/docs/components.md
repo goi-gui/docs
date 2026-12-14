@@ -99,6 +99,7 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 - [Menubar](/components/menubar/) — A row of menu titles, each opening a menu under it.
 - [ContextMenu](/components/contextmenu/) — Content that opens a menu where the pointer was.
 - [Popover](/components/popover/) — A panel that floats against the box of its children.
+- [CommandPalette](/components/commandpalette/) — A window-wide launcher with a searchable list of commands.
 - [Snackbar](/components/snackbar/) — A short, transient message at the bottom of the screen.
 - [Banner](/components/banner/) — A message the page keeps: a severity, optional detail and one action.
 - [Tooltip](/components/tooltip/) — A hint that wraps the control it explains and floats above it on hover.
