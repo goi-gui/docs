@@ -62,6 +62,7 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 
 ## Input and selection
 
+- [Form](/components/form/) — Groups fields and validates them on submit.
 - [Checkbox](/components/checkbox/) — A binary choice with an optional label.
 - [RadioButton](/components/radiobutton/) — One option in a set where exactly one is chosen.
 - [Switch](/components/switch/) — A single on/off control with an optional label and optional glyph in the thumb.

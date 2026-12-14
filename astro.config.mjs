@@ -171,6 +171,7 @@ export default defineConfig({
 						{
 							label: "Input and selection",
 							items: [
+								{ label: "Form", slug: "components/form" },
 								{ label: "Checkbox", slug: "components/checkbox" },
 								{ label: "RadioButton", slug: "components/radiobutton" },
 								{ label: "Switch", slug: "components/switch" },
