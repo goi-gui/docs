@@ -98,6 +98,7 @@ export default defineConfig({
 						{ label: "Transitions", slug: "guide/transitions" },
 						{ label: "Enter and exit", slug: "guide/enter-exit" },
 						{ label: "Tweens", slug: "guide/tweens" },
+						{ label: "Multiple windows", slug: "guide/multi-window" },
 					],
 					collapsed: false,
 				},
