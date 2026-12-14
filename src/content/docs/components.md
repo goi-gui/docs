@@ -47,6 +47,8 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 
 - [Rectangle](/components/rectangle/) — A plain colored box.
 - [Canvas](/components/canvas/) — A box painted with Go drawing commands.
+- [QRCode](/components/qrcode/) — A scannable QR Code drawn from a text payload.
+- [Barcode](/components/barcode/) — A Code 128 barcode for printable ASCII data.
 - [Image](/components/image/) — Draws a decoded bitmap.
 - [SVG](/components/svg/) — Draws an SVG file, with `currentColor` set from the design.
 
