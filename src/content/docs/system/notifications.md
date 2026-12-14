@@ -36,3 +36,30 @@ app.Post(func() {
 A notification is fire-and-forget: whether it is shown, and for how long, is the
 desktop's decision. If the user must see the message inside the app, use a
 [Snackbar](/components/snackbar/) instead.
+
+## Scheduled notifications
+
+`ui.NotifyAt` delivers a notification at a future time and returns an ID that
+`ui.CancelNotification` can use before it fires:
+
+```go
+id, err := ui.NotifyAt("Stand up", "Stretch for a minute", time.Now().Add(45*time.Minute))
+if err != nil {
+	log.Print(err)
+}
+// Later, if the reminder is no longer wanted:
+ui.CancelNotification(id)
+```
+
+On **Android**, `NotifyAt` arms an `AlarmManager` alarm that posts the note from a
+`BroadcastReceiver`, so it still fires while the app is in the background or its
+process was stopped. Without exact-alarm access the system may deliver the alarm
+a little late; alarms do not survive a device reboot or force-stop. Android 13
+and newer ask for `POST_NOTIFICATIONS` when the first schedule or note is
+queued, and hold that request until the user answers. A cancel removes the alarm
+and dismisses any notification with the same ID.
+
+On **Linux, macOS and Windows**, the timer runs while the app process is alive;
+closing the app cancels anything still pending. The browser build has no
+implementation and returns an error. Cancelling an unknown or already delivered
+ID is a no-op on every platform.
