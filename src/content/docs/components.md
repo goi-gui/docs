@@ -113,7 +113,7 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 - [Pagination](/components/pagination/) — A row of page numbers with previous and next arrows.
 - [Tabs](/components/tabs/) — A tab bar that groups `Tab` children.
 - [Tab](/components/tab/) — One tab in a tab bar.
-- [Router](/components/router/) — Shows the page whose path matches the current location, animates the move, and keeps a history for Back. A Router inside a page matches the rest of the location.
+- [Router](/components/router/) — Shows the page whose path matches the current location, animates the move, and keeps a history for Back.
 
 ## Status and progress
 

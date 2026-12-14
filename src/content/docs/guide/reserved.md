@@ -165,7 +165,7 @@ Text {
 
 ## `router` — the window's Router
 
-A window has one root Router, and setup code reaches it without an id:
+A window has one Router, and setup code reaches it without an id:
 
 | Action | Effect |
 |---|---|
@@ -176,9 +176,8 @@ A window has one root Router, and setup code reaches it without an id:
 | `router.openURL(url)` | routes a link the app received |
 
 A path-taking action is an inline call, `onClick: func() { router.push("/x") }`;
-`back` and `forward` can be passed directly. A nested Router answers through its
-own id (`settingsTabs.push("/profile")`). Naming an element `router` shadows the
-handle; prefer another id.
+`back` and `forward` can be passed directly. Naming an element `router` shadows
+the handle; prefer another id.
 
 ## The other reserved names
 

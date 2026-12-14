@@ -59,7 +59,7 @@ Button {
 The window's Router is an event source too: `onClick: router.back` passes the
 action itself, and a path-taking action is an inline call,
 `onClick: func() { router.push("/users") }`. See
-[Router](/components/router/#the-root-handle).
+[Router](/components/router/#the-router-handle).
 
 An inline function captures the variables around it: loop variables, the
 fragment's `props`, the file's setup values and functions, and every store.

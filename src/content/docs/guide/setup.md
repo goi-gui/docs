@@ -370,8 +370,8 @@ setup {
   instance; nothing outlives it.
 ## The Router handle
 
-A window has one root Router. Setup code gets it as `router`, the same way it
-gets `window`:
+A window has one Router. Setup code gets it as `router`, the same way it gets
+`window`:
 
 ```goi
 setup {
@@ -393,10 +393,8 @@ Window {
 ```
 
 `router.push`, `replace`, `back`, `forward`, `reset` and `openURL` are the
-Router actions. They run on the UI goroutine. A nested Router answers through
-its id, such as `settingsTabs.push("/profile")`; that push composes the outer
-prefix. Go uses `Window.Router()` for the root, or `Window.MustByID` for a
-nested one.
+Router actions. They run on the UI goroutine. Go uses `Window.Router()` for the
+same Router.
 
 ## What setup cannot do
 

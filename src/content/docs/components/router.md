@@ -5,10 +5,9 @@ title: "Router"
 Shows the one page whose path matches the current location. It replaces the
 hand-written `if` chain around a store string: the pages are `Route` children,
 the location is a property, and Go moves it without rebuilding the tree. The
-move can animate, and a Router can sit inside another one's page to match the
-rest of the location.
+move can animate.
 
-A window has **one root Router**. It needs no `id`: Go finds it with
+A window has **one Router**. It needs no `id`: Go finds it with
 `Window.Router()`, and a design's setup and inline handlers call it as
 `router.push("/users")`.
 
@@ -112,49 +111,10 @@ does not animate, and a path change that stays on the same Route (a new
 The design's own `in` and `out` effects do not drive a Route: the Router owns
 the page move.
 
-## Nested routers
+## The Router handle
 
-A Router inside the active Route of another Router matches the rest of the
-location. The outer Route needs a `*` for that: `/settings/*` hands the
-remainder to the inner router, so `/settings/profile` gives it `/profile`.
-
-```goi
-Router {
-	id:   pages
-	path: "/settings/profile"
-
-	Route {
-		path: "/settings/*"
-
-		Router {
-			id:             tabs
-			path:           "/"
-			pageTransition: fade
-
-			Route { path: "/profile" Column { Text { text: "Profile" } } }
-			Route { path: "/notifications" Column { Text { text: "Notifications" } } }
-		}
-	}
-}
-```
-
-A push on the inner router composes the outer prefix and lands on the root's
-history: `tabs.Push("/notifications")` shows `/settings/notifications` and
-adds one entry to the root. `Back`, `Forward`, `CanBack` and `CanForward` on
-the inner router are the root's, so the phone's back button leaves one composed
-page at a time. The inner router's own `path` is ignored while it is nested;
-it reads the remainder, and its own `Param` captures come from that remainder.
-`Query` comes from the root location.
-
-Only the root fires `Changed`; read the inner router's `Param` or `Query`
-from that handler. When the outer page leaves, the inner router keeps the page
-it showed and resumes from it when the outer page comes back.
-
-## The root handle
-
-There is one root Router per window; a Router inside a Route is nested and does
-not count. The checker reports a second root, and the loader refuses one, so the
-handle always has one target.
+There is one Router per window. The checker reports a second one, and the
+loader refuses one, so the handle always has one target.
 
 Go:
 
@@ -187,9 +147,7 @@ Button {
 `router` has `push`, `replace`, `back`, `forward`, `reset` and `openURL`. The
 actions that take a path (`push`, `replace`, `reset`, `openURL`) are written
 inside `func() { … }` because an event takes a function value; `back` and
-`forward` can be passed as they are. A nested Router answers through its own
-id, so `settingsTabs.push("/profile")` composes the outer prefix, exactly like
-`Window.Router()` would with the full path.
+`forward` can be passed as they are.
 
 The setup language cannot import the app's Go packages; `router` is the
 supported bridge. It runs on the UI goroutine, like every event.
@@ -217,10 +175,6 @@ pages.Query("tab")          // the query value, or ""
 
 pages.Transition.Set("zoom") // swap the animation at run time
 pages.Duration.Set(450 * time.Millisecond)
-
-tabs := w.MustByID[*ui.Router]("tabs") // nested inside /settings/*
-tabs.Push("/notifications")              // composes /settings/notifications
-tabs.Param("id")                         // captured by the inner Route
 
 if pages.Back() { // the previous entry, if there is one
 }
