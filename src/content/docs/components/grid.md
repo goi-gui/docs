@@ -50,6 +50,33 @@ Grid {
 
 This is a container: `spacing` and its alias `gap`, `crossAxisAlign` and `mainAxisAlign` are the shared container properties described on [Common properties](/guide/common-properties/#containers-and-spacing).
 
+## Spans
+
+A child in a normal grid can cover more than one column or row with `colSpan`
+and `rowSpan`:
+
+```goi
+Grid {
+	columns: 3
+	spacing: 12
+
+	Card { label: "Wide" colSpan: 2 height: 96 }
+	Card { label: "Side" height: 96 }
+	Card { label: "Tall" rowSpan: 2 height: 204 }
+	Card { label: "A" height: 96 }
+	Card { label: "B" height: 96 }
+}
+```
+
+Children are placed in row-major order; the placement cursor skips columns and
+rows already occupied by an earlier span, and a child whose `colSpan` does not
+fit the remaining columns wraps to the next row. A spanning child is measured
+at the full width of its columns, and if its height exceeds the rows it covers,
+the last row in its span grows to make room. `stretch` (the grid default when
+the child has no declared height) fills every row it spans plus the gaps
+between them. In a right-to-left window spans mirror with the columns. Masonry
+ignores spans because its packing decides both axes.
+
 ## Masonry
 
 ```goi

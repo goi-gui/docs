@@ -64,6 +64,8 @@ maximum. `-1` keeps the same meaning there, so existing designs are unchanged.
 | `semanticsHidden` | bool | keeps the element and its subtree out of the semantic tree, for decoration |
 | `flex` | number | share of the parent's leftover main-axis space |
 | `alignSelf` | enum | `start`, `center`, `end`, `stretch`; overrides the parent's `crossAxisAlign` |
+| `colSpan` | number | Grid child only: how many columns it occupies, 1 by default; the row skips cells already covered by earlier spans |
+| `rowSpan` | number | Grid child only: how many rows it occupies, 1 by default; later rows skip its occupied cells |
 | `scroll` | bool | scroll when content overflows the box. On by default for `Column`, `Row`, `Flex`, `Carousel` and `NavigationRail`; a vertical container without a height or `flex` hugs its content instead, unless a `Stack` or the `Window` gives it their box. `scroll: false` turns it off, `true` turns it on anywhere |
 | `autoScroll` | bool | follow the end as content grows, which keeps a chat's newest row in view. The follow pauses when the reader scrolls away and resumes at the end |
 | `virtual` | enum | `none` (default) or `auto`: build only the rows a scroll viewport shows. `auto` needs a direct `for` loop over data, and the loop rows should carry a `key`. See [Long lists](/guide/scrolling/#long-lists) |
