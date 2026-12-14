@@ -75,6 +75,51 @@ reader cannot see — a saved file, a failed request, a new message.
 ui.Announce("Saved")
 ```
 
+## High contrast
+
+`ui.NewThemeFromSeedContrast` builds the same scheme with a contrast level from
+`0` to `1`. Level `0` is the Material 3 baseline; level `1` pushes text,
+outlines, filled buttons and their containers further apart, so boundaries stay
+visible at a glance or through a low-vision filter.
+
+```go
+seed := ui.Opaque(0x006B5F)
+win.DefineTheme(ui.NewThemeFromSeedContrast(seed, false, 0))
+win.DefineTheme(ui.NewThemeFromSeedContrast(seed, false, 1)) // the same name
+```
+
+Register the high-contrast scheme under the **same name** as the standard one;
+the design keeps naming its theme, and the colour change crossfades like any
+other scheme. The roles follow the level, so a design does not need to know
+which one is on; it can read `app.reduceMotion` for its own motion choices.
+
+## Reduced motion
+
+One switch turns the framework's animations into hard cuts:
+
+```go
+app.SetReducedMotion(true)  // or win.SetReducedMotion(true)
+win.SetReducedMotion(false) // back to motion
+```
+
+`App.SetReducedMotion` wins over the platform preference; without a call, the
+app follows it:
+
+- **Android** reads the system's *Remove animations* setting (`ANIMATOR_DURATION_SCALE`
+  or `TRANSITION_ANIMATION_SCALE` is zero) on resume.
+- **Desktop** follows `GOI_REDUCED_MOTION=1` (or `true`/`yes`/`on`); an app can
+  also wire its own preference into `ui.SetPlatformReducedMotion`.
+
+The switch covers page transitions, `in`/`out` effects, property transitions,
+accordions, keyed-list flips, tweens, switch handles, floating field labels,
+theme crossfades and press ripples. Decorative loops stop moving: wavy progress,
+skeleton shimmer and loading shapes hold a still pose, and a `Hero` no longer
+flies. A design can read it as `app.reduceMotion` for its own choices.
+
+Scrolling physics (a fling or an overscroll settle), video and GIF/SVG content
+keep their own timing: they are the content the user came for, not interface
+motion.
+
 ## Android
 
 The generated activity carries a transparent `GoiA11yView` with an

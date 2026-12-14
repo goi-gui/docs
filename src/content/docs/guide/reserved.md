@@ -38,6 +38,7 @@ Rectangle {
 | `app.safeAreaRight` | number | the display cutout on the right edge in logical pixels |
 | `app.keyboardHeight` | number | how much of the window the on-screen keyboard takes, eased with the design |
 | `app.textScale` | number | the phone's font-size setting: `1` when it has none, `1.3` for the third larger step |
+| `app.reduceMotion` | bool | `true` when reduced motion is on: the app's switch, or the platform's remove-animations setting |
 
 - `app.mode` is the string form of the scheme's mood, so it feeds any string
   property; `app.theme` is the scheme's own name. A design follows the desktop's
@@ -89,6 +90,9 @@ Rectangle {
   with the layout, so a design can hide a bottom bar while typing:
   `visible: app.keyboardHeight == 0`. It is `0` on a desktop and while the
   keyboard is closed.
+- `app.reduceMotion` mirrors `App.SetReducedMotion`. It is `true` when the app
+  asked for reduced motion or the platform reports it; see
+  [Accessibility](/guide/accessibility/#reduced-motion).
 - `app.textScale` is the phone's font-size setting — the accessibility slider in
   Android's display settings. A design that wants to follow it multiplies its
   type:

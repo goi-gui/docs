@@ -98,7 +98,8 @@ forward move; on Back the leaving page stays above so the page beneath is
 revealed as it moves away. Both pages are clipped by the window and ignore
 presses while they move.
 
-`duration` sets the length; `duration: 0` and `none` both mean a hard cut.
+`duration` sets the length; `duration: 0` and `none` both mean a hard cut, and
+reduced motion cuts every page move regardless of the animation named.
 A Route's own `pageTransition` wins over the Router's, which is how one screen
 opens as a modal slide-up while the rest of the app slides. The first frame
 does not animate, and a path change that stays on the same Route (a new

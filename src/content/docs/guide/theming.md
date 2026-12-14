@@ -158,6 +158,22 @@ Window {
 
 See the `seed` example for a light/dark switch and three seeds.
 
+## High contrast
+
+`NewThemeFromSeedContrast` takes a seed, a mood and a contrast level from `0` to
+`1`. The level keeps the hue and the role names, and moves the tones apart:
+text and outlines get further from the surface, filled roles get deeper in light
+and lighter in dark, and container text gets stronger too.
+
+```go
+win.DefineTheme(ui.NewThemeFromSeedContrast(ui.Opaque(0x006B5F), false, 0))
+win.DefineTheme(ui.NewThemeFromSeedContrast(ui.Opaque(0x006B5F), false, 1))
+```
+
+Define the two levels under the same name, so the design's `theme:` stays put
+and a toggle is a `DefineTheme` call. The scheme crossfades like any other
+theme change; with reduced motion on it snaps.
+
 ## A light and a dark scheme together
 
 Define one name per mood and switch between them when the OS does:
