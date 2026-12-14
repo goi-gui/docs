@@ -87,10 +87,13 @@ Arabic or Hebrew value starts at the right. The value still scrolls to the
 caret; mixed right-to-left spans use the paragraph's base direction for the
 caret, which is exact for a single-direction value.
 
-What is still LTR: `TextArea` (its value, label and caret), sliders and ratings,
-table columns, horizontal scrolling and carousels, and `Wrap`/`Grid` runs. A
-design that needs one of those mirrored today can place it inside a `Row` and
-give the parts explicit positions.
+`TextArea` right-aligns every line and maps a press to the caret from the
+line's own direction; `Slider` measures its value from the right and swaps its
+icons and fill, and `Rating` fills its stars from the right.
+
+What is still LTR: table columns, horizontal scrolling and carousels, and
+`Wrap`/`Grid` runs. A design that needs one of those mirrored today can place it
+inside a `Row` and give the parts explicit positions.
 
 A phone draws the window edge-to-edge, under the status and navigation bars. The
 design reads their heights as `app.statusBarHeight` and `app.navigationBarHeight`
