@@ -84,15 +84,17 @@ takes the right edge, the trailing one the left, the value and label sit against
 the right, the caret starts at the right and a number field's stepper column
 moves to the left. A left-to-right value in that field is right-aligned; an
 Arabic or Hebrew value starts at the right. The value still scrolls to the
-caret; mixed right-to-left spans use the paragraph's base direction for the
-caret, which is exact for a single-direction value.
+caret. Mixed right-to-left and left-to-right spans are mapped run by run:
+clicks land on the nearest visual caret boundary, the caret and selection draw
+in visual run order, and Left/Right arrows walk visual positions (including a
+pure Arabic or Hebrew value), while word jumps stay logical.
 
-`TextArea` right-aligns every line and maps a press to the caret from the
-line's own direction; `Slider` measures its value from the right and swaps its
-icons and fill, and `Rating` fills its stars from the right. A `Wrap` and a
-`Grid` start their runs at the right, and a table puts its first column on the
-right: header labels follow the cell alignment, the sort arrow takes the
-trailing (left) edge, and a column resizes from that edge.
+`TextArea` right-aligns every line and uses the same bidi run mapping for
+clicks, selection bands and the caret; `Slider` measures its value from the
+right and swaps its icons and fill, and `Rating` fills its stars from the right.
+A `Wrap` and a `Grid` start their runs at the right, and a table puts its first
+column on the right: header labels follow the cell alignment, the sort arrow
+takes the trailing (left) edge, and a column resizes from that edge.
 
 A horizontal scroller starts at the right of its content: offset zero shows the
 first logical child, the wheel and the drag follow the hand, and the scrollbar
