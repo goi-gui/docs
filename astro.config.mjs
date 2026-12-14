@@ -69,6 +69,7 @@ export default defineConfig({
 						{ label: "Store", slug: "guide/store" },
 						{ label: "Events", slug: "guide/events" },
 						{ label: "Async work", slug: "guide/async" },
+						{ label: "Secure storage", slug: "guide/secure-storage" },
 						{ label: "Finding elements", slug: "guide/finding-elements" },
 					],
 					collapsed: false,
