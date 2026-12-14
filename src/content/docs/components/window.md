@@ -89,11 +89,14 @@ caret, which is exact for a single-direction value.
 
 `TextArea` right-aligns every line and maps a press to the caret from the
 line's own direction; `Slider` measures its value from the right and swaps its
-icons and fill, and `Rating` fills its stars from the right.
+icons and fill, and `Rating` fills its stars from the right. A `Wrap` and a
+`Grid` start their runs at the right, and a table puts its first column on the
+right: header labels follow the cell alignment, the sort arrow takes the
+trailing (left) edge, and a column resizes from that edge.
 
-What is still LTR: table columns, horizontal scrolling and carousels, and
-`Wrap`/`Grid` runs. A design that needs one of those mirrored today can place it
-inside a `Row` and give the parts explicit positions.
+What is still LTR: horizontal scrolling and carousels. A design that needs one
+of those mirrored today can place it inside a `Row` and give the parts explicit
+positions.
 
 A phone draws the window edge-to-edge, under the status and navigation bars. The
 design reads their heights as `app.statusBarHeight` and `app.navigationBarHeight`
