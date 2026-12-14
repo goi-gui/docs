@@ -178,6 +178,7 @@ nothing to click.
 - [HeatmapChart](/components/heatmapchart/) — A matrix of values coloured on a sequential scale.
 - [FunnelChart](/components/funnelchart/) — Stacked, centred trapezoids whose widths follow each stage value.
 - [TreemapChart](/components/treemapchart/) — Nested-looking rectangles sized by each tile's share, squarified for readable shapes.
+- [SankeyChart](/components/sankeychart/) — Flow bands between nodes, with node columns placed from sources to sinks.
 
 ## Shared behaviour
 

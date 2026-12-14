@@ -294,6 +294,7 @@ export default defineConfig({
 								{ label: "HeatmapChart", slug: "components/heatmapchart" },
 								{ label: "FunnelChart", slug: "components/funnelchart" },
 								{ label: "TreemapChart", slug: "components/treemapchart" },
+								{ label: "SankeyChart", slug: "components/sankeychart" },
 							],
 							collapsed: true,
 						},
