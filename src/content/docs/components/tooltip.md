@@ -35,9 +35,12 @@ Tooltip {
 ```
 
 The box of a `Tooltip` is exactly the box of its child, so hovering anywhere on
-the child brings the bubble out. Several children are laid out like a `Column`,
-so the usual `spacing` and `crossAxisAlign` apply; wrap them in a `Row` when the
-hint belongs to a row.
+the child brings the bubble out. On a touch screen, holding the child for half a
+second shows the same bubble and pins it there until the next press elsewhere;
+a quick tap still clicks the child without showing the hint, and moving past
+the 8dp slop cancels the long press. Several children are laid out like a
+`Column`, so the usual `spacing` and `crossAxisAlign` apply; wrap them in a
+`Row` when the hint belongs to a row.
 
 ## Properties
 

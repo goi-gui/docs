@@ -67,6 +67,9 @@ Carousel {
   keep a free offset.
 - The strip scrolls horizontally like a `Row`: it clips its cards at the edges,
   and a drag that starts on a card scrolls instead of clicking it.
+- In a right-to-left window the strip is mirrored: the leading card sits at the
+  right edge, following cards run leftwards, the labels align end, and the
+  scrollbar, drag and fling offsets follow the same direction.
 
 ## From Go
 
