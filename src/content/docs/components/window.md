@@ -208,6 +208,38 @@ A `custom` window is frameless, so the design owns the whole frame: the outer
 platform, so a press on a resize edge or on the drag region never turns into a
 click on whatever is underneath.
 
+## Remembering size and position
+
+`App.RememberWindowState` keeps the window's normal position, client size and
+maximized state between runs. Call it before `LoadWindow`; pass a distinct name
+for each app or layout so separate applications do not share one entry:
+
+```go
+app, err := ui.NewApp()
+if err != nil {
+	log.Fatal(err)
+}
+defer app.Close()
+
+app.RememberWindowState("com.example.notes")
+win, err := app.LoadWindow("ui/Main.goi")
+```
+
+The first run starts from the design's size and the platform's default
+placement. On close the state is written to the user config directory
+(`~/.config/goi/window-<name>.json` on Linux, the equivalent application
+support folder on macOS and Windows). The next run restores the same size and
+maximized state, plus the position where the desktop allows it — Wayland
+compositors deliberately ignore global window positions, so there only the size
+and maximized state come back.
+
+If a remembered position would land offscreen, for example after unplugging a
+monitor, the window is centred on the primary display; a remembered size larger
+than the primary display is clamped to it. The state is saved when the window
+closes cleanly, so a crash or a forced kill keeps the previous saved values. A
+design that explicitly sets `maximized` keeps its own request. Browser and
+Android builds accept `RememberWindowState` but do not persist geometry.
+
 ## From a design
 
 An event can drive the window without a store handler:
