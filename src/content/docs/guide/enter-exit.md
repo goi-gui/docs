@@ -41,7 +41,7 @@ effect off.
 | `slide` | `axis: x` (default) or `y` | the element's own width or height, from the left or top edge, optionally with `opacity` |
 
 Every effect accepts `delay`, `duration` (200ms by default) and `easing`
-(`linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out`). The default curve
+(`linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out`, `spring`). The default curve
 is `ease-out` for `in` and `ease-in` for `out`. A duration of `0` applies the
 change at once.
 

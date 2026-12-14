@@ -37,7 +37,8 @@ Each entry is `<property> <duration> [timing-function] [delay]`:
 - **duration** and **delay** use `ms` or `s`. A delay may be negative, which
   starts that entry partway through, like CSS.
 - **timing-function** is optional; without it the entry uses goi's cubic
-  ease-out.
+  ease-out. `spring` overshoots the target a little before settling, which is
+  what makes a size or position change feel physical.
 - A named entry wins over `all`. A property with no entry, and no `all`, changes
   at once.
 - `transition: none` removes the transitions from the element.
@@ -53,6 +54,7 @@ Each entry is `<property> <duration> [timing-function] [delay]`:
 | `ease-in` | starts slowly |
 | `ease-out` | arrives softly |
 | `ease-in-out` | slow at both ends |
+| `spring` | a damped oscillator: fast start, slight overshoot, settle at 1 |
 | *(omitted)* | goi's cubic ease-out; the original default |
 
 ```goi

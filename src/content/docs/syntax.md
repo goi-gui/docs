@@ -898,7 +898,7 @@ transition: width 500ms ease-out 100ms, opacity 300ms linear
 - `duration` and `delay` use `ms` or `s`. A negative delay starts the entry
   partway through, like CSS.
 - `timing-function` is `linear`, `ease`, `ease-in`, `ease-out` or
-  `ease-in-out`. Without one, the entry uses goi's cubic ease-out.
+  `ease-in-out` or `spring`. Without one, the entry uses goi's cubic ease-out.
 - Names are the properties on the same element. A comma separates the entries;
   `all 200ms` is the fallback for any property not named explicitly.
 - Width and height animate through layout; colours animate through the painter.
