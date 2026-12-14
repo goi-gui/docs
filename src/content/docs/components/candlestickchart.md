@@ -78,6 +78,8 @@ chart.SetData(ui.ChartData{
 | `textColor` | color | label colour; unset follows the scheme |
 | `gridColor` | color | grid line colour; unset follows the scheme |
 | `min`, `max` | number | pin the ends of the price scale; `0` follows the data |
+| `zoomable` | bool | wheel zoom and drag panning on the category axis; off by default |
+| `brushable` | bool | drag across the plot to select a category range and emit `BrushEvent`; off by default |
 
 The common box properties (`background`, `borderThickness`, `radius`, `padding`,
 `width`, `height`, …) apply as on every element.

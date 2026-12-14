@@ -71,6 +71,8 @@ heat.SetData(ui.ChartData{
 | `textColor` | color | label colour; unset follows the scheme |
 | `gridColor` | color | overrides the low end of the colour scale; unset uses `surfaceContainerHighest` |
 | `min`, `max` | number | pin the ends of the colour scale; `0` follows the data |
+| `zoomable` | bool | wheel zoom and drag panning on the category axis; off by default |
+| `brushable` | bool | drag across the plot to select a category range and emit `BrushEvent`; off by default |
 
 The common box properties (`background`, `borderThickness`, `radius`, `padding`,
 `width`, `height`, …) apply as on every element.

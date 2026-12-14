@@ -55,6 +55,8 @@ area.SetData(ui.ChartData{
 | `smooth` | bool | a curve instead of straight segments |
 | `stacked` | bool | add the series and fill each band down to the one below it |
 | `min`, `max` | number | pin the value scale; `0` follows the data |
+| `zoomable` | bool | wheel zoom and drag panning on the category axis; off by default |
+| `brushable` | bool | drag across the plot to select a category range and emit `BrushEvent`; off by default |
 
 The rest of the surface is the common box: `background`, `borderThickness`,
 `borderColor`, `radius`, `padding` and the rest of the

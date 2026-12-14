@@ -66,6 +66,8 @@ BarChart {
 | `barBorderThickness` | number | outline width around each bar, drawn inside its box; 0 (default) is none |
 | `barBorderColor` | color | outline colour; unset follows the scheme's `onSurface` |
 | `min`, `max` | number | pin the value scale; `0` follows the data |
+| `zoomable` | bool | wheel zoom and drag panning on the category axis; off by default |
+| `brushable` | bool | drag across the plot to select a category range and emit `BrushEvent`; off by default |
 
 The rest of the surface is the common box: `background`, `borderThickness`,
 `borderColor`, `radius`, `padding` and the rest of the

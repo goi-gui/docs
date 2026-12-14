@@ -80,6 +80,7 @@ export default defineConfig({
 						{ label: "Common properties", slug: "guide/common-properties" },
 						{ label: "Accessibility", slug: "guide/accessibility" },
 						{ label: "Scrolling", slug: "guide/scrolling" },
+						{ label: "Chart zoom and brush", slug: "guide/chart-zoom-brush" },
 						{ label: "Drag and drop", slug: "guide/drag-and-drop" },
 					],
 					collapsed: false,
