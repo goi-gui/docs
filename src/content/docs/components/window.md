@@ -94,9 +94,11 @@ icons and fill, and `Rating` fills its stars from the right. A `Wrap` and a
 right: header labels follow the cell alignment, the sort arrow takes the
 trailing (left) edge, and a column resizes from that edge.
 
-What is still LTR: horizontal scrolling and carousels. A design that needs one
-of those mirrored today can place it inside a `Row` and give the parts explicit
-positions.
+A horizontal scroller starts at the right of its content: offset zero shows the
+first logical child, the wheel and the drag follow the hand, and the scrollbar
+thumb starts at the right edge and walks left. This covers a scrolling `Row` and
+a table wider than its frame. A `Carousel` still keeps its left-to-right
+offsets.
 
 A phone draws the window edge-to-edge, under the status and navigation bars. The
 design reads their heights as `app.statusBarHeight` and `app.navigationBarHeight`
