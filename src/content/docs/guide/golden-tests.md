@@ -63,7 +63,30 @@ when a test wants to assert one piece. `Golden` reads and writes
 `testdata/<name>.golden` in the calling package; pass `-update` once to create or
 accept a changed snapshot, then commit the file with the test.
 
-This is a golden snapshot of layout and drawing commands, not a pixel
-screenshot: it catches layout shifts, changed colors, missing text, border,
-shadow, clip and transform regressions deterministically, while glyph
-rasterization and anti-aliasing are the renderer's own tests.
+This snapshot is text, so it catches layout shifts, changed colors, missing
+text, border, shadow, clip and transform regressions deterministically without
+a GPU.
+
+## Pixel screenshots
+
+For a real image, render the same scene through the engine's own GPU pipelines
+into an offscreen texture:
+
+```go
+img, err := snap.Image() // *image.RGBA at 1x; snap.ImageAt(2) for a 2x frame
+if err != nil {
+	// No Vulkan, Metal or D3D12 adapter (software adapters such as lavapipe work).
+	t.Skip(err)
+}
+uitest.GoldenImage(t, "save_button", img)
+```
+
+`GoldenImage` stores `testdata/<name>.png` and compares it with a small
+tolerance for GPU-driver and multisample rounding (mean channel difference at
+most 2 of 255, no single channel over 128). Run `go test -update` to accept a
+changed image and commit the PNG with the test. The headless renderer follows
+the window renderer's shaders, fonts, image atlas and gradients; backdrop blur
+(`Backdrop`) and theme `Wipe` passes need a window surface and return an error
+in headless mode. Skip the test when `Image` reports that no headless adapter or
+device is available so the suite stays runnable on machines without a GPU or
+software Vulkan.
