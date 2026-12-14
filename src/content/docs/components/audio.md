@@ -60,6 +60,32 @@ Button {
 }
 ```
 
+## Background playback
+
+`mediaSession: true` publishes the player to the operating system's media
+session. On Android a foreground service keeps the audio alive when the app is
+in the background, and the lock screen and the media notification carry play,
+pause, seek and stop. The service appears once the player starts and goes away
+when it is stopped. One Audio is chosen: a playing one wins over a paused one.
+
+```goi
+Audio {
+	src:          "audio/episode.mp3"
+	mediaSession: true
+	title:        "Episode 12"
+	artist:       "The show"
+	loop:         false
+}
+```
+
+`title` and `artist` are the metadata the session shows; an empty title falls
+back to the file name. The desktop has no system media session, so the two
+metadata properties and the switch do nothing there.
+
+The Android notification and the lock screen use the system MediaSession; the
+player keeps its own controls too. A design can still call `play`, `pause`,
+`seek` and the rest from Go, and the session follows the player state.
+
 ## Lazy players
 
 `lazy: true` lets the control bar and its box lay out at once, but waits to probe
@@ -72,6 +98,9 @@ away.
 | Property | Type | Notes |
 |---|---|---|
 | `src` | string | container path, machine path, or a URL ffmpeg opens (HLS, RTMP, RTSP, SRT, UDP) |
+| `mediaSession` | bool | publish the player to the OS media session; `false` by default |
+| `title` | string | the media session title; empty uses the file name |
+| `artist` | string | the media session artist |
 | `controls` | bool | draw the built-in bar; `true` by default |
 | `lazy` | bool | defer probing and opening the source until the box is on screen; `false` by default |
 | `autoplay` | bool | start as soon as the element appears |
