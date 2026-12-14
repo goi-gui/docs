@@ -24,6 +24,17 @@ MenuItem {
 	leadingIcon:     delete
 	disabled: true
 }
+
+MenuItem {
+	label: "Export"
+
+	$menu {
+		Menu {
+			MenuItem { label: "PDF" }
+			MenuItem { label: "SVG" }
+		}
+	}
+}
 ```
 
 ## Properties
@@ -38,6 +49,13 @@ MenuItem {
 | `filledTrailingIcon` | bool | fills only the trailing icon; `filledIcon` fills both slots |
 | `disabled` | bool | dims the element and blocks input |
 | `selected` | bool | active/selection state |
+| `open` | bool | whether the `$menu` submenu is showing; `false` by default |
+
+## Slots
+
+| Slot | Holds |
+|---|---|
+| `$menu` | the submenu, usually a `Menu`; a row with a `$menu` shows a trailing chevron |
 
 ## From Go
 
@@ -48,5 +66,19 @@ item.OnClick(func(ui.ClickEvent) {
 	w.MustByID[*ui.Menu]("menu").SetVisible(false)
 })
 ```
+
+## Submenus
+
+A `MenuItem` with a `$menu` slot opens its panel beside the row instead of
+firing a click. Hovering the row opens it and closes a sibling branch; on a
+touch screen a press opens it. The panel flips to the other side (left in a
+left-to-right window) when it would leave the right edge, and stays inside the
+window vertically. Picking an item in the submenu fires that item's click and
+closes the whole menu, including the parent branches; a press outside or Escape
+closes them too.
+
+The header row paints a trailing `chevron_right` in place of `trailingIcon`
+while a `$menu` is declared. Screen readers read the row as a `menuitem` whose
+expanded state follows `open`.
 
 Every element also accepts the [common properties](/guide/common-properties/).

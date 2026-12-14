@@ -47,7 +47,9 @@ Menubar {
 The bar is 40dp tall, fills its width and lays its titles out like a [Row](/components/row/).
 A press on a title opens its panel; a second press closes it, and opening
 another title closes the first. A press outside the menu, or Escape, closes it
-too. Picking a `MenuItem` fires its click and closes the menu it came from.
+too. Picking a `MenuItem` fires its click and closes the menu it came from. A
+row with a `$menu` submenu opens its branch on hover or press instead; picking a
+nested item closes the whole bar menu.
 
 The panel hangs under its title, lined up with the title's left edge. It flips
 above the bar when it would run off the bottom of the window, and slides in

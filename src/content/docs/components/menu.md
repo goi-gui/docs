@@ -39,7 +39,9 @@ This is a container: `spacing` and its alias `gap`, `crossAxisAlign` and `mainAx
 ## In a bar or at the pointer
 
 A `Menu` is also the panel a [Menubar](/components/menubar/) and a
-[ContextMenu](/components/contextmenu/) open: write it in their `$menu` slot.
+[ContextMenu](/components/contextmenu/) open: write it in their `$menu` slot. A
+`MenuItem` may hold its own `$menu` slot for a nested submenu; see
+[MenuItem](/components/menuitem/#submenus).
 
 ## From Go
 
