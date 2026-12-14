@@ -68,6 +68,7 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 - [TextField](/components/textfield/) — An editable single-line field with a floating label.
 - [SearchBar](/components/searchbar/) — A text field shaped as a search input, with a leading search glyph.
 - [NumberField](/components/numberfield/) — A numeric text field with a stepper and a range.
+- [OTPField](/components/otpfield/) — A row of single-digit cells for a one-time code.
 - [TextArea](/components/textarea/) — A multiline text field.
 - [Select](/components/select/) — A field that opens a list of options and keeps one.
 - [DatePicker](/components/datepicker/) — A calendar surface for picking a date.

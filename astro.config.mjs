@@ -175,6 +175,7 @@ export default defineConfig({
 								{ label: "TextField", slug: "components/textfield" },
 								{ label: "SearchBar", slug: "components/searchbar" },
 								{ label: "NumberField", slug: "components/numberfield" },
+								{ label: "OTPField", slug: "components/otpfield" },
 								{ label: "TextArea", slug: "components/textarea" },
 								{ label: "Select", slug: "components/select" },
 								{ label: "DatePicker", slug: "components/datepicker" },
