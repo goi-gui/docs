@@ -8,6 +8,10 @@ the location is a property, and Go moves it without rebuilding the tree. The
 move can animate, and a Router can sit inside another one's page to match the
 rest of the location.
 
+A window has **one root Router**. It needs no `id`: Go finds it with
+`Window.Router()`, and a design's setup and inline handlers call it as
+`router.push("/users")`.
+
 [All components](/components/)
 
 ## In a .goi file
@@ -146,6 +150,50 @@ Only the root fires `Changed`; read the inner router's `Param` or `Query`
 from that handler. When the outer page leaves, the inner router keeps the page
 it showed and resumes from it when the outer page comes back.
 
+## The root handle
+
+There is one root Router per window; a Router inside a Route is nested and does
+not count. The checker reports a second root, and the loader refuses one, so the
+handle always has one target.
+
+Go:
+
+```go
+pages := w.Router()
+if pages == nil {
+	return fmt.Errorf("the design has no Router")
+}
+pages.Push("/users")
+```
+
+The design language gets the same Router as `router` in a setup function or an
+inline event handler:
+
+```goi
+setup {
+	func openUsers() {
+		router.push("/users/42")
+	}
+}
+
+Button { label: "Open" onClick: openUsers }
+Button { label: "Back"  onClick: router.back }
+Button {
+	label: "Settings"
+	onClick: func() { router.replace("/settings") }
+}
+```
+
+`router` has `push`, `replace`, `back`, `forward`, `reset` and `openURL`. The
+actions that take a path (`push`, `replace`, `reset`, `openURL`) are written
+inside `func() { … }` because an event takes a function value; `back` and
+`forward` can be passed as they are. A nested Router answers through its own
+id, so `settingsTabs.push("/profile")` composes the outer prefix, exactly like
+`Window.Router()` would with the full path.
+
+The setup language cannot import the app's Go packages; `router` is the
+supported bridge. It runs on the UI goroutine, like every event.
+
 ## Matching
 
 A pattern is split on `/` and compared segment by segment. `"users/:id"`
@@ -161,7 +209,7 @@ function call, so a captured parameter is read from Go with `Param`.
 ## From Go
 
 ```go
-pages := w.MustByID[*ui.Router]("pages")
+pages := w.Router() // the window's one Router
 pages.Push("/users/" + id) // records history and animates
 pages.Replace("/users/" + id) // overwrites the current entry
 pages.Param("id")           // "42" for /users/42

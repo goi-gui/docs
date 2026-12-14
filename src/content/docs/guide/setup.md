@@ -368,6 +368,36 @@ setup {
   prop of this fragment instance (`&props.count`).
 - `onUnmount`, a hidden instance and a hot reload drop the registrations with the
   instance; nothing outlives it.
+## The Router handle
+
+A window has one root Router. Setup code gets it as `router`, the same way it
+gets `window`:
+
+```goi
+setup {
+	func openUsers() {
+		router.push("/users/42")
+	}
+}
+
+Window {
+	Router {
+		path: "/"
+		Route { path: "/" Text { text: "Home" } }
+		Route { path: "/users/:id" Text { text: "User" } }
+	}
+
+	Button { label: "Open" onClick: openUsers }
+	Button { label: "Back" onClick: router.back }
+}
+```
+
+`router.push`, `replace`, `back`, `forward`, `reset` and `openURL` are the
+Router actions. They run on the UI goroutine. A nested Router answers through
+its id, such as `settingsTabs.push("/profile")`; that push composes the outer
+prefix. Go uses `Window.Router()` for the root, or `Window.MustByID` for a
+nested one.
+
 ## What setup cannot do
 
 - Importing application packages is not supported yet: the interpreter has the
