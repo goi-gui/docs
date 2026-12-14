@@ -186,6 +186,7 @@ export default defineConfig({
 								{ label: "OTPField", slug: "components/otpfield" },
 								{ label: "TextArea", slug: "components/textarea" },
 								{ label: "Select", slug: "components/select" },
+								{ label: "TransferList", slug: "components/transferlist" },
 								{ label: "DatePicker", slug: "components/datepicker" },
 								{ label: "DateRangePicker", slug: "components/daterangepicker" },
 								{ label: "TimePicker", slug: "components/timepicker" },

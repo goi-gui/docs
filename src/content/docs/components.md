@@ -76,6 +76,7 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 - [OTPField](/components/otpfield/) — A row of single-digit cells for a one-time code.
 - [TextArea](/components/textarea/) — A multiline text field.
 - [Select](/components/select/) — A field that opens a list of options and keeps one.
+- [TransferList](/components/transferlist/) — Two lists with arrows for moving options between available and selected.
 - [DatePicker](/components/datepicker/) — A calendar surface for picking a date.
 - [DateRangePicker](/components/daterangepicker/) — A calendar surface for picking a start and an end date.
 - [TimePicker](/components/timepicker/) — An M3 time picker with a clock dial or two typed fields, a 12-hour display and AM/PM.
