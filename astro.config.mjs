@@ -239,6 +239,7 @@ export default defineConfig({
 								{ label: "NavigationItem", slug: "components/navigationitem" },
 								{ label: "Breadcrumb", slug: "components/breadcrumb" },
 								{ label: "Pagination", slug: "components/pagination" },
+								{ label: "Stepper", slug: "components/stepper" },
 								{ label: "Tabs", slug: "components/tabs" },
 								{ label: "Tab", slug: "components/tab" },
 								{ label: "Router", slug: "components/router" },

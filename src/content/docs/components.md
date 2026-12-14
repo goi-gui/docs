@@ -118,6 +118,7 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 - [NavigationItem](/components/navigationitem/) — One destination in a navigation bar, rail or drawer.
 - [Breadcrumb](/components/breadcrumb/) — A trail of destinations, with the separators between them.
 - [Pagination](/components/pagination/) — A row of page numbers with previous and next arrows.
+- [Stepper](/components/stepper/) — A numbered wizard or progress sequence with completed, active and upcoming steps.
 - [Tabs](/components/tabs/) — A tab bar that groups `Tab` children.
 - [Tab](/components/tab/) — One tab in a tab bar.
 - [Router](/components/router/) — Shows the page whose path matches the current location, animates the move, and keeps a history for Back.
