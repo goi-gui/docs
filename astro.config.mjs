@@ -293,6 +293,7 @@ export default defineConfig({
 					label: "System integration",
 					items: [
 						{ label: "File dialogs", slug: "system/file-dialogs" },
+						{ label: "Native menu", slug: "system/native-menu" },
 						{ label: "Notifications", slug: "system/notifications" },
 						{ label: "Keyboard", slug: "system/keyboard" },
 						{ label: "Haptics and sharing", slug: "system/mobile" },
