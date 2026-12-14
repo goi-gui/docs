@@ -309,6 +309,7 @@ export default defineConfig({
 						{ label: "Native menu", slug: "system/native-menu" },
 						{ label: "Notifications", slug: "system/notifications" },
 						{ label: "System tray", slug: "system/tray" },
+						{ label: "Auto-update", slug: "system/update" },
 						{ label: "Keyboard", slug: "system/keyboard" },
 						{ label: "Haptics and sharing", slug: "system/mobile" },
 						{ label: "Permissions", slug: "system/permissions" },
