@@ -290,6 +290,7 @@ export default defineConfig({
 								{ label: "ScatterChart", slug: "components/scatterchart" },
 								{ label: "RadarChart", slug: "components/radarchart" },
 								{ label: "GaugeChart", slug: "components/gaugechart" },
+								{ label: "CandlestickChart", slug: "components/candlestickchart" },
 								{ label: "HeatmapChart", slug: "components/heatmapchart" },
 								{ label: "FunnelChart", slug: "components/funnelchart" },
 								{ label: "TreemapChart", slug: "components/treemapchart" },

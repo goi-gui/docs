@@ -174,6 +174,7 @@ nothing to click.
 - [ScatterChart](/components/scatterchart/) — One dot per value, no line.
 - [RadarChart](/components/radarchart/) — One polygon per series over a spoke per category.
 - [GaugeChart](/components/gaugechart/) — One value as an arc, with the number inside.
+- [CandlestickChart](/components/candlestickchart/) — Open, high, low and close prices as rising and falling candles.
 - [HeatmapChart](/components/heatmapchart/) — A matrix of values coloured on a sequential scale.
 - [FunnelChart](/components/funnelchart/) — Stacked, centred trapezoids whose widths follow each stage value.
 - [TreemapChart](/components/treemapchart/) — Nested-looking rectangles sized by each tile's share, squarified for readable shapes.
