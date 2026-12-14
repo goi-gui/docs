@@ -4,7 +4,9 @@ title: "Router"
 
 Shows the one page whose path matches the current location. It replaces the
 hand-written `if` chain around a store string: the pages are `Route` children,
-the location is a property, and Go moves it without rebuilding the tree.
+the location is a property, and Go moves it without rebuilding the tree. The
+move can animate, and a Router can sit inside another one's page to match the
+rest of the location.
 
 [All components](/components/)
 
@@ -12,8 +14,10 @@ the location is a property, and Go moves it without rebuilding the tree.
 
 ```goi
 Router {
-	id:   pages
-	path: "/users/42"
+	id:             pages
+	path:           "/users/42"
+	pageTransition: slide
+	duration:       300ms
 
 	Route {
 		path: "/"
@@ -58,17 +62,88 @@ and be imported like any other child.
 | Property | Type | Notes |
 |---|---|---|
 | `path` | string | the location being shown, query included; `"/"` by default |
+| `pageTransition` | enum | the animation; `fade` by default |
+| `duration` | duration | how long the move runs; `300ms` by default |
 
-`Route` has one property of its own:
+`Route` has two properties of its own:
 
 | Property | Type | Notes |
 |---|---|---|
 | `path` | string | the pattern this page answers; `"*"` by default |
+| `pageTransition` | enum | overrides the Router's animation for this page; `inherit` by default |
 
 Both are containers. A `Route` lays its children out like a [Column](/components/column/),
 so it takes `spacing` and the rest of the container properties; the matched
 route always fills the router, so size properties belong on the page inside it.
 Every element also accepts the [common properties](/guide/common-properties/).
+
+## Page transitions
+
+When the active Route changes, the old page and the new page are laid out in the
+same box and the move plays; the old page is still part of the layout until its
+animation ends, so content does not jump.
+
+| `pageTransition` | What it does |
+|---|---|
+| `none` | flips pages in one frame |
+| `fade` | cross-fades; the default |
+| `slide` | the new page enters from the right and the old one leaves to the left; Back mirrors it |
+| `slideUp` | the page that owns the move enters from below, or leaves downwards, while the other stays |
+| `zoom` | the new page scales up from 92% and fades in; the old one scales up and fades out |
+| `fadeThrough` | the old page fades and scales down first, then the new one fades and scales up |
+
+The direction follows the history: a `Push` is a forward move, `Back` reverses
+it, and `Forward` goes forward again. The entering page paints above on a
+forward move; on Back the leaving page stays above so the page beneath is
+revealed as it moves away. Both pages are clipped by the window and ignore
+presses while they move.
+
+`duration` sets the length; `duration: 0` and `none` both mean a hard cut.
+A Route's own `pageTransition` wins over the Router's, which is how one screen
+opens as a modal slide-up while the rest of the app slides. The first frame
+does not animate, and a path change that stays on the same Route (a new
+`:id`, a new query) updates the page in place instead of animating it.
+
+The design's own `in` and `out` effects do not drive a Route: the Router owns
+the page move.
+
+## Nested routers
+
+A Router inside the active Route of another Router matches the rest of the
+location. The outer Route needs a `*` for that: `/settings/*` hands the
+remainder to the inner router, so `/settings/profile` gives it `/profile`.
+
+```goi
+Router {
+	id:   pages
+	path: "/settings/profile"
+
+	Route {
+		path: "/settings/*"
+
+		Router {
+			id:             tabs
+			path:           "/"
+			pageTransition: fade
+
+			Route { path: "/profile" Column { Text { text: "Profile" } } }
+			Route { path: "/notifications" Column { Text { text: "Notifications" } } }
+		}
+	}
+}
+```
+
+A push on the inner router composes the outer prefix and lands on the root's
+history: `tabs.Push("/notifications")` shows `/settings/notifications` and
+adds one entry to the root. `Back`, `Forward`, `CanBack` and `CanForward` on
+the inner router are the root's, so the phone's back button leaves one composed
+page at a time. The inner router's own `path` is ignored while it is nested;
+it reads the remainder, and its own `Param` captures come from that remainder.
+`Query` comes from the root location.
+
+Only the root fires `Changed`; read the inner router's `Param` or `Query`
+from that handler. When the outer page leaves, the inner router keeps the page
+it showed and resumes from it when the outer page comes back.
 
 ## Matching
 
@@ -86,10 +161,17 @@ function call, so a captured parameter is read from Go with `Param`.
 
 ```go
 pages := w.MustByID[*ui.Router]("pages")
-pages.Push("/users/" + id) // records history
+pages.Push("/users/" + id) // records history and animates
 pages.Replace("/users/" + id) // overwrites the current entry
 pages.Param("id")           // "42" for /users/42
 pages.Query("tab")          // the query value, or ""
+
+pages.Transition.Set("zoom") // swap the animation at run time
+pages.Duration.Set(450 * time.Millisecond)
+
+tabs := w.MustByID[*ui.Router]("tabs") // nested inside /settings/*
+tabs.Push("/notifications")              // composes /settings/notifications
+tabs.Param("id")                         // captured by the inner Route
 
 if pages.Back() { // the previous entry, if there is one
 }
