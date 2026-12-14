@@ -181,6 +181,7 @@ export default defineConfig({
 								{ label: "TextArea", slug: "components/textarea" },
 								{ label: "Select", slug: "components/select" },
 								{ label: "DatePicker", slug: "components/datepicker" },
+								{ label: "DateRangePicker", slug: "components/daterangepicker" },
 								{ label: "TimePicker", slug: "components/timepicker" },
 								{ label: "ColorPicker", slug: "components/colorpicker" },
 							],
