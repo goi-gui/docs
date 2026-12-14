@@ -36,6 +36,7 @@ OTPField {
 | `disabled` | bool | mutes the cells and blocks input |
 | `readOnly` | bool | shows the code and refuses changes |
 | `autoFocus` | bool | focuses the row when it first appears |
+| `autofill` | enum | password-manager hint: `off`, `name`, `username`, `newUsername`, `email`, `phone`, `password`, `newPassword`, `oneTimeCode`, `address`, `postalCode`, `creditCardNumber`, `creditCardSecurityCode` or `creditCardExpiration`; empty uses `password` when `obscureText` is on |
 
 Every element also accepts the [common properties](/guide/common-properties/).
 

@@ -220,6 +220,7 @@ method too.
 | `readOnly` | bool | shows the value and blocks input from changing it |
 | `autoFocus` | bool | focuses the field as soon as it is shown; off by default |
 | `obscureText` | bool | paints one dot per character, password-style; off by default |
+| `autofill` | enum | password-manager hint: `off`, `name`, `username`, `newUsername`, `email`, `phone`, `password`, `newPassword`, `oneTimeCode`, `address`, `postalCode`, `creditCardNumber`, `creditCardSecurityCode` or `creditCardExpiration`; empty uses `password` when `obscureText` is on |
 
 A field's `type` filters what reaches its value, whether it arrives as a
 keystroke, a paste or an IME commit. The three names are shortcuts; any other
@@ -279,6 +280,50 @@ gradient), `borderColor`/`borderThickness` with the per-side properties, `radius
 `shadow` replace the variant's fill, outline, shape and elevation. A design
 border also wins over the focus colour, so a custom field keeps its own look
 while focused.
+
+## Autofill and password managers
+
+`autofill` tells the operating system what a field is for, so a system password
+manager can fill it. Android exposes the focused field's hint, label, current
+value and bounds to the installed autofill service; filling the field goes
+through the same path as screen-reader text entry, so `onEdit` and the design's
+state update normally. An obscured field defaults to the `password` hint;
+`autofill: off` opts a field out explicitly.
+
+```goi
+Column {
+	spacing: 12
+
+	TextField {
+		id:       loginEmail
+		label:    "Email"
+		autofill: username
+		keyboardType: emailAddress
+		width:    320
+	}
+
+	TextField {
+		id:          loginPassword
+		label:       "Password"
+		obscureText: true
+		autofill:    password
+		width:       320
+	}
+}
+```
+
+`autofill` is accepted by `TextField`, `TextArea`, `NumberField`, `OTPField`
+and `SearchBar`: use `oneTimeCode` for an OTP row, `newPassword` or
+`newUsername` on a sign-up form, and `name`, `email`, `phone`, `address`,
+`postalCode` or the credit-card hints where they apply. Moving focus to another
+field, or away from the form, clears the hint and asks Android's autofill
+manager to commit so a password manager can offer to save the credentials.
+
+Desktop systems do not provide a standard autofill hook for custom-drawn
+windows. On desktop, prefill the same fields from Go with a `SecureStore`
+entry (and `Authenticate` first when the secret needs a biometric gate), and
+save them back after a successful submit; the form stays one `.goi` design
+because `autofill` is ignored there.
 
 ## Error state
 

@@ -52,6 +52,7 @@ TextArea {
 | `readOnly` | bool | shows the value and blocks input from changing it |
 | `keyboardType` | enum | the on-screen keyboard; `text` (default) takes the multiline keyboard and any other value shapes it, e.g. `emailAddress` |
 | `autoFocus` | bool | focuses the field as soon as it is shown; off by default |
+| `autofill` | enum | password-manager hint: `off`, `name`, `username`, `newUsername`, `email`, `phone`, `password`, `newPassword`, `oneTimeCode`, `address`, `postalCode`, `creditCardNumber`, `creditCardSecurityCode` or `creditCardExpiration`; empty uses `password` when `obscureText` is on |
 
 ## Filled and outlined
 

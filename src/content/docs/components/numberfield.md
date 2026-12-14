@@ -44,6 +44,7 @@ NumberField {
 | `disabled` | bool | mutes the field and blocks input |
 | `readOnly` | bool | shows the value and refuses changes |
 | `autoFocus` | bool | focuses the field when it first appears |
+| `autofill` | enum | password-manager hint: `off`, `name`, `username`, `newUsername`, `email`, `phone`, `password`, `newPassword`, `oneTimeCode`, `address`, `postalCode`, `creditCardNumber`, `creditCardSecurityCode` or `creditCardExpiration`; empty uses `password` when `obscureText` is on |
 
 Every element also accepts the [common properties](/guide/common-properties/).
 
