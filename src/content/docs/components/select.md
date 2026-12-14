@@ -39,6 +39,20 @@ Select {
 }
 ```
 
+`searchable: true` makes the field take text: opening it empties the field,
+typing narrows the list to the options that contain the text, and the list
+opens again when the field is typed in while closed. This works together with
+`multiple`.
+
+```goi
+Select {
+	label:      "Country"
+	options:    ["Türkiye", "Deutschland", "France", "Finland"]
+	searchable: true
+	width:      280
+}
+```
+
 ## Properties
 
 | Property | Type | Notes |
@@ -49,6 +63,7 @@ Select {
 | `selectedIndex` | number | the chosen option in single mode; `-1` means none |
 | `multiple` | bool | keeps several choices instead of one |
 | `selectedIndices` | list of numbers | the chosen options in multiple mode |
+| `searchable` | bool | lets the field take text and filters the options by it |
 | `open` | bool | whether the list is showing; the design can read it |
 | `supporting` | string | helper line under the field |
 | `error` | bool | paints the field and its helper line in the error role |
@@ -68,6 +83,13 @@ drag does not pick a row, so a finger can scroll a list on a phone and a tap
 then picks. The keyboard works once the field has focus: Up and Down move the
 highlighted row, Home and End jump to the ends, Enter picks the row (or toggles
 it in multiple mode), Escape closes, and Tab closes the list and moves on.
+
+With `searchable`, a match is a case-insensitive "contains", so "deu" finds
+Deutschland and "land" finds it too. Up and Down walk only the matches, Home and
+End are left to the text, and Enter picks the highlighted match. Closing the
+list clears the query, so the field shows the choice again; typing after that
+reopens the list with a fresh query. Free text is not kept: a searchable select
+still picks one of its options.
 
 A press outside the field and its list dismisses the list and still reaches what
 it hit, so a click on a button next to an open select does both.
@@ -91,6 +113,9 @@ toppings.ToggleIndex(1)                          // add 1, or remove it
 toppings.SetSelectedIndices([]int{0, 3})         // replace the whole set
 toppings.SelectedIndices()                       // [0 3]
 toppings.SelectedValues()                        // ["Cheese" "Peppers"]
+
+country.Query()   // what is typed in the open field
+country.Matches() // the option indexes the filtered list shows
 ```
 
 `Selected()` returns the chosen option, or the chosen values joined by a comma,
