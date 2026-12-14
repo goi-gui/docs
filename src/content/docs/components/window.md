@@ -70,13 +70,19 @@ edge. Go writes the same switch with `w.Root().Direction.Set("rtl")`.
 paragraph sits on the right and a Latin one on the left. A written `start` or
 `end` follows the window's direction, so one design works in both.
 
-This is the first stage of the direction work. It mirrors the flow between
-elements, not the inside of every component: a `Button`'s icon still sits on its
-left, a `ListItem`'s leading icon stays on the left, a `TextField` keeps its
-value and caret at the left edge, horizontal scrolling and carousels keep their
-LTR offset, and `Wrap`, `Grid` and `Table` keep their left-to-right runs.
-Flipping those is the next stage; a design that needs one now can draw it from a
-`Row` and explicit positions.
+The common components mirror too: a `Button`'s leading icon and a `Chip`'s
+leading glyph move to the right, `Checkbox`, `RadioButton` and `Switch` put their
+control on the right with the label beside it, a `ListItem`, `MenuItem`,
+`TreeItem` and `Accordion` put their leading icon or arrow on the right, a
+`TopAppBar` puts its navigation icon on the right, a `Banner` or `Snackbar` puts
+its action on the left, and a `Select` puts its drop arrow on the left with the
+value against the right edge. A `TreeItem`'s nested rows indent from the right,
+and a `Pagination` row starts with its previous arrow on the right.
+
+What is still LTR: text fields and areas (their value, icons and caret),
+sliders and ratings, table columns, horizontal scrolling and carousels, and
+`Wrap`/`Grid` runs. A design that needs one of those mirrored today can place it
+inside a `Row` and give the parts explicit positions.
 
 A phone draws the window edge-to-edge, under the status and navigation bars. The
 design reads their heights as `app.statusBarHeight` and `app.navigationBarHeight`
