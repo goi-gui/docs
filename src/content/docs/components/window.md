@@ -34,6 +34,7 @@ Window {
 	maximized:   false
 	fullscreen:  false // true: fill the display
 	barIcons:    auto  // auto | light | dark: the system bar icons
+	direction:   ltr   // ltr | rtl: the layout direction
 }
 ```
 
@@ -55,6 +56,27 @@ Window {
 | `maximized` | bool | asks the window to maximize; `window.maximized` reports the live state |
 | `fullscreen` | bool | `true` fills the display |
 | `barIcons` | enum | `auto` (default) picks light or dark system bar icons from what the design draws behind them; `light` and `dark` force it |
+| `direction` | enum | `ltr` (default) or `rtl`, the layout direction of the whole window |
+
+## Right-to-left
+
+A window with `direction: rtl` runs horizontal flow from the right: rows,
+toolbars, menu bar titles, tabs and the navigation bars put the first child on
+the right, a column's `start` is its right edge, a split view puts its first
+pane on the right, and a menu, popover or context menu hangs from the right
+edge. Go writes the same switch with `w.Root().Direction.Set("rtl")`.
+
+`Text` with no explicit `align` follows its own paragraph: an Arabic or Hebrew
+paragraph sits on the right and a Latin one on the left. A written `start` or
+`end` follows the window's direction, so one design works in both.
+
+This is the first stage of the direction work. It mirrors the flow between
+elements, not the inside of every component: a `Button`'s icon still sits on its
+left, a `ListItem`'s leading icon stays on the left, a `TextField` keeps its
+value and caret at the left edge, horizontal scrolling and carousels keep their
+LTR offset, and `Wrap`, `Grid` and `Table` keep their left-to-right runs.
+Flipping those is the next stage; a design that needs one now can draw it from a
+`Row` and explicit positions.
 
 A phone draws the window edge-to-edge, under the status and navigation bars. The
 design reads their heights as `app.statusBarHeight` and `app.navigationBarHeight`

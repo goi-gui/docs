@@ -480,7 +480,7 @@ See [Scale](/guide/scale/) for the worked example and the Go setter.
 
 | Element | Children | Properties beyond the common set |
 |---|---|---|
-| `Window` | yes | `title`, `theme` (`light`, `dark`, or a name the app registered), `themeTransition`, `titleBar` (`system`, `custom`), `resizable`, `minimizable`, `maximizable`, `minimized`, `maximized`, `fullscreen` (all bool; `disableResize` is the older inverse of `resizable`) |
+| `Window` | yes | `title`, `theme` (`light`, `dark`, or a name the app registered), `themeTransition`, `titleBar` (`system`, `custom`), `direction` (`ltr`, `rtl`), `resizable`, `minimizable`, `maximizable`, `minimized`, `maximized`, `fullscreen` (all bool; `disableResize` is the older inverse of `resizable`) |
 | `Column` | yes | `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign` |
 | `Row` | yes | `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign` |
 | `Flex` | yes | `direction` (`row`, `column`), `accepts`, and the Row/Column layout properties: `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign`; `onMove`, `onDrop` and `onDropFile` make it a reorderable drop list |

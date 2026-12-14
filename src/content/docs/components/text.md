@@ -36,6 +36,18 @@ Text {
 }
 ```
 
+## Alignment and right-to-left
+
+An Arabic or Hebrew paragraph shapes and joins correctly, and its runs keep the
+right order. With no `align` written, a paragraph sits on its own starting edge:
+right for a right-to-left paragraph, left for a Latin one. A written `start` or
+`end` follows the window's [`direction`](/components/window/#right-to-left), so
+the same design can be laid out either way. `center` is always the middle.
+
+The embedded fonts cover Latin, Greek, Cyrillic and emoji; an Arabic or Hebrew
+app registers a font with `Window.RegisterFont`, and the text then shapes with
+that face.
+
 ## Emoji
 
 Emoji draw in colour, at the size of the text around them. Noto Color Emoji is
