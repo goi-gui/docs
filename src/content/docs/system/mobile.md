@@ -221,6 +221,62 @@ last-known location after 15 seconds, returning `ui.ErrLocationTimeout` or
 return `ui.ErrLocationUnsupported`. On the emulator,
 `adb emu geo fix -122.084 37.422` sets a test position.
 
+## Camera
+
+`ui.Cameras` lists the devices SDL can see, and `ui.OpenCamera(index)` opens one
+for 640×480 RGBA frames at 30 fps. Preview works by feeding frames to an `Image`:
+open the camera from `Bind`, read on a goroutine, and hand each frame to
+`App.Post`. `Image.SetImage` reuses its bitmap when the size stays the same, so
+the preview updates in place instead of allocating a new image every frame.
+
+```go
+var cam *ui.Camera
+
+func Bind(w *ui.Window) error {
+	preview := ui.MustByID[*ui.Image](w, "preview")
+	status := ui.MustByID[*ui.Text](w, "status")
+	if cam != nil {
+		return nil // survives a hot reload
+	}
+	cams, err := ui.Cameras()
+	if err != nil || len(cams) == 0 {
+		status.Text.Set("No camera")
+		return nil
+	}
+	cam, err = ui.OpenCamera(cams[0].Index)
+	if err != nil {
+		status.Text.Set(err.Error())
+		return nil
+	}
+	go func() {
+		ticker := time.NewTicker(33 * time.Millisecond)
+		defer ticker.Stop()
+		for range ticker.C {
+			frame, err := cam.Read()
+			if err != nil {
+				if errors.Is(err, ui.ErrCameraDenied) {
+					app.Post(func() { status.Text.Set("Camera permission is off") })
+					return
+				}
+				continue // warming up, or no new frame yet
+			}
+			app.Post(func() { preview.SetImage(frame) })
+		}
+	}()
+	return nil
+}
+```
+
+On Android, declare `camera` in [`goi.yaml`](/guide/goi-yaml/#android)'s
+`android.permissions`; SDL shows the system permission dialog when the stream
+opens. Until the user answers or the camera warms up, `Read` returns
+`ui.ErrCameraNoFrame`; if the user refuses, it returns `ui.ErrCameraDenied`.
+`Read` returns an independent image on each call, safe to hand to `App.Post`.
+Desktop webcams need no permission, and browser builds return
+`ui.ErrCameraUnsupported`. Call `Close` on the camera when the preview leaves
+the screen. A front camera is not mirrored automatically; `Facing` reports
+`"front"`, `"back"` or `"unknown"`.
+
 ## Home screen shortcuts and widgets
 
 `goi.yaml` can add launcher shortcuts and a small home-screen widget without
