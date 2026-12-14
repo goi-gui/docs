@@ -135,6 +135,7 @@ export default defineConfig({
 							items: [
 								{ label: "Text", slug: "components/text" },
 								{ label: "RichText", slug: "components/richtext" },
+								{ label: "RichTextEditor", slug: "components/richtexteditor" },
 								{ label: "Icon", slug: "components/icon" },
 								{ label: "Code", slug: "components/code" },
 								{ label: "Markdown", slug: "components/markdown" },

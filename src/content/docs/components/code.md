@@ -35,6 +35,7 @@ Code {
 | `language` | string | any of the ~300 lexer names Chroma knows: `go`, `goi`, `js`, `python`, `sh`, `yaml`, `sql`, `rust`, `html`, `css`, `toml`, …; anything else reads as plain |
 | `showCopy` | bool | draws a copy button in the top-right corner; `true` by default |
 | `variant` | enum | `outlined` (default, draws a 1dp border) or `filled` (no border) |
+| `editable` | bool | turns the block into a code editor; off by default |
 
 ## Behaviour
 
@@ -64,5 +65,11 @@ block := w.MustByID[*ui.Code]("snippet")
 block.SetText(source)
 block.Language.Set("python")
 ```
+
+With `editable: true` the block takes focus, accepts multiline typing, selection
+and IME input, and recomputes its highlighting as the text changes. Enter adds a
+line, Tab inserts two spaces (Shift+Tab still leaves the field), and the caret
+keeps its line in view when the box is shorter than the source. `OnEdit` reports
+the new source on every change. The copy button remains available.
 
 Every element also accepts the [common properties](/guide/common-properties/).
