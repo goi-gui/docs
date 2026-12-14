@@ -306,6 +306,7 @@ export default defineConfig({
 						{ label: "Zed", slug: "ide-extensions/zed" },
 						{ label: "VS Code", slug: "ide-extensions/vscode" },
 						{ label: "Inspector", slug: "guide/inspector" },
+						{ label: "Golden tests", slug: "guide/golden-tests" },
 						{ label: "Troubleshooting", slug: "guide/troubleshooting" },
 					],
 					collapsed: false,
