@@ -146,6 +146,81 @@ Each value is returned once and then cleared. The system reuses the open app
 instead of starting a second copy, which is why a link that arrives while the
 app is in front lands on the same window.
 
+## Motion sensors
+
+`ui.OpenSensors` opens the device's accelerometer and gyroscope through SDL, so
+it works on Android and returns `ui.ErrSensorsUnsupported` on a machine without
+either sensor (and in browser builds). Open it from `Bind` or `App.Post`, and
+give it back with `Close` when the feature leaves. Accelerometer values are in
+m/s² and gyroscope values in rad/s, in SDL's axes: X right, Y up, Z out of the
+screen when the phone is upright.
+
+```go
+sensors, err := ui.OpenSensors()
+if err != nil {
+	// errors.Is(err, ui.ErrSensorsUnsupported)
+	return nil
+}
+go func() {
+	ticker := time.NewTicker(33 * time.Millisecond)
+	defer ticker.Stop()
+	for range ticker.C {
+		app.Post(func() {
+			m := sensors.Read()
+			if m.HasAccelerometer {
+				readout.Text.Set(fmt.Sprintf("%.2f %.2f %.2f",
+					m.Accelerometer.X, m.Accelerometer.Y, m.Accelerometer.Z))
+			}
+		})
+	}
+}()
+```
+
+Values update as the event loop runs, so read them from an `App.Post` callback
+after a ticker wakes the loop, as above. A device with only one of the two sensors
+still opens: check `m.HasAccelerometer` and `m.HasGyroscope` before using a value.
+On the emulator, `adb emu sensor set acceleration 1:2:9.8` and
+`adb emu sensor set gyroscope 0.1:0.2:0.3` feed test readings.
+
+## Location
+
+`ui.Locate` asks Android's `LocationManager` for one fresh fix and blocks until
+it arrives or 30 seconds pass. Declare a location permission in `goi.yaml`, ask
+for it at runtime, then call `Locate` from a goroutine so the UI keeps painting:
+
+```yaml
+android:
+  permissions:
+    - android.permission.ACCESS_FINE_LOCATION
+    - android.permission.ACCESS_COARSE_LOCATION
+```
+
+```go
+if !ui.RequestPermission("android.permission.ACCESS_FINE_LOCATION") {
+	status.Text.Set("Location permission is off")
+	return nil
+}
+go func() {
+	loc, err := ui.Locate()
+	app.Post(func() {
+		if err != nil {
+			status.Text.Set(err.Error())
+			return
+		}
+		status.Text.Set(fmt.Sprintf("%.4f, %.4f (±%.0f m)",
+			loc.Latitude, loc.Longitude, loc.Accuracy))
+	})
+}()
+```
+
+`Locate` itself does not show the permission dialog; it returns
+`ui.ErrLocationDenied` when neither fine nor coarse location is granted. It
+listens to the enabled providers for a fresh fix and falls back to the best
+last-known location after 15 seconds, returning `ui.ErrLocationTimeout` or
+`ui.ErrLocationUnavailable` when there is none. Desktop and browser builds
+return `ui.ErrLocationUnsupported`. On the emulator,
+`adb emu geo fix -122.084 37.422` sets a test position.
+
 ## Home screen shortcuts and widgets
 
 `goi.yaml` can add launcher shortcuts and a small home-screen widget without
