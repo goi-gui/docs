@@ -232,6 +232,7 @@ export default defineConfig({
 								{ label: "Pagination", slug: "components/pagination" },
 								{ label: "Tabs", slug: "components/tabs" },
 								{ label: "Tab", slug: "components/tab" },
+								{ label: "Router", slug: "components/router" },
 							],
 							collapsed: true,
 						},
