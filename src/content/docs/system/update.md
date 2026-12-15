@@ -101,18 +101,80 @@ version. A missing asset for the current `GOOS-GOARCH` is an error (set
 an `httptest.Server`. Run network and file work off the UI goroutine and hand
 results back with `app.Post`, as in the example.
 
+## Signing and channels
+
+Set `Updater.PublicKey` to an Ed25519 public key to require a signed manifest.
+`Manifest.Signature` is the base64 Ed25519 signature over the canonical manifest
+JSON with `Signature` omitted (`update.SignManifest` produces it):
+
+```go
+m := update.Manifest{Version: "1.2.0", Assets: assets}
+if err := update.SignManifest(&m, ed25519PrivateKey); err != nil { return err }
+json.NewEncoder(w).Encode(m) // served over HTTPS
+```
+
+```go
+updater := &update.Updater{
+	CurrentVersion: appVersion,
+	ManifestURL:    "https://example.com/releases/latest.json",
+	PublicKey:      ed25519PublicKey,
+	Channel:        "stable", // or "beta"
+}
+```
+
+`VerifyManifest` is exported for release tools; any missing/malformed signature
+or hash mismatch returns `update.ErrSignature`. Manifests may add a `channels`
+map (`"beta": {"version": ..., "assets": {...}}`); the top-level fields are the
+stable entry unless `channels.stable` overrides them. Requesting a channel that
+does not exist returns `update.ErrChannelUnavailable`.
+
+## Rollback protection and health checks
+
+`Check` already treats equal or older versions as `ErrNoUpdate`. In addition,
+`Install` records the highest version ever installed in
+`<executable>.goi-update.json` and refuses a version below it with
+`update.ErrRollback` even if `CurrentVersion` was manually downgraded. Setting
+`Updater.HealthCheck` runs it before installing and again after the swap; a
+post-install failure automatically calls `Rollback()` and restores the previous
+binary backup (`<executable>.goi-backup`). An app can also leave the pending
+update unconfirmed and call `PendingUpdate()`, `ConfirmHealthy()` after its own
+startup checks, or `Rollback()` manually. `ConfirmHealthy` updates the
+high-water version and removes the backup.
+
+## Delta updates and periodic checks
+
+A manifest can list `deltas` keyed by `fromVersion`:
+
+```json
+"deltas": [
+  {"fromVersion": "1.1.0", "url": "/app-1.1.0-to-1.2.0.patch", "sha256": "…", "size": 4096}
+]
+```
+
+When `Updater.DeltaApplier` is set, `Download` fetches the delta, verifies its
+SHA-256, applies it to the current executable and verifies the resulting full
+binary against the release asset's SHA-256. Any delta failure falls back to the
+full download. With no applier the delta is skipped; the manifest still carries
+the full asset for platforms without a delta.
+
+`StartPeriodic(ctx, interval, onUpdate, onError)` checks immediately and then on
+a ticker (default 6h) until the returned stop function is called; `ErrNoUpdate`
+is not reported as an error. Keep the update UI non-modal: show `rel.Notes` and
+a "Restart to update" action that runs `DownloadAndInstall` then `Restart`
+(Linux/macOS) or quit (Windows), for example from `App.Post`.
+
 ## Platforms and limits
 
 | Platform | Install behaviour |
 |---|---|
-| Linux / Unix | Atomic rename over the executable; call `Restart` and quit |
-| Windows | Helper script swaps and starts the new binary after the app exits |
-| macOS | Plain executables work like Unix; `.app/Contents/MacOS/…` bundles return `update.ErrUnsupported` |
-| Android | `update.ErrUnsupported` |
-| Browser / WASI | `update.ErrUnsupported` |
+| Linux / Unix | Atomic rename over the executable; call `Restart` and quit. Paths under `/usr/bin`, `/usr/lib`, `/snap` or `/nix/store` return `ErrManagedInstall` unless `SkipSystemCheck` is set; AppImage paths are allowed. RPM/DEB/Flatpak/Snap installs should update through the package manager or ship an AppImage/self-contained binary. |
+| Windows | Helper `cmd` script swaps and starts the new binary after the app exits (cross-compiled; real Windows validation requires a Windows machine). |
+| macOS | Plain executables work like Unix. `.app` bundles accept a zip asset containing one top-level `.app`; it is extracted safely (no path traversal), verified with `codesign --verify --deep --strict` when available, then swapped atomically. Release builds must be Developer ID signed and notarized (`codesign`/`xcrun notarytool`) before upload. |
+| Android | `update.ErrUnsupported`; distribute through Play/enterprise MDM or an in-app store redirect. |
+| Browser / WASI | `update.ErrUnsupported`; the PWA service worker caches a new build and shows an update prompt/reload flow. |
 
-The updater verifies transport security and SHA-256 integrity; it does not sign
-the manifest itself, so the manifest host's HTTPS certificate is part of your
-trust boundary. There are no delta patches, rollback, staged rollout or
-background check scheduler; the app decides when to call `Check` and how to
-show progress or release notes (`rel.Notes`, `rel.Version`, `rel.Published`).
+The updater verifies HTTPS/localhost transport, Ed25519 manifest signatures
+when a public key is configured, SHA-256 asset/delta integrity, staged files
+and optional health checks. Signing keys belong in the release CI, never in the
+app. Staged rollouts are left to the manifest host (serve different manifests
+per rollout bucket).
