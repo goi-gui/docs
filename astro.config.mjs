@@ -155,6 +155,7 @@ export default defineConfig({
 								{ label: "Canvas", slug: "components/canvas" },
 								{ label: "Shader", slug: "components/shader" },
 								{ label: "Model3D", slug: "components/model3d" },
+								{ label: "CameraView", slug: "components/camera-view" },
 								{ label: "QRCode", slug: "components/qrcode" },
 								{ label: "Barcode", slug: "components/barcode" },
 								{ label: "Image", slug: "components/image" },
