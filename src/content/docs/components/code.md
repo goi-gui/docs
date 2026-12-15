@@ -103,3 +103,7 @@ With no selection, `Ctrl+C` copies the caret's whole line and `Ctrl+X` cuts
 it, matching the usual code-editor behaviour. Editable Code blocks emit
 `OnHover(CodeHoverEvent)` as the pointer moves across text; the event carries
 the byte offset under the pointer, the window coordinates and `Inside`.
+
+From Go, `win.CodeCaretPoint(code)` returns the caret's window
+coordinates and line height so a popup or tooltip can be anchored below the
+edited line rather than the whole window.
