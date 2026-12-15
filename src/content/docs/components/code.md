@@ -95,3 +95,6 @@ Escape or a click clears extra carets. `OnEdit` reports the new source on every
 change. The copy button remains available.
 
 Every element also accepts the [common properties](/guide/common-properties/).
+
+`OnCaretChange(fn)` fires with the caret's byte offset whenever the caret moves
+in an editable Code block: clicks, keyboard movement and edits.
