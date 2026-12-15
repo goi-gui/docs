@@ -214,7 +214,7 @@ method too.
 | `variant` | enum | `filled` (default), `outlined` |
 | `type` | string | what can be entered: `text` (default), `numeric`, `alpha`, `alphanumeric`, or the characters themselves |
 | `keyboardType` | enum | the on-screen keyboard: `text` (default), `multiline`, `number`, `phone`, `datetime`, `emailAddress`, `url`, `visiblePassword`, `name` or `streetAddress` |
-| `mask` | string | input mask: `#` a digit, `@` a letter, `*` either, `\` makes the next character literal, everything else literal |
+| `mask` | string | input mask: `#` a digit, `@` a letter, `*` either, `` makes the next character literal, everything else literal |
 | `color` | color | value, label and placeholder colour; unset keeps onSurface |
 | `disabled` | bool | dims the element and blocks input |
 | `readOnly` | bool | shows the value and blocks input from changing it |
@@ -257,7 +257,7 @@ formatted string.
 The three slot characters can be shown literally with a backslash. A `.goi`
 string spells that backslash twice: `mask: "\\# ###"` shows a leading `#` and
 takes three digits, so `123` becomes `# 123`. `\#`, `\@` and `\*` are literal
-punctuation, `\\` is a literal backslash, and a backslash before any other
+punctuation, `\` is a literal backslash, and a backslash before any other
 character makes that character literal too.
 
 ```goi

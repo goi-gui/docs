@@ -235,11 +235,16 @@ android:
   first launch. Go reads tokens/messages with `ui.OnPushToken`, `ui.OnPush` and
   `ui.OnPushClick`; see [Push notifications](/system/push/#android-fcm).
   Removing both settings removes the generated FCM files and manifest block.
-- `android.widget: true` adds a home-screen widget that shows the app name (or
-  `widgetLabel`) and a short line (or `widgetText`, default `Tap to open`) and
-  opens the app when tapped. Pick it from the launcher's widget list. It is a
-  static launcher, not a live-updating widget; turning the setting off removes
-  generated widget files and manifest entries on the next run.
+- `android.widget: true` adds a resizable home-screen widget with a title
+  (`widgetLabel`), text (`widgetText`, default `Tap to open`, supporting
+  `{date}`, `{time}` and `{count}` tokens), an action button and a Refresh
+  button. `ui.UpdateWidget`/`ui.ClearWidget` push live content through
+  RemoteViews; the widget refreshes time tokens about every 30 minutes, has a
+  dark/light theme and a configuration screen, and works without a background
+  service. Turning the setting off removes generated widget files and manifest
+  entries on the next run. Runtime shortcuts can also be managed with
+  `ui.SetDynamicShortcuts`/`AddDynamicShortcut`/`RemoveDynamicShortcuts`; see
+  [Mobile](/system/mobile/#home-screen-shortcuts-and-widgets).
 - `INTERNET` is always declared: a design may load images, a map or a video
   without saying so, and a missing permission there fails deep inside the
   framework instead of at the manifest.
