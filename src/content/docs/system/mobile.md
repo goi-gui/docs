@@ -384,9 +384,9 @@ resumes on startup.
 
 ## Home screen shortcuts and widgets
 
-`goi.yaml` can add launcher shortcuts and a small home-screen widget without
-editing the generated Android project. Shortcuts appear when the user
-long-presses the app icon and open the app with a URL, so the same
+`goi.yaml` can add static launcher shortcuts and a live home-screen widget
+without editing the generated Android project. Static shortcuts appear when the
+user long-presses the app icon and open the app with a URL, so the same
 `ui.TakeOpenURL` code that handles `auth://` links handles them:
 
 ```yaml
@@ -401,20 +401,74 @@ android:
       label: Compose
   widget: true
   widgetLabel: Mail
-  widgetText: 3 unread
+  widgetText: "{count} unread · {time}"
 ```
 
-Up to five shortcuts are accepted. Their `id` starts with a lowercase letter
-and uses only lowercase letters, digits and `_`. `description` defaults to the
-label, and `url` defaults to `<scheme>://shortcuts/<id>`. A tap starts or
+Up to five static shortcuts are accepted. Their `id` starts with a lowercase
+letter and uses only lowercase letters, digits and `_`. `description` defaults to
+the label, and `url` defaults to `<scheme>://shortcuts/<id>`. A tap starts or
 returns to `MainActivity` with `ACTION_VIEW`, so a link that arrives while the
 app is open is read the same way as any other incoming link.
 
-`widget: true` declares a home-screen widget the user can place from the
-launcher's widget picker. It shows `widgetLabel` (default the app name) over
-`widgetText` (default `Tap to open`) on a rounded surface, and tapping it brings
-the app to the front. It is deliberately a static launcher instead of a
-live-updating widget: goi apps do not run a separate widget background process.
-Run `goi run -d android` after changing these settings to regenerate the
-shortcut XML, widget provider/layout and manifest entries; clearing them removes
-the generated files on the next run.
+### Dynamic shortcuts
+
+Runtime shortcuts use Android's `ShortcutManager`:
+
+```go
+ui.SetDynamicShortcuts([]ui.DynamicShortcut{
+	{ID: "inbox", ShortLabel: "Inbox", LongLabel: "Open inbox", URL: "auth://inbox"},
+	{ID: "compose", ShortLabel: "Compose", Description: "New message", Icon: "ic_compose"},
+})
+ui.AddDynamicShortcut(ui.DynamicShortcut{ID: "search", ShortLabel: "Search", URL: "auth://search"})
+ui.RemoveDynamicShortcuts("search")
+ui.ClearDynamicShortcuts()
+```
+
+Up to the launcher's `getMaxShortcutCountPerActivity()` shortcuts are kept;
+later entries are dropped by the system. `Icon` names an optional drawable or
+mipmap resource; the app icon is used otherwise. Updating a label/icon for an
+existing ID refreshes the shortcut, and regenerating the project recalculates
+static shortcut resources. A tap delivers `(id, url)` on the UI goroutine to
+`win.OnShortcutClick(func(id, url string){ ... })`; with no handler registered,
+goi automatically calls `win.Router().OpenURL(url)`, so a shortcut deep-links
+straight to the matching route instead of staying on the start screen. Any URL
+with an absolute scheme works (`auth://inbox`, `https://...`).
+
+### Live widget
+
+`widget: true` declares a resizable home-screen widget. Its generated
+`GoiWidgetProvider` renders from saved state with `RemoteViews`, applies a light
+or dark rounded background, and expands dynamic tokens in text fields:
+`{date}` (`YYYY-MM-DD`), `{time}` (`HH:MM`) and `{count}` (number of Refresh
+taps). `updatePeriodMillis` refreshes the date/time about every 30 minutes even
+when the app is not running, and the widget stores the last state in
+SharedPreferences.
+
+```go
+ui.UpdateWidget(ui.WidgetUpdate{
+	Label:         "Inbox",
+	Text:          "3 unread · {time}",
+	SecondaryText: "Last sync {date} · {count} refreshes",
+	ActionLabel:   "Open inbox",
+	ActionURL:     "auth://inbox",
+	Dark:          false,
+	AccentColor:   0x6750A4FF,
+})
+ui.ClearWidget()
+```
+
+The widget has multiple click targets: tapping the root opens the app, the
+primary button opens `ActionURL` (or the app when empty), and Refresh increments
+the counter and re-renders tokens. Long-pressing the widget and choosing
+configure opens `GoiWidgetConfigActivity`, where title, text, button label/URL
+and the dark theme can be edited and saved; the provider handles
+`onAppWidgetOptionsChanged` so resized layouts re-render cleanly. On the
+emulator the widget can be tested from the launcher widget picker or with
+`adb shell cmd appwidget` commands; battery cost is bounded by the launcher's
+30-minute update period and no background service is kept alive for the widget.
+
+Run `goi run -d android` after changing these settings to regenerate shortcut
+XML, widget provider/config activity/layouts/drawables and manifest entries;
+clearing them removes the generated files on the next run. `UpdateWidget` and
+dynamic shortcut requests are polled by the activity about five times a second
+and delivered through generated JNI exports.
