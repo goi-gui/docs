@@ -153,6 +153,7 @@ export default defineConfig({
 								{ label: "Rectangle", slug: "components/rectangle" },
 								{ label: "Canvas", slug: "components/canvas" },
 								{ label: "Shader", slug: "components/shader" },
+								{ label: "Model3D", slug: "components/model3d" },
 								{ label: "QRCode", slug: "components/qrcode" },
 								{ label: "Barcode", slug: "components/barcode" },
 								{ label: "Image", slug: "components/image" },
