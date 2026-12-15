@@ -7,6 +7,11 @@ tickets or any short text a phone camera should read.
 
 [All components](/components/)
 
+<p align="center">
+  <img src="/img/components/qrcode-light.png" alt="QRCode in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
+  <img src="/img/components/qrcode-dark.png" alt="QRCode in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
+</p>
+
 ## In a `.goi` file
 
 ```goi

@@ -6,6 +6,11 @@ A vertical group of `TreeItem`s, for a file tree, a category list or a nested me
 
 [All components](/components/)
 
+<p align="center">
+  <img src="/img/components/treeview-light.png" alt="TreeView in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
+  <img src="/img/components/treeview-dark.png" alt="TreeView in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
+</p>
+
 ## In a .goi file
 
 ```goi

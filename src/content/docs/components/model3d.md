@@ -8,6 +8,11 @@ illustrations that need real perspective.
 
 [All components](/components/)
 
+<p align="center">
+  <img src="/img/components/model3d-light.png" alt="Model3D in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
+  <img src="/img/components/model3d-dark.png" alt="Model3D in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
+</p>
+
 ## In a `.goi` file
 
 ```goi

@@ -7,6 +7,11 @@ range and a body between open and close, coloured by direction.
 
 [All components](/components/)
 
+<p align="center">
+  <img src="/img/components/candlestickchart-light.png" alt="CandlestickChart in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
+  <img src="/img/components/candlestickchart-dark.png" alt="CandlestickChart in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
+</p>
+
 ## In a `.goi` file
 
 ```goi

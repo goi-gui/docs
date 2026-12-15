@@ -7,6 +7,11 @@ marked completed, the current step is filled and later steps stay outlined.
 
 [All components](/components/)
 
+<p align="center">
+  <img src="/img/components/stepper-light.png" alt="Stepper in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
+  <img src="/img/components/stepper-dark.png" alt="Stepper in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
+</p>
+
 ## In a `.goi` file
 
 ```goi

@@ -7,6 +7,11 @@ panel under the bar.
 
 [All components](/components/)
 
+<p align="center">
+  <img src="/img/components/menubar-light.png" alt="Menubar in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
+  <img src="/img/components/menubar-dark.png" alt="Menubar in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
+</p>
+
 ## In a .goi file
 
 ```goi

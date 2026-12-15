@@ -7,6 +7,11 @@ press on the desktop, a long press on a touch screen.
 
 [All components](/components/)
 
+<p align="center">
+  <img src="/img/components/contextmenu-light.png" alt="ContextMenu in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
+  <img src="/img/components/contextmenu-dark.png" alt="ContextMenu in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
+</p>
+
 ## In a .goi file
 
 ```goi

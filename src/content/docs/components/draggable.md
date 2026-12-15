@@ -9,6 +9,11 @@ or another `Flex` can accept the drop.
 
 [All components](/components/)
 
+<p align="center">
+  <img src="/img/components/draggable-light.png" alt="Draggable in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
+  <img src="/img/components/draggable-dark.png" alt="Draggable in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
+</p>
+
 ## In a .goi file
 
 Wrap the row, then mark the place a press may grab it with a `GestureDetector`:

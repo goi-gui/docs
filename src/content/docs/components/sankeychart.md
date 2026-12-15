@@ -7,6 +7,11 @@ flow is drawn as a curved band whose thickness follows its value.
 
 [All components](/components/)
 
+<p align="center">
+  <img src="/img/components/sankeychart-light.png" alt="SankeyChart in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
+  <img src="/img/components/sankeychart-dark.png" alt="SankeyChart in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
+</p>
+
 ## In a `.goi` file
 
 ```goi

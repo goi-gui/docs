@@ -8,6 +8,11 @@ spinning while the `refreshing` property is true.
 
 [All components](/components/)
 
+<p align="center">
+  <img src="/img/components/refreshindicator-light.png" alt="RefreshIndicator in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
+  <img src="/img/components/refreshindicator-dark.png" alt="RefreshIndicator in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
+</p>
+
 ## In a `.goi` file
 
 ```goi

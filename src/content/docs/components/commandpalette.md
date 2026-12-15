@@ -8,6 +8,11 @@ layout it is written in.
 
 [All components](/components/)
 
+<p align="center">
+  <img src="/img/components/commandpalette-light.png" alt="CommandPalette in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
+  <img src="/img/components/commandpalette-dark.png" alt="CommandPalette in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
+</p>
+
 ## In a `.goi` file
 
 ```goi

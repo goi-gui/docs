@@ -7,6 +7,11 @@ optional row and column labels and numbers inside the cells.
 
 [All components](/components/)
 
+<p align="center">
+  <img src="/img/components/heatmapchart-light.png" alt="HeatmapChart in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
+  <img src="/img/components/heatmapchart-dark.png" alt="HeatmapChart in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
+</p>
+
 ## In a `.goi` file
 
 ```goi

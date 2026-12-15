@@ -7,6 +7,11 @@ tags and similar short codes.
 
 [All components](/components/)
 
+<p align="center">
+  <img src="/img/components/barcode-light.png" alt="Barcode in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
+  <img src="/img/components/barcode-dark.png" alt="Barcode in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
+</p>
+
 ## In a `.goi` file
 
 ```goi

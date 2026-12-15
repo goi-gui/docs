@@ -8,6 +8,11 @@ describe as a few lines of shader math than as drawing commands.
 
 [All components](/components/)
 
+<p align="center">
+  <img src="/img/components/shader-light.png" alt="Shader in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
+  <img src="/img/components/shader-dark.png" alt="Shader in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
+</p>
+
 ## In a `.goi` file
 
 ```goi
