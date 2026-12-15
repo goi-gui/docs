@@ -1,0 +1,82 @@
+---
+title: "Shader"
+---
+
+A box filled by a custom WGSL fragment shader. Use it for procedural
+backgrounds, animated gradients, generative art or effects that are cheaper to
+describe as a few lines of shader math than as drawing commands.
+
+[All components](/components/)
+
+## In a `.goi` file
+
+```goi
+Shader {
+	id:         plasma
+	width:      400
+	height:     240
+	radius:     16
+	background: theme.surfaceVariant
+}
+```
+
+`Shader` has no properties of its own beyond the common box properties. Give it
+a `width` and `height`, or let a [Stack](/components/stack/) or a flex parent
+size it. The source is installed from Go with `SetFragment`, because WGSL is too
+long to keep in a design file. `background`, `borderColor`, `borderThickness`,
+`radius` and `shadow` behave like they do on [Canvas](/components/canvas/); the
+shader output is clipped and rounded to the box.
+
+## From Go
+
+Find the shader and give it a fragment source. goi supplies the vertex shader,
+the `uv` varying and the uniforms, so a source only needs one fragment entry
+point:
+
+```go
+plasma := w.MustByID[*ui.Shader]("plasma")
+plasma.SetFragment(`
+@fragment fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
+	let p = uv * 2.0 - vec2f(1.0);
+	let r = length(p);
+	let c = 0.5 + 0.5 * cos(vec3f(0.0, 2.0, 4.0) + r * 6.0 - goi.size.w * 2.0);
+	return vec4f(c, 1.0);
+}`)
+plasma.Animate(true)
+```
+
+The shader module receives these declarations before the source:
+
+```wgsl
+struct GoiUniforms {
+	size: vec4f,    // box width and height in logical pixels, device scale, time in seconds
+	pointer: vec4f, // pointer x and y across the box in 0..1, or -1 when outside
+};
+@group(0) @binding(0) var<uniform> goi: GoiUniforms;
+```
+
+`uv` is `(0, 0)` at the top-left of the box and `(1, 1)` at the bottom-right.
+The source must define:
+
+```wgsl
+@fragment fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f
+```
+
+`SetFragment` is called from Bind or an event handler. Changing the source
+recompiles it on the next frame and clears the old picture when passed `""`.
+`Animate(true)` re-renders every frame with `goi.size.w` advancing in seconds;
+leave it off for a still shader. When the frame depends on state the uniforms do
+not carry, call `Invalidate` to render once more. The pointer uniform follows
+the mouse or touch position over the box while `goi.pointer.xy` is in `0..1`,
+and is `-1, -1` when the pointer is elsewhere.
+
+A shader is rendered with the window's GPU into an offscreen target at the box's
+device pixel size (capped at 2048 pixels on the longer side) and painted as a
+bitmap in the box. A compile or validation error goes to `App.OnError` and the
+log once per source, and the box keeps its background. Because the pixels come
+from the live window, a headless `uitest` snapshot without a window shows only
+the box background until a window has rendered the shader. For a 3D scene,
+render it in the fragment shader (or draw with [Canvas](/components/canvas/));
+goi has no separate 3D scene graph or model loader.
+
+Every element also accepts the [common properties](/guide/common-properties/).
