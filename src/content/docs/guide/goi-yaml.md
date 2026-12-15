@@ -187,6 +187,8 @@ android:
   keyAlias: app
   orientation: portrait
   scheme: auth
+  push: fcm
+  googleServices: google-services.json
   shortcuts:
     - id: inbox
       label: Inbox
@@ -226,6 +228,13 @@ android:
   the app with `ACTION_VIEW` and that URL; read it with `ui.TakeOpenURL` in
   `Bind` and after the app returns from the background. See
   [Mobile](/system/mobile/#home-screen-shortcuts-and-widgets).
+- `android.push: fcm` together with `android.googleServices` enables Firebase
+  Cloud Messaging: the generated project applies the Google Services Gradle
+  plugin, adds `firebase-messaging`, copies the JSON, generates
+  `GoiFirebaseMessagingService.java` and asks for notification permission on
+  first launch. Go reads tokens/messages with `ui.OnPushToken`, `ui.OnPush` and
+  `ui.OnPushClick`; see [Push notifications](/system/push/#android-fcm).
+  Removing both settings removes the generated FCM files and manifest block.
 - `android.widget: true` adds a home-screen widget that shows the app name (or
   `widgetLabel`) and a short line (or `widgetText`, default `Tap to open`) and
   opens the app when tapped. Pick it from the launcher's widget list. It is a
