@@ -309,6 +309,7 @@ export default defineConfig({
 						{ label: "File dialogs", slug: "system/file-dialogs" },
 						{ label: "Native menu", slug: "system/native-menu" },
 						{ label: "Notifications", slug: "system/notifications" },
+						{ label: "Push notifications", slug: "system/push" },
 						{ label: "System tray", slug: "system/tray" },
 						{ label: "Screenshots and PDF", slug: "system/screenshot-pdf" },
 						{ label: "Auto-update", slug: "system/update" },
