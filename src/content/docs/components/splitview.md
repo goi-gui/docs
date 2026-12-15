@@ -55,8 +55,9 @@ Every element also accepts the [common properties](/guide/common-properties/).
 ## Behaviour
 
 A press on the divider starts a drag and every move writes `ratio`; releasing
-ends it. The divider carries a grip in its middle so it reads as draggable. A
-`min` keeps either pane from collapsing when the divider is pushed to an edge.
+ends it. The divider carries a grip in its middle so it reads as draggable, and
+hovering it shows the horizontal or vertical resize cursor for its orientation.
+A `min` keeps either pane from collapsing when the divider is pushed to an edge.
 
 The split view has no size of its own: give it a `height` (horizontal) or a
 `width` (vertical), or put it in a flex row or column, so there is space to

@@ -30,7 +30,10 @@ Terminal {
 
 The content is left-aligned in a monospace face, so columns and rows line up.
 The character grid follows the component's width and height; `scrollback` is
-how many lines of history the wheel can reach, 1000 by default.
+how many lines of history the wheel can reach, 1000 by default. Its background
+and foreground default to the theme's `surfaceContainerLowest` and `onSurface`,
+and the 16 ANSI palette colours switch to a readable light-scheme palette when
+the theme is light.
 
 ## Properties
 
