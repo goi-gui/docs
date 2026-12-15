@@ -97,9 +97,11 @@ ui.DialogFilters(
 ## Platform notes
 
 `ui.DialogsAvailable()` reports whether the platform has what the dialogs need.
-It is always true on Windows and macOS. On Linux it needs `zenity`,
-`matedialog` or `qarma` on `PATH`; when none is installed the calls return an
-error that says so.
+It is always true on Windows and macOS. On Linux the dialogs first use the
+`org.freedesktop.portal.FileChooser` desktop portal over D-Bus (available on
+GNOME, KDE, Xfce and other portal-based desktops); if the portal is unavailable
+they fall back to `zenity`, `matedialog`, `qarma`, `kdialog` or `yad` on `PATH`.
+When neither is available the calls return an error that says so.
 
 The call blocks until the dialog closes. From a UI handler that means the window
 does not repaint while the dialog is open, which is the normal modal behaviour.
