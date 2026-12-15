@@ -38,12 +38,14 @@ Code {
 | `editable` | bool | turns the block into a code editor; off by default |
 | `lineNumbers` | bool | draws a numbered gutter beside the code; off by default |
 | `highlightCurrentLine` | bool | tints the active line behind editable code while it is focused; off by default |
+| `tabSize` | number | columns one tab expands to; `4` by default |
+| `insertSpaces` | bool | Tab inserts `tabSize` spaces; `true` by default, `false` inserts a tab character |
 
 ## Behaviour
 
 Lines break only on `\n`, never at the box edge: a code block keeps its shape
 and a line too long for the box is clipped. The height follows the line count,
-so no `height` is needed. Tabs expand to four spaces.
+so no `height` is needed. Tabs expand to `tabSize` spaces (four by default).
 
 Highlighting colors keywords and function names with `primary`, strings and
 attributes with `tertiary`, numbers and type names with `secondary`, and
@@ -56,9 +58,9 @@ triple click for the line's paragraph, Ctrl+C to copy. The copy button in the
 corner copies the whole block; it is drawn by default and `showCopy: false`
 removes it.
 
-Tabs are expanded to four spaces, because a tab has no advance of its own in the
-font. What you see is what is copied, so a selected snippet comes out with
-spaces.
+Tabs are expanded to `tabSize` spaces, because a tab has no advance of its own
+in the font. What you see is what is copied, so a selected snippet comes out
+with spaces.
 
 ## From Go
 
@@ -76,8 +78,9 @@ caret's line.
 With `editable: true` the block takes focus, accepts multiline typing, selection
 and IME input, and recomputes its highlighting as the text changes. Enter adds a
 line with the current indentation (one extra level after `{`, `[`, `(` or `:`,
-and splits a pair when between matching brackets), Tab inserts two spaces
-(Shift+Tab still leaves the field), and the caret keeps its line in view when
+and splits a pair when between matching brackets), Tab inserts `tabSize` spaces
+(or a tab character when `insertSpaces` is false; Shift+Tab still leaves the
+field), and the caret keeps its line in view when
 the box is shorter than the source. Typing `()`, `[]`, `{}`, `""`, `''` or
 backticks inserts the closing partner and leaves the caret inside; typing over
 an existing closer steps past it and Backspace removes an empty pair. While the
