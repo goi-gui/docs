@@ -36,6 +36,8 @@ Code {
 | `showCopy` | bool | draws a copy button in the top-right corner; `true` by default |
 | `variant` | enum | `outlined` (default, draws a 1dp border) or `filled` (no border) |
 | `editable` | bool | turns the block into a code editor; off by default |
+| `lineNumbers` | bool | draws a numbered gutter beside the code; off by default |
+| `highlightCurrentLine` | bool | tints the active line behind editable code while it is focused; off by default |
 
 ## Behaviour
 
@@ -65,6 +67,11 @@ block := w.MustByID[*ui.Code]("snippet")
 block.SetText(source)
 block.Language.Set("python")
 ```
+
+With `lineNumbers: true` a numbered gutter grows with the line count and the text
+box shifts right to match, so pointer mapping stays aligned. With
+`highlightCurrentLine: true` the focused editor paints a subtle tint on the
+caret's line.
 
 With `editable: true` the block takes focus, accepts multiline typing, selection
 and IME input, and recomputes its highlighting as the text changes. Enter adds a
