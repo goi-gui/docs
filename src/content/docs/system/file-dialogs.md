@@ -99,7 +99,10 @@ ui.DialogFilters(
 `ui.DialogsAvailable()` reports whether the platform has what the dialogs need.
 It is always true on Windows and macOS. On Linux the dialogs first use the
 `org.freedesktop.portal.FileChooser` desktop portal over D-Bus (available on
-GNOME, KDE, Xfce and other portal-based desktops); if the portal is unavailable
+GNOME, KDE, Xfce and other portal-based desktops). The dialog is passed the
+focused window as its parent on Wayland (`wayland:<exported handle>`) and X11
+(`x11:<window id>`), so portal backends that honour it keep the dialog attached
+to the app window. If the portal is unavailable
 they fall back to `zenity`, `matedialog`, `qarma`, `kdialog` or `yad` on `PATH`.
 When neither is available the calls return an error that says so.
 
