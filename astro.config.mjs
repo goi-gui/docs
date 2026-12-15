@@ -94,6 +94,7 @@ export default defineConfig({
 						{ label: "Fonts", slug: "guide/fonts" },
 						{ label: "Icons", slug: "icons" },
 						{ label: "Shadows", slug: "guide/shadows" },
+						{ label: "HDR and wide colour", slug: "guide/hdr" },
 						{ label: "Rotate", slug: "guide/rotate" },
 						{ label: "Scale", slug: "guide/scale" },
 						{ label: "Transitions", slug: "guide/transitions" },

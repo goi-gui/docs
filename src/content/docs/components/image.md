@@ -6,8 +6,9 @@ Draws a decoded bitmap. `src` names a file in the design's asset container
 (`goi://`), a file on the machine, or an `http`/`https` URL; either way the
 element takes part in layout immediately. PNG, JPEG, GIF, WebP, JPEG XL and
 Radiance HDR (`.hdr`) all decode; a GIF, APNG, animated WebP or animated JPEG XL
-plays on its own. Radiance HDR values are tone-mapped with an ACES curve to SDR
-sRGB for the RGBA renderer. Go can also hand it a bitmap directly with
+plays on its own. Radiance HDR values stay available as linear pixels and are tone-mapped to SDR
+sRGB with `exposure` and `toneMap` (ACES by default); see
+[HDR and wide colour](/guide/hdr/). Go can also hand it a bitmap directly with
 `SetImage`, which needs no file at all.
 
 [All components](/components/)
@@ -72,6 +73,8 @@ lets the user pick a photo can pass their path straight through.
 | `paused` | bool | holds a GIF, APNG, WebP or JPEG XL animation where it is; `false` by default |
 | `loop` | bool | repeats the animation; `true` by default, `false` plays one pass |
 | `lazy` | bool | defer reading and decoding `src` until the box is on screen; `false` by default |
+| `exposure` | number | HDR exposure multiplier used before tone mapping; `0` (default) uses `0.6` or the HDR file's `EXPOSURE` header |
+| `toneMap` | enum | HDR tone-mapping curve: `aces` (default), `reinhard`, `filmic` or `linear` |
 
 An image takes the common `borderThickness`, `borderColor` and `borderType`, and
 draws that ring over the picture. `radius` rounds the crop itself: when a

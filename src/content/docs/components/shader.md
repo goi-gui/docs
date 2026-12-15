@@ -20,10 +20,11 @@ Shader {
 }
 ```
 
-`Shader` has no properties of its own beyond the common box properties. Give it
-a `width` and `height`, or let a [Stack](/components/stack/) or a flex parent
-size it. The source is installed from Go with `SetFragment`, because WGSL is too
-long to keep in a design file. `background`, `borderColor`, `borderThickness`,
+`Shader` accepts the common box properties plus `hdr` (bool, default `false`),
+`exposure` (number, `0` uses `0.6`) and `toneMap` (`aces` default, `reinhard`,
+`filmic`, `linear`). Give it a `width` and `height`, or let a
+[Stack](/components/stack/) or a flex parent size it. The source is installed
+from Go with `SetFragment`, because WGSL is too long to keep in a design file. `background`, `borderColor`, `borderThickness`,
 `radius` and `shadow` behave like they do on [Canvas](/components/canvas/); the
 shader output is clipped and rounded to the box.
 
@@ -75,8 +76,10 @@ device pixel size (capped at 2048 pixels on the longer side) and painted as a
 bitmap in the box. A compile or validation error goes to `App.OnError` and the
 log once per source, and the box keeps its background. Because the pixels come
 from the live window, a headless `uitest` snapshot without a window shows only
-the box background until a window has rendered the shader. For a 3D scene,
-render it in the fragment shader (or draw with [Canvas](/components/canvas/));
-goi has no separate 3D scene graph or model loader.
+the box background until a window has rendered the shader. With `hdr: true` the shader renders into an `RGBA16Float`
+intermediate target and is tone-mapped with `exposure` and `toneMap` to SDR;
+return linear scene-referred colours in that mode. The default SDR path is
+unchanged. For a 3D scene use [Model3D](/components/model3d/), which has its own
+scene graph and OBJ/glTF model loader.
 
 Every element also accepts the [common properties](/guide/common-properties/).
