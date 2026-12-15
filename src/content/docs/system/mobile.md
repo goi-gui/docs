@@ -148,25 +148,28 @@ app is in front lands on the same window.
 
 ## Motion sensors
 
-`ui.OpenSensors` opens the device's accelerometer and gyroscope through SDL, so
-it works on Android and returns `ui.ErrSensorsUnsupported` on a machine without
-either sensor (and in browser builds). Open it from `Bind` or `App.Post`, and
-give it back with `Close` when the feature leaves. Accelerometer values are in
-m/s² and gyroscope values in rad/s, in SDL's axes: X right, Y up, Z out of the
-screen when the phone is upright.
+`ui.OpenSensors` opens the device's accelerometer and gyroscope through SDL
+plus the Android SensorManager extras, and returns `ui.ErrSensorsUnsupported` on
+a machine with none (and in browser builds). Open it from `Bind` or `App.Post`,
+and give it back with `Close` when the feature leaves. Accelerometer values are
+in m/s², gyroscope in rad/s, magnetometer in µT, pressure in hPa, light in lux
+and proximity in the device's reported units; vectors use X right, Y up, Z out
+of the screen when upright.
 
 ```go
-sensors, err := ui.OpenSensors()
+sensors, err := ui.OpenSensorsWithOptions(ui.SensorOptions{SampleRateHz: 30})
 if err != nil {
 	// errors.Is(err, ui.ErrSensorsUnsupported)
 	return nil
 }
+// Limit SDL's update rate to save power; ReadBatch is one atomic snapshot.
+sensors.SetSampleRate(30)
 go func() {
 	ticker := time.NewTicker(33 * time.Millisecond)
 	defer ticker.Stop()
 	for range ticker.C {
 		app.Post(func() {
-			m := sensors.Read()
+			m := sensors.ReadBatch()
 			if m.HasAccelerometer {
 				readout.Text.Set(fmt.Sprintf("%.2f %.2f %.2f",
 					m.Accelerometer.X, m.Accelerometer.Y, m.Accelerometer.Z))
@@ -177,10 +180,20 @@ go func() {
 ```
 
 Values update as the event loop runs, so read them from an `App.Post` callback
-after a ticker wakes the loop, as above. A device with only one of the two sensors
-still opens: check `m.HasAccelerometer` and `m.HasGyroscope` before using a value.
-On the emulator, `adb emu sensor set acceleration 1:2:9.8` and
-`adb emu sensor set gyroscope 0.1:0.2:0.3` feed test readings.
+after a ticker wakes the loop. Check the `Motion` `Has*` fields (and
+`Sensors.HasMagnetometer`/`HasBarometer`/`HasLight`/`HasProximity`/
+`HasOrientation`) before using a value; a device missing a sensor simply leaves
+that flag false. For screen rotation, remap vectors and the orientation
+quaternion with `ui.TransformMotion(m, 90)` (0/90/180/270 clockwise). Calibration
+offsets are device-specific: subtract a measured bias from the accelerometer or
+gyroscope vector before use and document the convention, because axes differ
+between back/front cameras and landscape/portrait.
+
+On Android the generated activity registers `TYPE_MAGNETIC_FIELD`,
+`TYPE_ROTATION_VECTOR`, `TYPE_PRESSURE`, `TYPE_LIGHT` and `TYPE_PROXIMITY`
+listeners only while an open `Sensors` handle wants them, and unregisters on
+pause/close to save battery. On the emulator, `adb emu sensor set acceleration
+1:2:9.8` and `adb emu sensor set gyroscope 0.1:0.2:0.3` feed test readings.
 
 ## Location
 
@@ -192,8 +205,11 @@ for it at runtime, then call `Locate` from a goroutine so the UI keeps painting:
 android:
   permissions:
     - android.permission.ACCESS_FINE_LOCATION
-    - android.permission.ACCESS_COARSE_LOCATION
 ```
+
+Declaring `ACCESS_FINE_LOCATION` automatically adds `ACCESS_COARSE_LOCATION`,
+and the generated dialog requests both together on Android 12+ so the user can
+choose precise or approximate location.
 
 ```go
 if !ui.RequestPermission("android.permission.ACCESS_FINE_LOCATION") {
@@ -201,7 +217,7 @@ if !ui.RequestPermission("android.permission.ACCESS_FINE_LOCATION") {
 	return nil
 }
 go func() {
-	loc, err := ui.Locate()
+	loc, err := ui.LocateWithOptions(ui.LocationOptions{CoarseOnly: true})
 	app.Post(func() {
 		if err != nil {
 			status.Text.Set(err.Error())
@@ -213,69 +229,76 @@ go func() {
 }()
 ```
 
-`Locate` itself does not show the permission dialog; it returns
+`CoarseOnly` (or having only `ACCESS_COARSE_LOCATION` granted) skips GPS. If no
+location provider is enabled, `Locate` returns `ui.ErrLocationDisabled`; call
+`ui.OpenLocationSettings()` to open the system settings screen and show a
+status message. `ui.LocationEnabled()` reflects the activity's poll of the
+provider state. `Locate` itself does not show the permission dialog; it returns
 `ui.ErrLocationDenied` when neither fine nor coarse location is granted. It
-listens to the enabled providers for a fresh fix and falls back to the best
+listens to enabled providers for a fresh fix and falls back to the best
 last-known location after 15 seconds, returning `ui.ErrLocationTimeout` or
-`ui.ErrLocationUnavailable` when there is none. Desktop and browser builds
-return `ui.ErrLocationUnsupported`. On the emulator,
-`adb emu geo fix -122.084 37.422` sets a test position.
+`ui.ErrLocationUnavailable` when there is none.
+
+For continuous updates use `ui.WatchLocation` with a distance filter and
+geofences:
+
+```go
+watcher := ui.WatchLocation(ui.LocationWatchOptions{
+	Interval:       5 * time.Second,
+	DistanceFilter: 25, // metres
+	Geofences: []ui.Geofence{{ID: "home", Latitude: 41.0082, Longitude: 28.9784, Radius: 200}},
+	OnLocation: func(loc ui.Location) { app.Post(func() { show(loc) }) },
+	OnGeofence: func(ev ui.GeofenceEvent) {
+		app.Post(func() { showMessage(ev.Geofence.ID, ev.Entering) })
+	},
+	OnError: func(err error) { app.Post(func() { showError(err) }) },
+})
+defer watcher.Stop()
+loc, ok := watcher.Latest()
+```
+
+Callbacks run on the watcher goroutine; use `App.Post` for UI work. On the
+desktop there is no built-in provider and `Locate`/`WatchLocation` report
+`ui.ErrLocationUnsupported`, so apps can plug in an IP or platform provider and
+show a clear message when none exists. Browser builds use
+`navigator.geolocation`, requesting lower accuracy for `CoarseOnly`. On the
+emulator, `adb emu geo fix -122.084 37.422` sets a test position.
 
 ## Camera
 
 `ui.Cameras` lists the devices SDL can see, and `ui.OpenCamera(index)` opens one
-for 640×480 RGBA frames at 30 fps. Preview works by feeding frames to an `Image`:
-open the camera from `Bind`, read on a goroutine, and hand each frame to
-`App.Post`. `Image.SetImage` reuses its bitmap when the size stays the same, so
-the preview updates in place instead of allocating a new image every frame.
+for 640×480 RGBA frames at 30 fps. The [CameraView](/components/camera-view/)
+component handles the common preview case, including open/close lifecycle,
+facing, mirror, fit, digital zoom, permission states and backgrounding. For a
+custom flow, `ui.CameraFormats(index)` lists advertised modes and
+`ui.OpenCameraWithOptions(index, ui.CameraOptions{Width: 1280, Height: 720, FPS: 30})`
+opens a chosen mode. `TakePhoto` returns the latest frame, `SavePhoto` writes
+PNG/JPEG by extension, and `SetZoom`/`SetMirror` apply digital zoom and
+horizontal mirroring to frames read from Go.
 
 ```go
-var cam *ui.Camera
-
-func Bind(w *ui.Window) error {
-	preview := ui.MustByID[*ui.Image](w, "preview")
-	status := ui.MustByID[*ui.Text](w, "status")
-	if cam != nil {
-		return nil // survives a hot reload
-	}
-	cams, err := ui.Cameras()
-	if err != nil || len(cams) == 0 {
-		status.Text.Set("No camera")
-		return nil
-	}
-	cam, err = ui.OpenCamera(cams[0].Index)
-	if err != nil {
-		status.Text.Set(err.Error())
-		return nil
-	}
-	go func() {
-		ticker := time.NewTicker(33 * time.Millisecond)
-		defer ticker.Stop()
-		for range ticker.C {
-			frame, err := cam.Read()
-			if err != nil {
-				if errors.Is(err, ui.ErrCameraDenied) {
-					app.Post(func() { status.Text.Set("Camera permission is off") })
-					return
-				}
-				continue // warming up, or no new frame yet
-			}
-			app.Post(func() { preview.SetImage(frame) })
-		}
-	}()
-	return nil
+cam, err := ui.OpenCameraWithOptions(0, ui.CameraOptions{Width: 1280, Height: 720, FPS: 30})
+if err == nil {
+	cam.SetMirror(true)
+	cam.SetZoom(1.5)
+	// ... in a ticker: frame, err := cam.Read(); app.Post(func() { preview.SetImage(frame) })
+	_ = cam.SavePhoto("snapshot.jpg")
+	cam.Close()
 }
 ```
 
 On Android, declare `camera` in [`goi.yaml`](/guide/goi-yaml/#android)'s
 `android.permissions`; SDL shows the system permission dialog when the stream
 opens. Until the user answers or the camera warms up, `Read` returns
-`ui.ErrCameraNoFrame`; if the user refuses, it returns `ui.ErrCameraDenied`.
-`Read` returns an independent image on each call, safe to hand to `App.Post`.
-Desktop webcams need no permission, and browser builds return
-`ui.ErrCameraUnsupported`. Call `Close` on the camera when the preview leaves
-the screen. A front camera is not mirrored automatically; `Facing` reports
-`"front"`, `"back"` or `"unknown"`.
+`ui.ErrCameraPending` or `ui.ErrCameraNoFrame`; if the user refuses, it returns
+`ui.ErrCameraDenied`, and another app holding the camera returns
+`ui.ErrCameraBusy`. A closed or removed device returns
+`ui.ErrCameraDisconnected`. Desktop webcams need no permission. Browser builds
+use `navigator.mediaDevices.getUserMedia` and the same API. A front camera is
+not mirrored automatically; `Facing` reports `"front"`, `"back"` or
+`"unknown"`, and call `SetMirror(true)` for selfie previews. Video recording
+with audio is not included and is planned as a separate encoder/audio/muxing
+feature.
 
 ## Background tasks
 
