@@ -98,3 +98,8 @@ Every element also accepts the [common properties](/guide/common-properties/).
 
 `OnCaretChange(fn)` fires with the caret's byte offset whenever the caret moves
 in an editable Code block: clicks, keyboard movement and edits.
+
+With no selection, `Ctrl+C` copies the caret's whole line and `Ctrl+X` cuts
+it, matching the usual code-editor behaviour. Editable Code blocks emit
+`OnHover(CodeHoverEvent)` as the pointer moves across text; the event carries
+the byte offset under the pointer, the window coordinates and `Inside`.
