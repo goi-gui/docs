@@ -84,7 +84,12 @@ field), and the caret keeps its line in view when
 the box is shorter than the source. Typing `()`, `[]`, `{}`, `""`, `''` or
 backticks inserts the closing partner and leaves the caret inside; typing over
 an existing closer steps past it and Backspace removes an empty pair. While the
-editor is focused the matching bracket around the caret is tinted. `OnEdit`
-reports the new source on every change. The copy button remains available.
+editor is focused the matching bracket around the caret is tinted. `Ctrl+Alt+Up`
+and `Ctrl+Alt+Down` add carets on the line above or below at the same column,
+and typing or deleting applies to every caret. `Alt+Shift+Up/Down` and
+`Alt+Shift+Left/Right` build a rectangular column selection; typing replaces
+the selected columns (or inserts at each row for a zero-width column) and
+Escape or a click clears extra carets. `OnEdit` reports the new source on every
+change. The copy button remains available.
 
 Every element also accepts the [common properties](/guide/common-properties/).
