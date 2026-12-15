@@ -4,9 +4,11 @@ title: "Image"
 
 Draws a decoded bitmap. `src` names a file in the design's asset container
 (`goi://`), a file on the machine, or an `http`/`https` URL; either way the
-element takes part in layout immediately. PNG, JPEG, GIF, WebP and JPEG XL all
-decode; a GIF, APNG, animated WebP or animated JPEG XL plays on its own. Go can
-also hand it a bitmap directly with `SetImage`, which needs no file at all.
+element takes part in layout immediately. PNG, JPEG, GIF, WebP, JPEG XL and
+Radiance HDR (`.hdr`) all decode; a GIF, APNG, animated WebP or animated JPEG XL
+plays on its own. Radiance HDR values are tone-mapped with an ACES curve to SDR
+sRGB for the RGBA renderer. Go can also hand it a bitmap directly with
+`SetImage`, which needs no file at all.
 
 [All components](/components/)
 
@@ -174,6 +176,11 @@ spin.Pause()            // the method, for a one-off
 spin.Play()
 spin.Stop()
 ```
+
+HDR files use the standard RGBE encoding (flat, old-style or new-style RLE
+scanlines) and support all four axis signs in the resolution line. There is no
+exposure control or HDR display surface yet: the image is always mapped to SDR
+sRGB at a fixed exposure of 0.6.
 
 A picture is decoded once per `src` and cached. Its longest side is capped at
 2048 px at load, so a 12-megapixel photo does not hold 49 MB of pixels for a
