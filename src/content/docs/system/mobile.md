@@ -303,35 +303,84 @@ feature.
 ## Background tasks
 
 A goroutine keeps running while the app is alive, but Android may freeze or kill
-a backgrounded app. `ui.StartBackground` keeps the process alive with a
-foreground service and an ongoing notification while long work is running. On a
-desktop or browser the call only tracks state, since a goroutine already keeps
-running there.
+a backgrounded app. \`ui.StartBackground\` keeps the process alive with a
+foreground service and an ongoing notification while long work is running.
+\`ui.BackgroundSupported()\` reports true on Android and false on desktop/browser,
+where the same call tracks state and the goroutine already keeps running.
 
-```go
+\`\`\`go
 task := ui.StartBackground("Syncing", "Starting")
+task.SetProgress(0, false) // 0..100; (-1, true) is indeterminate
+task.OnCancel(func() { cancelSync(); task.Stop() })
+task.OnPause(func() { pauseSync() })
 go func() {
 	for pct := 0; pct <= 100; pct += 10 {
 		time.Sleep(time.Second)
 		task.Update("Syncing", fmt.Sprintf("%d%%", pct))
+		task.SetProgress(float64(pct), false)
 	}
 	task.Stop()
 }()
-```
+\`\`\`
 
-`Update` changes the notification title and body (the service picks it up within
-about half a second); `Stop` ends the task and, when it was the last one, stops
-the service and removes the notification. Calling `Stop` twice is safe. If
-several tasks are active, the most recently started or updated one supplies the
-notification text and the body gets a `(+N more)` suffix. The Android project's
-manifest already declares `FOREGROUND_SERVICE_DATA_SYNC`, so no extra permission
-is needed. On Android 13 and newer the first task asks for notification
-permission; denying it still keeps the service running, but Android hides the
-notification. Start tasks while the app is visible: Android 12 and newer block
-foreground-service starts from the background. Background tasks are not
-persisted across process death, and Android's own limits on data-sync
-foreground services still apply; use `NotifyAt` for reminders that must survive
-a restart.
+\`Update\` changes the notification title and body. \`SetProgress\` shows a
+progress bar; \`OnCancel\` and \`OnPause\` receive notification action buttons on
+the UI goroutine while the service stays alive. \`SetSilent(true)\` (or
+\`StartBackgroundWithOptions\` with \`BackgroundOptions{Silent: true}\`) uses the
+min-importance silent channel instead of the low-importance normal channel.
+Each active task gets its own notification (id \`1000+taskID\`) with Pause and
+Cancel actions; the service's ongoing foreground notification shows the most
+recent task's title/body/progress. \`Stop\` removes the task's notification and,
+when it was the last one, stops the service; calling \`Stop\` twice is safe. If
+several tasks are active they are kept separate instead of merged into one
+notification.
+
+The generated manifest declares \`FOREGROUND_SERVICE\`,
+\`FOREGROUND_SERVICE_DATA_SYNC\`, \`FOREGROUND_SERVICE_MEDIA_PLAYBACK\` and
+\`WAKE_LOCK\`, so no extra permission is needed. Android 14+ requires the
+data-sync service type permission (already declared) and may reject a
+foreground-service start if the app is not visible; start tasks while the app is
+in front. Android 15 limits data-sync foreground services to about 6 hours per
+24 hours; long-running work should checkpoint frequently, handle \`Stop\`/cancel
+cleanly, and prefer persistent jobs for work that must finish later. On Android
+13+ the first task asks for \`POST_NOTIFICATIONS\`; denying it still runs the
+service but hides notifications. The app lifecycle keeps the service state in
+sync: backgrounding leaves active tasks running, returning foreground refreshes
+the notifications, and closing the app clears tasks and stops the service.
+Desktop and browser builds track the same state and callbacks; iOS/desktop
+background execution limits are not emulated.
+
+### Persistent job queue
+
+For work that must survive process death, schedule a job with a registered
+handler. The queue is stored as JSON in \`ui.DataDir()/background_jobs.json\`;
+each job stores its definition, attempts, due time, result and error.
+
+\`\`\`go
+ui.RegisterBackgroundJob("upload", func(ctx context.Context, job ui.BackgroundJob) (string, error) {
+	return upload(ctx, job.Payload) // error retries with 2s,4s,8s... backoff
+})
+job, err := ui.ScheduleBackgroundJob(ui.BackgroundJob{
+	Name: "upload", Payload: fileID, NotBefore: time.Now().Add(10*time.Second), MaxAttempts: 5,
+})
+ui.OnBackgroundJobResult(func(j ui.BackgroundJob) {
+	app.Post(func() { status.Text.Set(j.Status + ": " + j.Result) })
+})
+// later: ui.CancelBackgroundJob(job.ID), ui.BackgroundJobs(), ui.BackgroundJobByID(id)
+\`\`\`
+
+On startup \`ui.RecoveredBackgroundJobs()\` returns jobs that were interrupted
+while running (status reset to \`queued\` and attempt counted) so the app can
+report/resume them; the frame loop automatically resumes due jobs and arms
+timers for delayed ones. On Android the generated activity schedules a
+\`JobScheduler\` persisted job for each due time (and an \`AlarmManager\` fallback
+is not needed); \`GoiJobService\` wakes the app so Go can run the due handler.
+Android 10+ restricts background activity launches, so a wake while the app is
+force-stopped may only resume when the app is next opened — the queue stays
+persisted and resumes then. Retry backoff is exponential, results/errors are
+persisted, and cancelling removes the scheduled wake-up. On desktop/browser the
+same queue and timers run while the process is alive; after restart the queue
+resumes on startup.
 
 ## Home screen shortcuts and widgets
 
