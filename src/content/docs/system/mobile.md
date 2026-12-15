@@ -181,8 +181,8 @@ go func() {
 
 Values update as the event loop runs, so read them from an `App.Post` callback
 after a ticker wakes the loop. Check the `Motion` `Has*` fields (and
-`Sensors.HasMagnetometer`/`HasBarometer`/`HasLight`/`HasProximity`/
-`HasOrientation`) before using a value; a device missing a sensor simply leaves
+`Sensors.HasGyroscope`/`HasMagnetometer`/`HasBarometer`/`HasLight`/
+`HasProximity`/`HasOrientation`) before using a value; a device missing a sensor simply leaves
 that flag false. For screen rotation, remap vectors and the orientation
 quaternion with `ui.TransformMotion(m, 90)` (0/90/180/270 clockwise). Calibration
 offsets are device-specific: subtract a measured bias from the accelerometer or
@@ -257,8 +257,10 @@ defer watcher.Stop()
 loc, ok := watcher.Latest()
 ```
 
-Callbacks run on the watcher goroutine; use `App.Post` for UI work. On the
-desktop there is no built-in provider and `Locate`/`WatchLocation` report
+Callbacks run on the watcher goroutine; use `App.Post` for UI work.
+`ui.DistanceMeters(a, b)` returns the great-circle distance between two fixes,
+which is useful for checking the distance filter or showing how far a device
+moved. On the desktop there is no built-in provider and `Locate`/`WatchLocation` report
 `ui.ErrLocationUnsupported`, so apps can plug in an IP or platform provider and
 show a clear message when none exists. Browser builds use
 `navigator.geolocation`, requesting lower accuracy for `CoarseOnly`. On the
@@ -266,15 +268,24 @@ emulator, `adb emu geo fix -122.084 37.422` sets a test position.
 
 ## Camera
 
-`ui.Cameras` lists the devices SDL can see, and `ui.OpenCamera(index)` opens one
-for 640×480 RGBA frames at 30 fps. The [CameraView](/components/camera-view/)
-component handles the common preview case, including open/close lifecycle,
-facing, mirror, fit, digital zoom, permission states and backgrounding. For a
-custom flow, `ui.CameraFormats(index)` lists advertised modes and
+`ui.Cameras` lists the devices the platform exposes, and `ui.OpenCamera(index)`
+opens one for 640×480 RGBA frames at 30 fps. Each `ui.CameraInfo` has `Index`,
+`Name`, `Facing` (`back`, `front` or `unknown`), `Formats`, horizontal `FOV`
+and `MinFocusMeters`; `Name` comes from SDL on desktop and falls back to
+`Camera <id>` on Android, while `FOV` and `MinFocusMeters` come from Android
+Camera2 metadata and are useful for finding wide/tele/macro lenses. The
+[CameraView](/components/camera-view/) component handles the common preview
+case, including open/close lifecycle, facing, mirror, fit, digital zoom,
+permission states and backgrounding. Pass a camera from `ui.Cameras()` to
+`CameraView.SetCamera(index)` to force a specific lens, or `SetCamera(-1)` to
+return to `facing` selection. For a custom flow, `ui.CameraFormats(index)` lists
+advertised modes and
 `ui.OpenCameraWithOptions(index, ui.CameraOptions{Width: 1280, Height: 720, FPS: 30})`
-opens a chosen mode. `TakePhoto` returns the latest frame, `SavePhoto` writes
-PNG/JPEG by extension, and `SetZoom`/`SetMirror` apply digital zoom and
-horizontal mirroring to frames read from Go.
+opens a chosen mode. `TakePhoto` returns the latest frame, `LastFrame` returns
+the cached one, `TakePhotoPNG`/`TakePhotoJPEG` encode directly to a writer,
+`SavePhoto` writes PNG/JPEG by extension, `Connected` checks a live device, and
+`SetZoom`/`SetMirror` apply digital zoom and horizontal mirroring to frames read
+from Go.
 
 ```go
 cam, err := ui.OpenCameraWithOptions(0, ui.CameraOptions{Width: 1280, Height: 720, FPS: 30})
@@ -288,8 +299,9 @@ if err == nil {
 ```
 
 On Android, declare `camera` in [`goi.yaml`](/guide/goi-yaml/#android)'s
-`android.permissions`; SDL shows the system permission dialog when the stream
-opens. Until the user answers or the camera warms up, `Read` returns
+`android.permissions`; the generated activity shows the system permission dialog
+when the stream opens, physical rear cameras are listed separately for lens
+selection, and sensor rotation metadata keeps previews upright. Until the user answers or the camera warms up, `Read` returns
 `ui.ErrCameraPending` or `ui.ErrCameraNoFrame`; if the user refuses, it returns
 `ui.ErrCameraDenied`, and another app holding the camera returns
 `ui.ErrCameraBusy`. A closed or removed device returns
@@ -331,7 +343,8 @@ min-importance silent channel instead of the low-importance normal channel.
 Each active task gets its own notification (id `1000+taskID`) with Pause and
 Cancel actions; the service's ongoing foreground notification shows the most
 recent task's title/body/progress. `Stop` removes the task's notification and,
-when it was the last one, stops the service; calling `Stop` twice is safe. If
+when it was the last one, stops the service; calling `Stop` twice is safe. `ui.ClearBackgroundTasks()` stops every active
+task and removes its callbacks on logout or shutdown. If
 several tasks are active they are kept separate instead of merged into one
 notification.
 
@@ -360,6 +373,8 @@ each job stores its definition, attempts, due time, result and error.
 ui.RegisterBackgroundJob("upload", func(ctx context.Context, job ui.BackgroundJob) (string, error) {
 	return upload(ctx, job.Payload) // error retries with 2s,4s,8s... backoff
 })
+// The callback has type ui.BackgroundJobHandler; ui.SetBackgroundJobStorePath
+// overrides the queue file for tests or a custom data root.
 job, err := ui.ScheduleBackgroundJob(ui.BackgroundJob{
 	Name: "upload", Payload: fileID, NotBefore: time.Now().Add(10*time.Second), MaxAttempts: 5,
 })

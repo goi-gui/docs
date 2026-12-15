@@ -47,6 +47,7 @@ func Bind(w *ui.Window) error {
 | `Transparent` | clear the offscreen target with alpha zero instead of the theme surface |
 | `HideDebug` | omit the FPS and inspector overlays |
 | `FullContent` | capture a full-window vertical scroll page at its full content height (expands the layout temporarily; nested fixed-height scrollers keep their visible viewport) |
+| `ColorSpace` | used by `Capture16` for wide-gamut output; sRGB by default |
 
 A screenshot needs a GPU adapter and a live window; a headless test without a
 driver gets an error instead of a picture. On a high-DPI display the returned

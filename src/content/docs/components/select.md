@@ -71,6 +71,8 @@ Select {
 | `disabled` | bool | mutes the field and stops the list from opening |
 | `readOnly` | bool | shows the value and blocks changes |
 | `leadingIcon` | string | Material Symbols ligature at the start |
+| `filledIcon` | bool | draws every icon of the element in the filled Material Symbols instance; `false` (default) keeps the outlined one |
+| `filledLeadingIcon` | bool | fills the leading icon; `filledIcon` fills both |
 
 Every element also accepts the [common properties](/guide/common-properties/).
 

@@ -37,6 +37,8 @@ one scrollable child inside it.
 |---|---|---|
 | `refreshing` | bool | shows the running spinner; set it back to false when the work is done |
 | `disabled` | bool | stops a pull from starting a refresh |
+| `crossAxisAlign` | enum | `start`, `center`, `end`, `stretch`; placement across the wrapper |
+| `mainAxisAlign` | enum | `start`, `center`, `end`, `stretch`; placement along the wrapper |
 | `onRefresh` | event | fires when a release passes the threshold |
 
 The event takes no parameters:

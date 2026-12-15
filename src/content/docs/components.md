@@ -108,7 +108,7 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 - [SideSheet](/components/sidesheet/) — A surface anchored to a side edge, for settings or detail.
 - [Menu](/components/menu/) — A popup list of `MenuItem`s.
 - [MenuItem](/components/menuitem/) — One row in a menu.
-- [Menubar](/components/menubar/) — A row of menu titles, each opening a menu under it.
+- [Menubar](/components/menubar/) — A row of menu titles, each opening a menu under it; its titles are [MenuButton](/components/menubar/#properties) elements, which can also stand alone as dropdown buttons.
 - [ContextMenu](/components/contextmenu/) — Content that opens a menu where the pointer was.
 - [Popover](/components/popover/) — A panel that floats against the box of its children.
 - [CommandPalette](/components/commandpalette/) — A window-wide launcher with a searchable list of commands.
@@ -137,7 +137,7 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 - [CircularProgress](/components/circularprogress/) — A circular progress ring.
 - [LoadingIndicator](/components/loadingindicator/) — The M3 indeterminate loading shape.
 - [Skeleton](/components/skeleton/) — A shimmering placeholder for content that has not arrived.
-- [Timeline](/components/timeline/) — A vertical feed of events with a rail, time, title, supporting text and optional icon markers.
+- [Timeline](/components/timeline/) — A vertical feed of events with a rail, time, title, supporting text and optional icon markers. Each event is a [TimelineItem](/components/timeline/#timelineitem).
 
 ## Media
 

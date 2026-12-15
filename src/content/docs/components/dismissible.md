@@ -29,6 +29,8 @@ The child is laid out like a `Stack`: an undeclared child fills the box.
 |---|---|---|
 | `direction` | enum | `horizontal` (default), `vertical`, `left`, `right`, `up`, `down` |
 | `disabled` | bool | keeps the child from moving |
+| `crossAxisAlign` | enum | `start`, `center`, `end`, `stretch`; placement across the wrapper |
+| `mainAxisAlign` | enum | `start`, `center`, `end`, `stretch`; placement along the wrapper |
 | `onDismiss` | event | fires with the direction the child left in |
 
 `onDismiss` takes the direction as its one parameter:

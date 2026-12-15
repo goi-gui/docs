@@ -35,6 +35,9 @@ From Go:
 hdr, _ := ui.DecodeHDR(data) // *ui.HDRImage, linear floats kept
 img, _ := hdr.ToneMap(ui.HDRDecodeOptions{Exposure: 2, ToneMap: "reinhard"})
 img16, _ := hdr.ToneMap16(ui.HDRDecodeOptions{}) // *image.NRGBA64
+isHDR := ui.IsHDRImage(data)                       // true for Radiance .hdr bytes
+converted, _ := ui.DecodeHDRImage(data, ui.HDRDecodeOptions{ToneMap: "aces"})
+_ = converted
 out, _ := os.Create("shot16.png")
 ui.EncodeHDRPNG(out, hdr, ui.HDRDecodeOptions{ToneMap: "aces"})
 ```

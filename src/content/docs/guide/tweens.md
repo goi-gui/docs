@@ -40,15 +40,16 @@ It is `Tween` with the interpolation written out, and it returns the same
 
 ## Easing
 
-Three curves are built in:
+Four curves are built in:
 
 | Easing | Shape | Use |
 |---|---|---|
 | `ui.Linear` | a straight line | a progress bar tied to real time |
 | `ui.Standard` | fast start, soft landing | the default for a small move |
 | `ui.Emphasized` | slow at both ends | a large change, such as a page or a sheet |
+| `ui.Spring` | damped oscillator; slight overshoot then settle | bouncy motion, such as a sheet or a button |
 
-`Easing` is just `func(float64) float64`, so a custom curve is a function:
+`ui.Spring` matches the `spring` transition curve (a damped oscillator with a fast launch, a slight overshoot and a settle at 1), so a tween and a CSS-style transition move alike. `Easing` is just `func(float64) float64`, so a custom curve is a function:
 
 ```go
 snap := func(t float64) float64 { return t * t }

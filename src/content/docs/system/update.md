@@ -35,7 +35,9 @@ Host a JSON manifest over HTTPS with one asset per `GOOS-GOARCH` key:
 ```
 
 `version` must be a numeric dotted version, optionally prefixed with `v` and
-with a prerelease/build suffix (`1.2.3`, `v1.2.3`, `1.2.3-rc.1`). `url` may be
+with a prerelease/build suffix (`1.2.3`, `v1.2.3`, `1.2.3-rc.1`).
+`update.CompareVersions(a, b)` exposes the same comparison for release tools,
+and `update.CurrentExecutablePlatform()` returns the default `GOOS-GOARCH` key. `url` may be
 absolute or relative to the manifest; it must be HTTPS, except that plain HTTP
 is accepted for `localhost`, `127.0.0.1` and `[::1]` for local development and
 tests. `size` is optional; when non-zero the downloaded byte count must match,
@@ -139,7 +141,10 @@ post-install failure automatically calls `Rollback()` and restores the previous
 binary backup (`<executable>.goi-backup`). An app can also leave the pending
 update unconfirmed and call `PendingUpdate()`, `ConfirmHealthy()` after its own
 startup checks, or `Rollback()` manually. `ConfirmHealthy` updates the
-high-water version and removes the backup.
+high-water version and removes the backup; `HighWaterVersion()` returns the
+recorded highest version. `DownloadDelta(ctx, rel)` stages and verifies the
+delta-patched binary without installing it, for apps that want to install it
+later.
 
 ## Delta updates and periodic checks
 

@@ -87,7 +87,9 @@ for _, n := range ui.AccessibilityTree(w) {
 }
 ```
 
-`ui.Announce` asks the platform to speak a line now. Android sends it through
+`ui.AccessibilitySnapshot()` returns the same tree as the JSON string the
+Android activity consumes; a test can compare it directly. `ui.Announce` asks
+the platform to speak a line now. Android sends it through
 TalkBack; a platform without a screen reader ignores it. Use it for a result a
 reader cannot see — a saved file, a failed request, a new message.
 

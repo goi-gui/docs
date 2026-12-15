@@ -36,6 +36,9 @@ body starts with the content, not a row of its own.
 | `supporting` | string | a second header line; the band grows from 56 to 72dp |
 | `leadingIcon` | string | a Material Symbols glyph before the title |
 | `trailingIcon` | string | overrides the arrow; by default it is `expand_more` closed and `expand_less` open |
+| `filledIcon` | bool | draws every icon of the element in the filled Material Symbols instance; `false` (default) keeps the outlined one |
+| `filledLeadingIcon` | bool | fills only the leading icon; `filledIcon` fills both slots |
+| `filledTrailingIcon` | bool | fills only the trailing icon; `filledIcon` fills both slots |
 | `expanded` | bool | whether the body is showing; `false` by default |
 | `disabled` | bool | mutes the header and stops it from opening |
 

@@ -53,7 +53,7 @@ git clone https://github.com/goi-gui/vscode-goi
 cd vscode-goi
 npm install
 npm run package
-code --install-extension goi-0.2.1.vsix
+code --install-extension goi-0.41.7.vsix
 ```
 
 Either way the language server is a Go binary and is not bundled. `goi setup`
