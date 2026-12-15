@@ -40,6 +40,8 @@ Code {
 | `highlightCurrentLine` | bool | tints the active line behind editable code while it is focused; off by default |
 | `tabSize` | number | columns one tab expands to; `4` by default |
 | `insertSpaces` | bool | Tab inserts `tabSize` spaces; `true` by default, `false` inserts a tab character |
+| `wordWrap` | bool | wraps long lines in an editable Code block to its width; off by default |
+| `fontSize` | number | code text size in points; `13` by default |
 
 ## Behaviour
 
