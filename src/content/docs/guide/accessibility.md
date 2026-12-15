@@ -55,6 +55,26 @@ carries its selected state, an `Accordion` and a `MenuButton` carry whether they
 are open, and a `Slider`/`Rating`/progress bar carries its value. A `Text` with
 a display, headline or title role is a heading; everything else is text.
 
+Newer components map as follows:
+
+| Component | Role / state |
+|---|---|
+| `Stepper` / `Step` | `list` / `listitem`; current step `selected`, value `"N of M"` |
+| `Timeline` / `TimelineItem` | `list` / `listitem`; `time` becomes the value, `label`/`supporting` name/hint |
+| `TransferList` | `listbox`; value is the selected option list; Up/Down/Enter/Space/Right/Left keyboard moves rows and updates the value |
+| `TreeTable` / `Table` | `table`, `row`, `cell`, `columnheader`; expanded rows and selected cells/rows expose state from the tree |
+| Charts (`LineChart`, `HeatmapChart`, `SankeyChart`, ...) | `image` with the design's `semanticsLabel` and a value summary such as `"3 categories, 2 series"`; give each chart a meaningful label |
+| `Shader` / `Model3D` / `CameraView` | `image` (`"Custom shader"`, `"3D model"`, `"Camera preview"` defaults); shader compile error/model load error/camera state appear as hint/value |
+
+Give print/PDF action buttons an explicit label such as `semanticsLabel:
+"Print report"` (the visible button label is used by default) because they are
+ordinary `Button` elements calling `Window.Print`, `SavePDF` or `Capture`.
+
+Screen-reader focus order follows tree order; interactive controls are focusable
+unless explicitly disabled or `focusable: false`. Transfer lists, steppers,
+tables, charts and buttons expose pointer and keyboard paths through the same
+tree, so a control's semantic state updates immediately after either input.
+
 ## From Go
 
 `ui.AccessibilityTree` returns the visible semantic tree, parents before
