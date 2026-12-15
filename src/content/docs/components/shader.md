@@ -52,8 +52,15 @@ The shader module receives these declarations before the source:
 struct GoiUniforms {
 	size: vec4f,    // box width and height in logical pixels, device scale, time in seconds
 	pointer: vec4f, // pointer x and y across the box in 0..1, or -1 when outside
+	frame: vec4f,   // frame counter, touch down (1/0), elapsed seconds, resolution scale
+	palette: array<vec4f, 4>, // theme primary, secondary, tertiary and surface
 };
 @group(0) @binding(0) var<uniform> goi: GoiUniforms;
+@group(0) @binding(1) var goiTex0: texture_2d<f32>;
+@group(0) @binding(2) var goiTex1: texture_2d<f32>;
+@group(0) @binding(3) var goiTex2: texture_2d<f32>;
+@group(0) @binding(4) var goiTex3: texture_2d<f32>;
+@group(0) @binding(5) var goiSamp: sampler;
 ```
 
 `uv` is `(0, 0)` at the top-left of the box and `(1, 1)` at the bottom-right.
@@ -81,5 +88,54 @@ intermediate target and is tone-mapped with `exposure` and `toneMap` to SDR;
 return linear scene-referred colours in that mode. The default SDR path is
 unchanged. For a 3D scene use [Model3D](/components/model3d/), which has its own
 scene graph and OBJ/glTF model loader.
+
+## Advanced shader API
+
+`Shader` is driven from Go; the following methods extend the fragment-only
+defaults while keeping existing shaders unchanged:
+
+- **Custom vertex shader:** `SetVertex(src)` replaces the default fullscreen
+  quad. The source is placed after `GoiOut`/`GoiUniforms`/texture bindings and
+  must declare `@vertex fn goi_vs(@builtin(vertex_index) vi: u32) -> GoiOut`.
+- **Texture inputs:** `SetTextures(img0, img1, ...)` binds up to four
+  `image.Image` inputs as `goiTex0..3` with `goiSamp`. Passing a previous
+  Shader's `FrameImage()` builds a render-to-texture chain. Textures are cached
+  per pointer; changing the list re-creates the bind group.
+- **Uniforms:** `goi.frame.x` counts rendered frames of that program,
+  `goi.frame.y` is 1 while the pointer is pressed, `goi.frame.z` repeats time
+  and `goi.frame.w` is the resolution scale. `goi.palette[0..3]` holds the
+  current theme's primary, secondary, tertiary and surface colours.
+- **Resolution quality:** `SetResolutionScale(scale)` scales the offscreen pixel
+  size (clamped `0.25..2`, default `1`; the 2048 px cap still applies). Lower it
+  for large animated boxes to trade sharpness for speed.
+- **Hot reload / errors:** changing `SetFragment`/`SetVertex`/`SetTextures`
+  recompiles on the next frame; `Reload()` forces a recompile even with the same
+  source. A compile or render error is written to `Shader.Error`, reported once
+  through `App.OnError`, and painted on the component as an error-coloured wash
+  with the message when no frame exists. The next successful frame clears it.
+- **Accessibility:** the element exposes role `image` and the common
+  `semanticsLabel` as its screen-reader name/description.
+- **Compute and render-to-texture:** `app.RunCompute(source, input, outputLen)`
+  dispatches a WGSL compute shader on the window GPU. goi prepends storage
+  bindings `goiInput` and `goiOutput` (both `array<f32>` at bindings 0 and 1);
+  the source defines `@compute fn main`, and the output buffer is read back as
+  `[]float32`. Shaders output RGBA images that can feed `SetTextures` for
+  multi-pass chains (shared offscreen pipeline pieces with [Model3D](/components/model3d/)).
+
+### Performance and limits
+
+The offscreen colour target and readback staging buffer are cached per compiled
+program and size and reused every frame instead of being allocated and released
+per frame. In a headless benchmark on the reference machine a 256×256 animated
+shader frame including readback measures about 3.6 ms (`go test -bench
+BenchmarkRenderShader ./internal/render`), dominated by the synchronous GPU
+readback; the hard cap stays 2048 px on the longer side, so downsample large
+boxes with `SetResolutionScale` when needed. Direct drawing into the window
+pipeline is not done because the display list paints node content via bitmaps;
+the offscreen cache is the performance path for now. Bitmap atlas growth is
+bounded (soft cap 128 regions, 4096 px max, automatic reset) and can be
+monitored with `app.ImageAtlasStats() (width, height, regions, packedPixels)`.
+HDR targets (`hdr: true`) use `RGBA16Float` intermediate storage and tone-map to
+SDR RGBA8 for both SDR and fallback presentation.
 
 Every element also accepts the [common properties](/guide/common-properties/).
