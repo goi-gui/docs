@@ -90,7 +90,7 @@ The values are the optional feature tags:
 | `svg` | `SVG` elements |
 | `markdown` | `Markdown` documents |
 | `terminal` | the Maple Mono NF CN face for a terminal |
-| `setup` | page-scoped Go helpers and their interpreter |
+| `setup` | page-scoped Go helpers and their development interpreter; release builds compile supported setup natively |
 | `all` | every one of the above |
 
 A tag can also be a space- or comma-separated group inside one entry

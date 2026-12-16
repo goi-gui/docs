@@ -24,11 +24,17 @@ The body is Go source. It may contain `import`, `const`, `var`, `type` and
 `func` declarations. A package-level `:=` is not valid Go: write `var name =`
 instead.
 
-Setup code is interpreted, not compiled by the Go toolchain in your app. goi
-uses [Yaegi](https://github.com/traefik/yaegi) for this, version v0.16.3. That
-Yaegi release supports **Go 1.21 and Go 1.22**, so keep setup code and its
-imports within the Go 1.22 language and standard library, even when the app
-itself builds with a newer Go version.
+In a release build, `goi build` compiles supported setup and inline blocks into
+native Go packages inside the app, so the binary runs real Go code and embeds
+no interpreter or raw `.goi` source. Development commands (`goi run`,
+`goi serve` and dev Android builds) still use
+[Yaegi](https://github.com/traefik/yaegi) v0.16.3 to evaluate setup while the
+app runs. That Yaegi release supports **Go 1.21 and Go 1.22**, so keep setup
+code and its imports within the Go 1.22 language and standard library if the
+same file should work in development too. A supported pattern that the native
+compiler cannot express yet (for example a setup function called from the design
+with a slice, map or declared shape parameter) stops `goi build` with a clear
+native-setup error instead of shipping an interpreter fallback.
 
 Imports are managed for you. Using `strings.TrimSpace` imports `strings`, using
 `fmt.Println` imports `fmt`, and an import the body does not use is dropped, so
@@ -47,20 +53,21 @@ import the other spelling explicitly when you need it.
   copy **per row**: an open or editing flag on one row does not reach its
   siblings. A row that leaves releases its copy, so a list that adds and removes
   rows does not keep their state.
-- The file is interpreted once, not once per instance. Each instance carries
-  only its variables; a hundred counters cost a few kilobytes, not a hundred
-  interpreters. Methods and variadic functions compile too. A file the shared
-  program cannot express — a method that reads a setup variable, or a parameter
-  that is not a primitive — falls back to a per-instance interpreter,
-  copy-on-write: instances that only read share one interpreter until a setup
-  function reads or writes a setup variable.
-- All setup files share one interpreter, each as its own package, so `fmt` and
-  the rest of the standard library compile once for the whole design. A file is
-  compiled the first time something reads it: a hundred fragments of which ten
-  are on the page cost ten, not a hundred.
-- Only the packages the body uses are loaded, including the ones imported for
-  you: a setup block with no package reference registers none. Loading the whole
-  standard library for every file would cost about 1.3 MB per file for nothing.
+- In development, each file compiles once into a shared program, not once per
+  instance. Each instance carries only its variables; methods that read setup
+  variables use a per-instance method table, and a file the dev program cannot
+  express (such as a function with a non-primitive parameter) falls back to a
+  per-instance interpreter, copy-on-write: instances that only read share one
+  interpreter until a setup function reads or writes a setup variable.
+- In a release build, `goi build` compiles every supported setup file into a
+  generated Go package and the compiled design tree restores setup metadata
+  without reparsing source. Fragment instances stay isolated, and the release
+  binary never links Yaegi. All setup files in a build share the app's Go
+  toolchain, so standard-library packages are compiled once by the Go compiler.
+- Development runs load only the packages the body uses, including the ones
+  imported for you: a setup block with no package reference registers none.
+  Loading the whole standard library for every file would cost about 1.3 MB per
+  file for nothing.
 - A fragment previewed on its own runs its own setup, the same way `goicheck`
   and the editor preview do.
 
@@ -97,10 +104,12 @@ setup {
 Text { text: formatf("%.2f", price(100, 0.2)) }
 ```
 
-A setup function called from the design takes primitive arguments, slices,
-maps and declared shapes; variadic parameters work too. A function with a
-non-primitive parameter, or a method that reads setup state, runs on the
-fallback interpreter and has the same call surface.
+A setup function called from the design takes primitive arguments; variadic
+primitive parameters work too. Methods that read or write setup state work in
+both the dev program and a native release build. Slices, maps and declared-shape
+parameters work in the development fallback interpreter; because the native
+compiler currently requires primitive parameters for functions called from the
+design, such a file fails `goi build` with a native-setup error.
 
 A setup variable may hold a function too: `var f = func(id string) string { … }`,
 `var f func(id string) string = picked`, or `var f = picked`. It is callable in
@@ -139,10 +148,10 @@ when it returns one of those types: `if ready()`, `switch mode()` and
 `for _, row := range rows()`. A bare function name is not a value: write the
 call, `text: greet("…")`.
 
-## What the interpreter does not take
+## What setup does not take
 
-- A generic function or type is rejected: the bundled Yaegi release does not run
-  generic setup code.
+- A generic function or type is rejected: neither the dev interpreter nor the
+  native compiler accepts generic setup declarations.
 - A variable initializer runs when the setup file is created. Reading `props`
   or `store` there is not reliable — it may see the zero value, or the
   interpreter may reject the initialization; use a function when the value has
@@ -153,7 +162,9 @@ call, `text: greet("…")`.
 - The generated setup program reserves its own names, including `value`, `call`,
   `store`, `props` and the `goi…` helpers; a declared `type` also cannot reuse a
   shape name. Declaring one is a diagnostic.
-- Setup code is Go 1.21/1.22 and the standard library, as above.
+- Keep setup code within Go 1.21/1.22 and the standard library: the dev
+  interpreter supports that language level even when `goi build` compiles the
+  same code with a newer Go toolchain.
 
 ## Props access
 
@@ -432,12 +443,13 @@ injects the Go parser into the block.
 names something undefined, or a function that fails while the page is being
 checked.
 
-Setup support is a build feature. `auto` in `runFlags` or `buildFlags` detects a
-setup block and adds the `setup` tag; `all` includes it too. Without the tag a
-core build reports that the design uses setup instead of treating its names as
-literals.
+Setup support is detected for development runs. `auto` in `runFlags` (or
+`buildFlags`) detects a setup block and adds the `setup` tag; `all` includes it
+too. Without the tag, a core development build reports that the design uses
+setup instead of treating its names as literals.
 
-Setup code is interpreted by Yaegi v0.16.3, not compiled into the app. `goi
-build` embeds the interpreter with the design, so a packaged app needs no Go
-toolchain at runtime. Yaegi supports Go 1.21 and Go 1.22, which is the language
-and standard library available to a setup block.
+`goi build` compiles supported setup and inline blocks into native Go packages
+in the app module, registers them with the public `setupgen` bridge, and embeds
+a precompiled design tree. The release binary needs no Go toolchain at runtime
+and carries neither Yaegi nor raw `.goi` source. Development commands still use
+Yaegi v0.16.3, with its Go 1.21/1.22 language and standard-library limit.

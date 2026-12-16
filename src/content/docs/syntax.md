@@ -209,7 +209,7 @@ Window {
 
 `var`, `const`, `type`, `func` and `import` are accepted; a package-level `:=`
 is not valid Go. A setup function may also be called from an event property.
-The [Setup guide](/guide/setup/) covers scope, hot reload and the interpreter.
+The [Setup guide](/guide/setup/) covers scope, hot reload, native build compilation and the development interpreter.
 
 ### Watching values: `effect`
 

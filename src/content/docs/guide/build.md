@@ -38,6 +38,15 @@ The binary is stripped and reproducible: the command adds `-trimpath` and
 `-ldflags "-s -w"`. A Windows target also gets `-H windowsgui`, so the GUI
 subsystem is used and double-clicking the executable does not open a console.
 
+`goi build` also compiles every Window-rooted design at build time. The binary
+restores a validated syntax tree through `ui.RegisterCompiledDesign` instead of
+parsing source at startup, and supported setup and inline Go blocks are compiled
+into generated native packages under a temporary `goi_gen_setup/` directory. The
+compiled bundle omits raw `.goi` text and the Go bodies of setup/inline blocks;
+the release binary carries neither an interpreter nor `.goi` source. A setup
+pattern the native compiler does not support stops the build with a clear
+native-setup error. Development commands keep using the Yaegi interpreter.
+
 The command declares a `go:embed` for the `assets` directory and registers it,
 so the binary is self-contained and does not watch its design files. No `//go:embed`
 directive and no hot reload option are needed in the app. Assets reached through
@@ -176,7 +185,7 @@ the one `goi run` uses.
 | `markdown` | goldmark for `Markdown` documents |
 | `terminal` | Maple Mono NF CN, about 20 MB, for the terminal and its CJK text |
 | `webview` | no embedded bytes; loads the system web view (WebKitGTK, WebView2, WKWebView) at run time |
-| `setup` | Yaegi and its Go standard-library symbols, about 11.3 MB stripped (17 MB unstripped) |
+| `setup` | Development interpreter for page-scoped Go helpers (Yaegi and its Go standard-library symbols, about 11.3 MB stripped in `goi run`); `goi build` compiles supported setup natively and adds no interpreter |
 
 Without a tag the design still parses: an `SVG` reports an error, `Markdown`
 draws nothing, `Code` draws plain text, a remote `Image` fails to fetch, and
