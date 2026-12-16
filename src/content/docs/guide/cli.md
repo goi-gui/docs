@@ -28,12 +28,12 @@ The design settings live in [`goi.yaml`](/guide/goi-yaml/).
 | Command | Does |
 | --- | --- |
 | [`goi init`](/guide/init/) | create a project with `cmd/main.go`, `goi.yaml` and the `hello` example under `assets/` |
-| [`goi run`](/guide/run/) | run the entrypoint package with hot reload and `runFlags` |
+| [`goi run`](/guide/run/) | run the entrypoint package with hot reload and `runFlags`; `-d android` and `-d ios` target a phone or the iOS Simulator |
 | `goi serve` | build the browser target and serve it with hot reload; see [In the browser](/guide/browser/#development-server) |
-| [`goi build`](/guide/build/) | build `dist/<os>-<arch>/<name>` with `buildFlags` |
-| [`goi pack`](/guide/pack/) | package the built app as an AppImage, `.app`, Windows installer or Android APK/AAB |
+| [`goi build`](/guide/build/) | build a desktop binary or WebAssembly module in `dist/<os>-<arch>/` with `buildFlags` |
+| [`goi pack`](/guide/pack/) | package the app as an AppImage, Windows installer, macOS `.app`, Android APK/AAB or iOS Simulator `.app`/device `.ipa` |
 | `goi setup` / `goi update` | install goi, `goipls` and `goifmt`; bump the dependency in a module |
-| `goi doctor` | show the toolchain, SDL3, Vulkan, the companion tools and the `goi pack` tools |
+| `goi doctor` | show the toolchain, SDL3, Vulkan, companion tools, packagers and Xcode/iOS status |
 | `goi version` | print the installed goi version |
 
 The CLI is a cobra tree: `goi --help`, `goi <command> --help` and shell
@@ -82,6 +82,10 @@ when available, the Go toolchain and `CGO_ENABLED`, the `goi`, `goipls` and
 the optional `ffmpeg` and `git` tools. A row is `ok`, `missing` or `optional`;
 the command still exits successfully when an optional tool is absent.
 
-A desktop build needs Go, SDL3 and a GPU backend: Vulkan on Linux and Windows,
-Metal on macOS. `SDL3` is loaded at run time, not linked, which is why the doctor
-looks for the shared library rather than a compiler or development package.
+A desktop build needs Go, SDL3 and a GPU backend: Vulkan on Linux, Direct3D 12
+or Vulkan on Windows, Metal on macOS; the browser target needs a WebGPU-capable
+browser. Android needs the Android SDK, NDK, Gradle and a JDK; iOS needs macOS
+with Xcode, the iOS SDK/Simulator runtime and the Metal toolchain. `SDL3` is
+loaded at run time on the desktop, not linked, which is why the doctor looks for
+the shared library rather than a compiler or development package. See
+[Requirements](/guide/requirements/) for the full per-platform setup.

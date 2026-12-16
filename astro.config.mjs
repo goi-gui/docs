@@ -31,6 +31,7 @@ export default defineConfig({
 				{
 					label: "Getting started",
 					items: [
+						{ label: "Requirements", slug: "guide/requirements" },
 						{ label: "CLI", slug: "guide/cli" },
 						{ label: "goi init", slug: "guide/init" },
 						{ label: "goi run", slug: "guide/run" },

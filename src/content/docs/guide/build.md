@@ -20,19 +20,39 @@ dist/<os>-<arch>/<name>
 
 `<name>` is the `name` in [`goi.yaml`](/guide/goi-yaml/), `<os>` and `<arch>` are the
 target platform. The host is the default; `--os` and `--arch` choose another
-one. A Windows target gets the `.exe` suffix; every other target does not.
+one. A Windows target gets the `.exe` suffix; every other standalone desktop
+target does not.
+
+| Target | Command | Output |
+| --- | --- | --- |
+| Linux | `goi build --os linux --arch <amd64\|arm64>` | `dist/linux-<arch>/<name>` |
+| Windows | `goi build --os windows --arch <amd64\|arm64>` | `dist/windows-<arch>/<name>.exe` |
+| macOS | `goi build --os darwin --arch <amd64\|arm64>` | `dist/darwin-<arch>/<name>` |
+| Browser | `goi build --os js --arch wasm` | `dist/js-wasm/<name>.wasm` and PWA sidecars |
+| Android | `goi pack --os android [--abi arm64-v8a\|x86_64]` | `dist/android-arm64/<name>-<version>.apk` and `.aab` (`dist/android-x86_64/` for `--abi x86_64`) |
+| iOS | `goi pack --os ios` | `dist/ios-arm64/<name>.app` (Simulator) or `<name>-<version>.ipa` (device) |
 
 ```sh
 goi build                              # host
 goi build --os windows --arch amd64    # dist/windows-amd64/<name>.exe
 goi build --os darwin --arch arm64     # dist/darwin-arm64/<name>
 goi build --os linux --arch arm64      # dist/linux-arm64/<name>
+goi build --os js --arch wasm          # dist/js-wasm/<name>.wasm
 ```
 
-Every build is **cgo-free on every platform**. The command sets
+`goi build --os android` and `goi build --os ios` are rejected with a message
+pointing at `goi pack` and `goi run`: a phone app is an APK/AAB or an Xcode app
+bundle rather than a standalone executable. Release packages for those two
+targets use the same build-time design and setup compilation as `goi build`; see
+[Android](#android) and [iOS](#ios) below.
+
+Desktop and browser `goi build` targets are **cgo-free**: the command sets
 `CGO_ENABLED=0` and adds `nofakecgo`, which the WebGPU renderer (`goffi`) needs
-so it can share purego's fake C runtime instead of shipping a second one. A cgo
-build is not supported.
+so it can share purego's fake C runtime instead of shipping a second one.
+Android and iOS are native toolchain targets: Android builds its shared library
+with the NDK and iOS uses Xcode's clang with Go's cgo iOS port, so never add
+`nofakecgo` to an iOS build. Full prerequisites are on
+[Requirements](/guide/requirements/).
 
 The binary is stripped and reproducible: the command adds `-trimpath` and
 `-ldflags "-s -w"`. A Windows target also gets `-H windowsgui`, so the GUI
@@ -41,9 +61,10 @@ subsystem is used and double-clicking the executable does not open a console.
 `goi build` also compiles every Window-rooted design at build time. The binary
 restores a validated syntax tree through `ui.RegisterCompiledDesign` instead of
 parsing source at startup, and supported setup and inline Go blocks are compiled
-into generated native packages under a temporary `goi_gen_setup/` directory. The
+into generated native packages under a temporary `goi_gen_setup/` directory.
+Release Android and iOS packages use the same design and setup compilation. The
 compiled bundle omits raw `.goi` text and the Go bodies of setup/inline blocks;
-the release binary carries neither an interpreter nor `.goi` source. A setup
+the release package carries neither an interpreter nor `.goi` source. A setup
 pattern the native compiler does not support stops the build with a clear
 native-setup error. Development commands keep using the Yaegi interpreter.
 
@@ -89,9 +110,9 @@ a design loaded from disk, build with the `nohotreload` tag (or list it in
 
 ## Cross-compiling
 
-Everything is pure Go, so one machine builds every target. The target's C
-toolchain, SDL3 headers and `pkg-config` are not needed; only the runtime
-library where the app will run is:
+Desktop and browser targets are pure Go, so one machine builds every desktop or
+WebAssembly target. The target's C toolchain, SDL3 headers and `pkg-config` are
+not needed; only the runtime library where the app will run is:
 
 ```sh
 goi build --os windows --arch amd64
@@ -102,6 +123,10 @@ goi build --os linux --arch arm64
 `GOOS` and `GOARCH` in the environment do not choose the target; pass `--os` and
 `--arch`, or let them default to the host. The design is embedded in every
 target, so there is nothing to copy next to the binary.
+
+Mobile app packages are not cross-built by `goi build`: Android is built on a
+host with the Android SDK, NDK, Gradle and a JDK through `goi pack --os android`,
+while iOS needs macOS with Xcode and `goi pack --os ios`.
 
 The browser is a target too:
 
@@ -116,9 +141,14 @@ server with hot reload rather than a build.
 
 ## Platform requirements
 
-The window layer loads the [SDL3](https://libsdl.org) runtime library through
-[purego](https://github.com/ebitengine/purego), so the build needs no C compiler,
-SDL3 headers or `pkg-config`. The runtime library is required where the app runs.
+The full per-platform development and build prerequisites, environment variables
+and signing setup live on [Requirements](/guide/requirements/). The sections
+below summarize what each build target needs where the app runs.
+
+Desktop and browser targets load the [SDL3](https://libsdl.org) runtime library
+through [purego](https://github.com/ebitengine/purego), so the build needs no C
+compiler, SDL3 headers or `pkg-config`. The runtime library is required where
+the app runs.
 
 ### Linux
 
@@ -133,7 +163,9 @@ sudo dnf install SDL3
 sudo pacman -S sdl3
 ```
 
-SDL3 built from source and installed also works.
+SDL3 built from source and installed also works. A working Vulkan driver/loader
+is required. Building the Linux AppImage needs `appimagetool` on a Linux host;
+see [Requirements](/guide/requirements/#linux).
 
 ### macOS
 
@@ -143,19 +175,61 @@ brew install sdl3
 
 Homebrew's prefix (`/opt/homebrew/lib` or `/usr/local/lib`) is searched without
 help, so no `DYLD_LIBRARY_PATH` is needed. An SDL3 built somewhere else is found
-through `GOI_SDL3_PATH`, pointed at the library file.
+through `GOI_SDL3_PATH`, pointed at the library file. Desktop builds use Metal
+and need no C toolchain; packing a `.app` can be done on any host, with ad-hoc
+signing on a Mac. See [Requirements](/guide/requirements/#macos).
 
 ### Windows
 
 The executable needs `SDL3.dll` next to it, from the SDL3 release archive or
 MSYS2's `mingw-w64-x86_64-sdl3` package. No MSYS2 shell, C toolchain or
-`pkg-config` is needed for the build.
+`pkg-config` is needed for the build. A Direct3D 12 or Vulkan-capable driver is
+required at run time.
 
 `goi build --os windows` links the GUI subsystem (`-H windowsgui`), so a
 double-click does not open a terminal. A GUI binary has no console of its own;
-redirect its output if `GOI_DEBUG` logs are wanted without one.
+redirect its output if `GOI_DEBUG` logs are wanted without one. Packing the
+Windows installer needs NSIS (`makensis`). See
+[Requirements](/guide/requirements/#windows).
 
-`goi doctor` reports the library it finds, the Vulkan loader and the toolchain.
+### Browser
+
+`goi build --os js --arch wasm` needs no SDL3 runtime or native C toolchain. The
+browser must support WebGPU, and the page must be served from `http://localhost`
+or HTTPS. Serve `dist/js-wasm/` with a page and Go's `wasm_exec.js`; `goi serve`
+runs a development server with hot reload. See
+[Browser](/guide/browser/) and [Requirements](/guide/requirements/#browser-webassembly).
+
+### Android
+
+`goi build` does not produce a standalone Android binary: use
+`goi pack --os android` for a release APK/AAB, or `goi run -d android` to build,
+install and hot-reload on a connected device or emulator. Both need the Android
+SDK, NDK 29 or newer, Gradle 9, a JDK and the SDL3 Android package. The first
+phone build also compiles goi's ffmpeg once (cached in
+`~/android-deps/ffmpeg-android`). An `x86_64` emulator additionally needs the
+patched `gogpu/wgpu` and `go-webgpu/goffi` modules described on
+[Run](/guide/run/#x86_64-emulators). See
+[Requirements](/guide/requirements/#android) for environment variables, signing
+and packaging.
+
+### iOS
+
+`goi build` does not produce a standalone iOS binary: use `goi pack --os ios` for
+a Simulator `.app` or device `.ipa`, or `goi run -d ios` to install and
+hot-reload in the iOS Simulator. iOS builds run only on macOS with Xcode, the
+iOS SDK and Simulator runtime and Xcode's Metal toolchain
+(`xcodebuild -downloadComponent MetalToolchain`). The first build downloads the
+pinned SDL3 source once and builds `SDL3.framework` into goi's tool cache.
+
+iOS is the one target that requires cgo: the Go side is an iOS arm64 c-archive
+built with Xcode's clang. A physical-device run or device `.ipa` additionally
+needs an Apple Developer team (`ios.team` in `goi.yaml`) and a connected trusted
+iPhone; the Simulator path needs neither. See
+[Requirements](/guide/requirements/#ios) and [Packaging](/guide/pack/#ios).
+
+`goi doctor` reports the SDL3 library, the Vulkan loader, the toolchain, the
+packagers and the iOS Xcode/simulator status it finds.
 
 ## Features and binary size
 

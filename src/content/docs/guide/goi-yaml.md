@@ -42,16 +42,17 @@ path; a Windows target gets `.exe` appended by the command.
 The application's reverse-DNS identity, such as `com.example.myapp`. It is a
 stable identity for platform integration; the build commands do not derive
 paths from it. [`goi pack`](/guide/pack/) needs it: it names the AppImage's
-desktop entry and icon, the macOS bundle identifier and the Windows uninstall
-key.
+desktop entry and icon, the macOS and iOS bundle identifiers, the Android
+application id and the Windows uninstall key.
 
 ## `icon`
 
 The PNG every [`goi pack`](/guide/pack/) package uses as its icon, relative to
 `goi.yaml`. [`goi init`](/guide/init/) writes `icon: assets/icon.png` and that
 PNG, so a new project packs without any setup. Each target converts it: a PNG
-for the AppImage, an `.icns` for the `.app` and an `.ico` for the Windows
-installer. Without the key, the command tries `assets/icon.png`,
+for the AppImage, an `.icns` for the macOS `.app`, an `.ico` for the Windows
+installer and a 1024×1024 AppIcon asset for iOS. Without the key, the command
+tries `assets/icon.png`,
 `assets/images/icon.png` and `assets/images/<name>.png` in that order. `goi
 build` and `goi run` do not read it.
 
@@ -77,7 +78,9 @@ buildFlags: [emoji, svg, net]
 ```
 
 `buildFlags` is not read by `goi run`; `runFlags` is not read by `goi build`.
-Both commands always add `nofakecgo` and set `CGO_ENABLED=0`.
+Desktop and browser runs/builds always add `nofakecgo` and set `CGO_ENABLED=0`;
+iOS builds use Go's cgo iOS port with Xcode and are the exception (see
+[Requirements](/guide/requirements/#ios)).
 
 The values are the optional feature tags:
 
@@ -253,6 +256,66 @@ android:
 
 An app that adds a `permission` later gets it on the next run; the generator
 adds what is missing and leaves the rest of the manifest alone.
+
+## `ios`
+
+What the generated `ios/` Xcode project asks the system for, and how
+[`goi pack --os ios`](/guide/pack/#ios) builds and signs the app.
+
+```yaml
+ios:
+  deploymentTarget: "15.0"
+  team: ABCDE12345
+  orientation: portrait
+  scheme: auth
+  permissions:
+    - camera
+    - microphone
+    - photos
+    - location
+    - notifications
+  backgroundModes: [audio, fetch, remote-notification]
+  push: true
+  associatedDomains:
+    - webcredentials:example.com
+  keychainGroups:
+    - com.example.auth
+  bundleVersion: 1
+  entitlements:
+    com.apple.developer.icloud-services: [CloudDocuments]
+```
+
+- `ios.deploymentTarget` is the minimum iOS version; it defaults to `15.0`.
+- `ios.team` is the Apple Developer team ID used by Xcode automatic signing for
+  device builds. Leave it empty to let Xcode pick a personal team, or set it for
+  a device `.ipa`.
+- `ios.orientation` pins the supported orientations: `portrait`, `landscape`,
+  `portraitUpsideDown` or `all`. Empty allows portrait and both landscape
+  orientations on iPhone and iPad.
+- `ios.scheme` is the URL scheme the app answers links on, without `://`. Empty
+  uses the last part of the app id, so `id: com.example.auth` answers `auth://`.
+- `ios.permissions` writes Info.plist usage descriptions. A short name —
+  `camera`, `microphone`, `photos`, `photosAdd`, `location`, `locationAlways`,
+  `contacts`, `calendar`, `reminders`, `motion`, `bluetooth`, `faceId`,
+  `tracking`, `siri`, `speech` or `notifications` — gets goi's default
+  explanation; write `{name: ..., text: "..."}` to supply your own text, or use
+  a full Info.plist `NS...UsageDescription` key.
+- `ios.backgroundModes` accepts `audio`, `location`, `fetch`, `processing`,
+  `remote-notification`, `bluetooth-central`, `bluetooth-peripheral`,
+  `external-accessory` and `newsstand-content`.
+- `ios.push: true` enables APNs registration and adds the `aps-environment`
+  entitlement. Push tokens require a physical iPhone; the Simulator cannot
+  receive one.
+- `ios.associatedDomains` adds universal-link/web-credential domains,
+  `ios.keychainGroups` adds keychain access group suffixes, and
+  `ios.entitlements` adds raw keys to `Goi.entitlements`.
+- `ios.bundleVersion` is `CFBundleVersion`; zero uses `1`.
+
+The generated `Info.plist` and `Goi.entitlements` are updated while they keep
+goi's generated marker; removing the marker makes them hand-edited and goi
+leaves them alone. See [Requirements](/guide/requirements/#ios) for Xcode and
+Simulator setup.
+
 ## `entrypoint`
 
 The Go package directory [`goi run`](/guide/run/) and [`goi build`](/guide/build/)

@@ -144,6 +144,32 @@ This is the development build. For a package to install or upload, see
 [Packaging an Android app](/guide/pack/#android): `goi pack --os android` builds a
 release APK and AAB with the design embedded and no development log.
 
+## iOS Simulator
+
+`-d ios` builds the Go c-archive and the generated `ios/` Xcode project, installs
+the app in the iOS Simulator, and keeps the design hot-reloaded while it runs:
+
+```sh
+goi run -d ios
+goi run -d ios --ios-device "iPhone 16 Pro"
+```
+
+The Simulator defaults to a booted iPhone, then the newest available iPhone or
+iPad; `--ios-device` takes a Simulator name or UDID. A design edit is pushed and
+reloaded in place, a Go edit rebuilds the archive and app and relaunches it, and
+`Ctrl-C` ends the session. The first run creates `ios/` next to `goi.yaml` if it
+is absent and leaves an existing project alone; generated `Info.plist` and
+`Goi.entitlements` come from `goi.yaml`'s `ios:` block until their generated
+marker is removed.
+
+iOS builds run only on macOS with Xcode, the iOS SDK/Simulator runtime and
+Xcode's Metal toolchain; the Go side is a cgo c-archive and the first run
+downloads the pinned SDL3 source once to build `SDL3.framework`. See
+[Requirements](/guide/requirements/#ios) for the full toolchain and what
+`goi doctor` reports. A physical-device run or device `.ipa` additionally needs
+an Apple Developer team (`ios.team`) and a connected trusted iPhone; the
+Simulator path needs neither.
+
 ## Development logs
 
 `goi run` turns the framework's own logs on. It sets:

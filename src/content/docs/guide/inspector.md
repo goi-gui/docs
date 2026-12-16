@@ -3,8 +3,13 @@ title: "Inspector"
 ---
 
 The visual inspector is a debug overlay that shows which node sits under the
-pointer. Turn it on from Go, usually inside `Bind` behind a flag or a keyboard
-shortcut:
+pointer. Press `Ctrl+Shift+I` on Windows and Linux, or `Cmd+Shift+I` on macOS, to
+toggle it at any time without adding code to the app. The shortcut runs before
+focused fields and the framework's editing shortcuts; a handler registered with
+`Window.CaptureKey` or `Window.BindShortcut` for the same combination can take
+precedence.
+
+You can also control it from Go, usually inside `Bind` behind a flag:
 
 ```go
 app.ShowInspector(true)
