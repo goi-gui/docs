@@ -57,6 +57,7 @@ WebView {
 | `userAgent` | string | the user agent the view presents; the engine's default when empty |
 | `zoom` | number | page zoom, `1` by default |
 | `devtools` | bool | enable the engine's developer tools; meant for development |
+| `keepAlive` | bool | keep the page loaded when it scrolls out of view or is hidden instead of destroying and reloading the native view; `false` by default |
 
 ## From Go
 
