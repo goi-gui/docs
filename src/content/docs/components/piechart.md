@@ -75,7 +75,7 @@ others. The centre of a pie is not a slice: a press there picks nothing.
 | `startAngle` | number | where the first wedge begins, in degrees; 0 is 12 o'clock |
 | `legend` | bool | a key for the categories; off by default |
 | `categories` | list | the labels along the value axis: `["Direct", "Search"]`; empty falls back to numbers |
-| `textColor` | color | every label the chart writes: axis ticks, categories, values, the legend, the gauge number; unset follows the scheme |
+| `textColor` | color | label colour; unset follows the scheme and switches to black or white where its fill needs contrast |
 | `gridColor` | color | the value lines, a radar's rings and spokes, the gauge's track; unset follows the scheme |
 | `values` | bool | the value written inside each wedge; off by default |
 | `grid` | bool | has no effect on a pie |

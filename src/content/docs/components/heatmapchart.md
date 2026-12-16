@@ -73,7 +73,7 @@ heat.SetData(ui.ChartData{
 | `grid` | bool | 2dp gap between cells; `true` by default |
 | `axis` | bool | show row and column labels; `true` by default |
 | `values` | bool | write cell values; `false` by default |
-| `textColor` | color | label colour; unset follows the scheme |
+| `textColor` | color | label colour; unset follows the scheme and switches to black or white where its fill needs contrast |
 | `gridColor` | color | overrides the low end of the colour scale; unset uses `surfaceContainerHighest` |
 | `min`, `max` | number | pin the ends of the colour scale; `0` follows the data |
 | `zoomable` | bool | wheel zoom and drag panning on the category axis; off by default |

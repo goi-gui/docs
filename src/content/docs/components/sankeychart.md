@@ -75,7 +75,7 @@ node index (`0` is the first node discovered).
 
 | Property | Type | Notes |
 |---|---|---|
-| `textColor` | color | node label colour; unset follows the scheme |
+| `textColor` | color | label colour; unset follows the scheme and switches to black or white where its fill needs contrast |
 | `values` | bool | append each node's total flow to its label |
 
 The common box properties (`background`, `borderThickness`, `radius`, `padding`,

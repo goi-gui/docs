@@ -56,7 +56,7 @@ chart.SetData(ui.ChartData{
 |---|---|---|
 | `categories` | list of strings | stage labels, in order |
 | `values` | bool | write stage value and percentage inside the stage |
-| `textColor` | color | label colour; unset follows the scheme |
+| `textColor` | color | label colour; unset follows the scheme and switches to black or white where its fill needs contrast |
 
 The common box properties (`background`, `borderThickness`, `radius`, `padding`,
 `width`, `height`, …) apply as on every element.

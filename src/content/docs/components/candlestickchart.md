@@ -80,7 +80,7 @@ chart.SetData(ui.ChartData{
 | `categories` | list of strings | period labels along the bottom |
 | `grid` | bool | value grid lines; `true` by default |
 | `axis` | bool | show value ticks and category labels; `true` by default |
-| `textColor` | color | label colour; unset follows the scheme |
+| `textColor` | color | label colour; unset follows the scheme and switches to black or white where its fill needs contrast |
 | `gridColor` | color | grid line colour; unset follows the scheme |
 | `min`, `max` | number | pin the ends of the price scale; `0` follows the data |
 | `zoomable` | bool | wheel zoom and drag panning on the category axis; off by default |

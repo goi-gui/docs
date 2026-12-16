@@ -59,7 +59,7 @@ chart.SetData(ui.ChartData{
 | `categories` | list of strings | tile labels, in order |
 | `grid` | bool | 2dp gap between tiles; `true` by default |
 | `values` | bool | write each tile's value under its label when it fits |
-| `textColor` | color | label colour; unset follows the scheme |
+| `textColor` | color | label colour; unset follows the scheme and switches to black or white where its fill needs contrast |
 
 The common box properties (`background`, `borderThickness`, `radius`, `padding`,
 `width`, `height`, …) apply as on every element.

@@ -90,6 +90,14 @@ maximum. `-1` keeps the same meaning there, so existing designs are unchanged.
 | `scrollSnapStop` | enum | `normal` (default) lets a gesture pass several snap points; `stop` ends it at the next one |
 | `scrollPadding` | number | inset between the frame and a `start`/`end` snap line; on a scroller it insets the snapport, on a child it insets that child's line (the CSS `scroll-margin` role) |
 
+Text and icon colours the design leaves unset are checked against what is behind
+them. If the scheme's default role does not reach a 4.5:1 contrast ratio (3:1
+for icons), the default becomes black or white, whichever contrasts more. This
+follows `background` overrides, filled component surfaces and chart tiles, and
+applies to children inside a filled container. Explicit text or icon colours
+(`color`, `textColor`, `labelColor`, `iconColor`, `foreground`) are always kept as
+written, even when they contrast less.
+
 `pointerEvents: none` removes the element from hit-testing without changing how
 it paints: a press lands on whatever is drawn underneath. The value inherits, so
 a subtree is skipped until a child sets `auto`. From Go the effective state is
