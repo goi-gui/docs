@@ -5,13 +5,14 @@ sidebar:
 ---
 
 A declarative GUI framework for Go, rendered with WebGPU on Linux (Wayland and
-X11), Windows and macOS.
+X11), Windows, macOS, Android and the web.
 
 goi describes a window in `.goi` files: elements, properties, ids, `if`/`else`
 and `for` loops. Go finds elements by id, holds the state and attaches the
 behaviour. Hot reload is built in: edit a `.goi` file and the open window updates
 without a restart. One project builds for every supported platform, drawing
-through Vulkan, Direct3D 12 or Metal.
+through Vulkan, Direct3D 12, Metal or browser WebGPU. iOS support is coming
+soon.
 
 The components and the design language follow
 [Material 3 Expressive](https://m3.material.io/blog/building-with-m3-expressive):
@@ -116,10 +117,13 @@ goi doctor
 runtime library and the GPU backend. Run `goi setup` once on a new machine; see
 [the goi command](/guide/cli/).
 
-goi runs on Linux (Wayland and X11), Windows and macOS. The window layer loads
-the SDL3 runtime library through purego, so the build is cgo-free and needs no C
-compiler, `pkg-config` or SDL3 development files; the runtime library is the
-only requirement.
+goi runs on Linux (Wayland and X11), Windows, macOS, Android and the browser.
+Desktop and browser builds are cgo-free: the window layer loads SDL3 at run time
+through purego, so there is no C compiler, `pkg-config` or SDL3 development
+package to install; Linux, Windows and macOS only need the SDL3 runtime library.
+The browser target needs a WebGPU-capable browser. Android development and
+packaging use the Android SDK, NDK, Gradle and a JDK; the generated package
+bundles SDL3. iOS support is coming soon.
 
 ```sh
 # Linux (the runtime package; libsdl3-0 on Debian/Ubuntu, sdl3 on Arch)
@@ -133,7 +137,8 @@ brew install sdl3
 
 The same binary asks SDL which video driver it got and draws through Vulkan
 (Wayland, X11), Direct3D 12 (Windows) or Metal (macOS); no GPU SDK is needed
-beyond the driver.
+beyond the driver. The wasm build draws through browser WebGPU, and an Android
+phone package runs the same Vulkan renderer.
 
 ## Start a project
 
@@ -185,6 +190,8 @@ another target; the release tags come from `buildFlags`. See
   [Fonts](/guide/fonts/) — the visual language.
 - [Components](/components/) — every element, grouped by purpose, with a
   `.goi` example and its properties.
+- [Browser](/guide/browser/) and [Mobile](/system/mobile/) — the WebAssembly
+  target, `goi serve`, and the phone APIs.
 - [Icons](/icons/) — every Material Symbols name the renderer can draw.
 - [Zed extension](/ide-extensions/zed/) and [VS Code extension](/ide-extensions/vscode/) —
   highlighting, completion and diagnostics for `.goi` files in either editor.

@@ -22,6 +22,39 @@ _ = off // keep it only to unsubscribe before the next reload
 not `defer off()` inside `Bind`: that would unsubscribe as soon as `Bind`
 returns.
 
+## Capturing a key first
+
+`Window.CaptureKey` registers a handler that runs after `OnKey` notifications
+and before the focused field, an open command palette or the framework's own
+shortcuts. Return `true` to consume the press, or `false` to let it continue:
+
+```go
+win.CaptureKey(func(e ui.KeyEvent) bool {
+	if !popupOpen {
+		return false
+	}
+	switch e.Key {
+	case ui.KeyUp:
+		selectPrevious()
+		return true
+	case ui.KeyDown:
+		selectNext()
+		return true
+	case ui.KeyEnter:
+		accept()
+		return true
+	case ui.KeyEscape:
+		closePopup()
+		return true
+	}
+	return false
+})
+```
+
+This is how a popup opened below a `Code` caret can take Arrow, Enter and
+Escape without editing the code or moving field focus. `CaptureKey` belongs in
+`Bind` too, so it is registered again after every hot reload.
+
 ## The event
 
 ```go

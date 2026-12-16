@@ -49,7 +49,10 @@ goi pack --os android --abi x86_64
 
 The design is embedded, so the app runs without a computer, and the
 development log and the pushed-design directory of `goi run -d android` are not
-part of it. `version:` in `goi.yaml` names the package, `android.versionCode`
+part of it. Release packages use the same build-time design and setup
+compilation as `goi build`: the design tree and supported setup/inline Go blocks
+are native code in `libmain.so`, with no runtime parser or interpreter, and
+unsupported setup patterns stop packaging. `version:` in `goi.yaml` names the package, `android.versionCode`
 is the integer the Play Store compares, and `android.keystore`/`android.keyAlias`
 are the signing identity. The passwords come from the environment, so they never
 land in the project:

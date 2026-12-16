@@ -163,6 +163,7 @@ struct the design language does not name:
 | `OnResize(func(ui.TerminalSize))` | Terminal; the measured columns and rows |
 | `OnExit(func(ui.TerminalExit))` | Terminal; the reader ended, with the exit code when a waiter was set |
 | `w.OnKey(func(ui.KeyEvent))` | Window; every key press, whether or not a field has focus |
+| `w.CaptureKey(func(ui.KeyEvent) bool)` | Window; runs before focused fields and shortcuts, consuming the key when it returns true |
 
 The terminal events are described on [Terminal](/components/terminal/), and the
 key event on [Keyboard](/system/keyboard/).
