@@ -12,7 +12,7 @@ goi run
 It reads [`goi.yaml`](/guide/goi-yaml/), then composes:
 
 ```text
-go run -tags nofakecgo,<runFlags...> ./<entrypoint>
+go run -tags nofakecgo,<runFlags...>,goi_dev ./<entrypoint>
 ```
 
 - `runFlags` is the tag list for a development run. It defaults to `[all]`.
@@ -20,7 +20,10 @@ go run -tags nofakecgo,<runFlags...> ./<entrypoint>
   when that set changes; see [`auto`](/guide/goi-yaml/#auto). The resolved tags are
   printed at the start and on every restart.
 - `entrypoint` is the package directory, `cmd` by default.
-- `CGO_ENABLED=0` is set. `nofakecgo` is always added.
+- `CGO_ENABLED=0` is set. `nofakecgo` and `goi_dev` are always added;
+  `goi_dev` marks a development build for developer-only affordances such as
+  the [inspector](/guide/inspector/) shortcut. `goi build` and `goi pack` omit
+  `goi_dev`.
 - The caller's environment is forwarded to `go`; `CGO_ENABLED` is the only
   value replaced.
 - Output and exit status of the app are left alone.

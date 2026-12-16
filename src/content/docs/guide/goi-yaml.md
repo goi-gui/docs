@@ -79,8 +79,10 @@ buildFlags: [emoji, svg, net]
 
 `buildFlags` is not read by `goi run`; `runFlags` is not read by `goi build`.
 Desktop and browser runs/builds always add `nofakecgo` and set `CGO_ENABLED=0`;
-iOS builds use Go's cgo iOS port with Xcode and are the exception (see
-[Requirements](/guide/requirements/#ios)).
+`goi run` and `goi serve` also add the internal `goi_dev` tag for
+development-only features such as the inspector shortcut, which `goi build` and
+`goi pack` omit. iOS builds use Go's cgo iOS port with Xcode and are the
+exception (see [Requirements](/guide/requirements/#ios)).
 
 The values are the optional feature tags:
 

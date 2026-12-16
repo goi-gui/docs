@@ -51,8 +51,10 @@ Desktop and browser `goi build` targets are **cgo-free**: the command sets
 so it can share purego's fake C runtime instead of shipping a second one.
 Android and iOS are native toolchain targets: Android builds its shared library
 with the NDK and iOS uses Xcode's clang with Go's cgo iOS port, so never add
-`nofakecgo` to an iOS build. Full prerequisites are on
-[Requirements](/guide/requirements/).
+`nofakecgo` to an iOS build. `goi run` and `goi serve` add the `goi_dev` tag
+for development-only behaviour such as the inspector shortcut; `goi build` and
+`goi pack` omit it, so release binaries do not include that shortcut. Full
+prerequisites are on [Requirements](/guide/requirements/).
 
 The binary is stripped and reproducible: the command adds `-trimpath` and
 `-ldflags "-s -w"`. A Windows target also gets `-H windowsgui`, so the GUI

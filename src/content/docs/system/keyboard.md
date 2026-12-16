@@ -55,10 +55,12 @@ This is how a popup opened below a `Code` caret can take Arrow, Enter and
 Escape without editing the code or moving field focus. `CaptureKey` belongs in
 `Bind` too, so it is registered again after every hot reload.
 
-The framework provides one default window shortcut: `Ctrl+Shift+I` on Windows
-and Linux, and `Cmd+Shift+I` on macOS, toggles the visual
-[Inspector](/guide/inspector/) overlay without calling `app.ShowInspector`.
-Registering a `BindShortcut` for the same combination overrides it.
+The framework provides one default development shortcut: in builds made by
+`goi run` or `goi serve`, `Ctrl+Shift+I` on Windows and Linux and `Cmd+Shift+I`
+on macOS toggles the visual [Inspector](/guide/inspector/) overlay without
+calling `app.ShowInspector`. Release builds from `goi build` and `goi pack`
+leave the shortcut out. Registering a `BindShortcut` for the same combination
+overrides it.
 
 ## The event
 

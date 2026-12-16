@@ -3,13 +3,16 @@ title: "Inspector"
 ---
 
 The visual inspector is a debug overlay that shows which node sits under the
-pointer. Press `Ctrl+Shift+I` on Windows and Linux, or `Cmd+Shift+I` on macOS, to
-toggle it at any time without adding code to the app. The shortcut runs before
-focused fields and the framework's editing shortcuts; a handler registered with
-`Window.CaptureKey` or `Window.BindShortcut` for the same combination can take
-precedence.
+pointer. In a development build (`goi run`, `goi serve` or a development mobile
+run), press `Ctrl+Shift+I` on Windows and Linux, or `Cmd+Shift+I` on macOS, to
+toggle it at any time without adding code to the app. Release builds from
+`goi build` and `goi pack` omit the `goi_dev` tag and leave the shortcut out.
+The shortcut runs before focused fields and the framework's editing shortcuts; a
+handler registered with `Window.CaptureKey` or `Window.BindShortcut` for the
+same combination can take precedence.
 
-You can also control it from Go, usually inside `Bind` behind a flag:
+You can also control it from Go, in either a development or release build,
+usually inside `Bind` behind a flag:
 
 ```go
 app.ShowInspector(true)
