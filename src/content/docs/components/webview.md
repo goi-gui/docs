@@ -115,8 +115,10 @@ The web view is a **native layer above the GPU surface**, not a painted node:
 
 - It always sits above the rest of the design. A `Dialog`, `Popover` or menu
   cannot draw over it.
-- It cannot follow a rotation, a scale, a partial opacity or a parent clip. A
-  `WebView` under those is hidden rather than drawn in the wrong place.
+- It cannot follow a rotation, a scale or a partial opacity. A `WebView` under
+  those is hidden rather than drawn in the wrong place. A partially visible
+  `WebView` is clipped to its scrolling or clipping viewport and scrolls with
+  the page.
 - Layout, scrolling and pointer input are handled by the engine; a Go
   `onClick` on the view itself does not fire. Use the page for interaction.
 - On Linux the view needs a Wayland session and the WebKitGTK 4.1 runtime
