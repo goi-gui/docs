@@ -48,8 +48,9 @@ the usual xterm colours even in a light scheme.
 every element. The terminal uses the embedded **Maple Mono NF CN** face when the app is built
 with the `terminal` tag (`all` includes it), and Roboto Mono otherwise. Maple
 covers Latin, Greek, Cyrillic, Nerd Font icons and CJK in one OFL-licensed file,
-so wide characters draw instead of a box. It is about 20 MB, which is why the
-tag is opt-in. A design can still override `fontFamily`.
+so wide characters draw instead of a box. The 20 MB font is embedded gzipped
+at about 9.5 MB, which is why the tag is opt-in. A design can still override
+`fontFamily`.
 
 ## From Go
 
