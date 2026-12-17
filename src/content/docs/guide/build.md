@@ -259,7 +259,7 @@ the one `goi run` uses.
 | `net` | `net/http` and TLS: remote `Image`, `SVG` and map tiles |
 | `svg` | oksvg/rasterx for `SVG` elements |
 | `markdown` | goldmark for `Markdown` documents |
-| `terminal` | Maple Mono NF CN, about 20 MB, for the terminal and its CJK text |
+| `terminal` | Maple Mono NF CN, a 20 MB font stored gzipped at about 9.5 MB, for the terminal and its CJK text |
 | `webview` | no embedded bytes; loads the system web view (WebKitGTK, WebView2, WKWebView) at run time |
 | `setup` | Development interpreter for page-scoped Go helpers (Yaegi and its Go standard-library symbols, about 11.3 MB stripped in `goi run`); `goi build` compiles supported setup natively and adds no interpreter |
 
@@ -291,7 +291,7 @@ The per-feature cost of adding one tag to the core build:
 | `net` | 28.6 MB | +2.1 MB |
 | `svg` | 27.6 MB | +1.1 MB |
 | `markdown` | 27.3 MB | +0.9 MB |
-| `terminal` | 47.0 MB | +20.6 MB |
+| `terminal` | 35.9 MB | +9.5 MB |
 
 Without `-s -w`, the core build is 38.7 MB and the `all` build is 95.3 MB.
 The wasm numbers are larger because they include the Go runtime and the app's
@@ -314,7 +314,7 @@ quality:
 
 | Call | Default | What it does |
 | --- | --- | --- |
-| `app.MSAA(n)` | 4 | multisample count; 1 turns it off. A 4x target costs ~33 MB at 1080p and ~132 MB at 4K, so a low-end or software GPU wants 1 or 2 |
+| `app.MSAA(n)` | 1 | multisample count; 1 is off. Shapes and text already fade their own edges in the shader; raise it to 2 or 4 for extra edge refinement, which costs ~17 MB at 1080p and ~66 MB at 4K per step |
 | `app.ImageCache(bytes)` | 64 MB | decoded image LRU. A picture over 2048 px on its longest side is scaled down at load, and the oldest is reloaded from disk when the budget runs out |
 | `app.VideoBuffer(bytes)` | 16 MB (32 live) | buffered video frames per player; a 1080p frame is ~8 MB, so this is what a design's `buffer` seconds cost |
 
