@@ -129,6 +129,7 @@ export default defineConfig({
 								{ label: "Draggable", slug: "components/draggable" },
 								{ label: "DropTarget", slug: "components/droptarget" },
 								{ label: "Dismissible", slug: "components/dismissible" },
+								{ label: "DrawerWrapper", slug: "components/drawerwrapper" },
 								{ label: "RefreshIndicator", slug: "components/refreshindicator" },
 								{ label: "Hero", slug: "components/hero" },
 							],

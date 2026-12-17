@@ -58,27 +58,27 @@ app starts from that copy, so a design edit only has to be pushed again.
 
 The emulator on a Linux or Windows machine is `x86_64`, and `goi run -d android`
 builds for it the same way it builds for a phone. The GPU modules goi draws
-through only register a backend for `android/arm64`, so an x86_64 app needs
-patched copies of them once. From the goi checkout, in the app directory:
+through only register a backend for `android/arm64`, so an x86_64 app needs the
+patched goi-gui forks. From the app directory, run:
 
 ```sh
 sh ../goi/scripts/android-x86_64-deps.sh
 ```
 
-It copies `gogpu/wgpu` and `go-webgpu/goffi` into `~/android-deps`, widens their
-build tags for `android/amd64`, and prints the two `replace` lines to add to
-`go.mod`:
+It adds these replaces to `go.mod`:
 
 ```go
-replace github.com/gogpu/wgpu => /home/you/android-deps/wgpu-patched
-replace github.com/go-webgpu/goffi => /home/you/android-deps/goffi-patched
+replace github.com/gogpu/wgpu => github.com/goi-gui/wgpu v0.35.7-goi.1
+replace github.com/go-webgpu/goffi => github.com/goi-gui/goffi v0.6.8-goi.1
 ```
 
-An existing patched wgpu (the Adreno workaround) is updated in place, so its
-own changes stay. `goi run` refuses an x86_64 build without both replaces,
-because the app would otherwise build and panic at the first frame with
-`no HAL instance available`. An arm64 emulator, such as the one an Apple
-Silicon Mac runs, and every phone, need none of this.
+The wgpu fork also carries the Adreno shader workaround, so an Adreno phone
+(where the driver otherwise crashes on naga's storage-array bounds check) can
+use the same line without a local patched copy. `goi run` refuses an x86_64
+build without both replaces, because the app would otherwise build and panic at
+the first frame with `no HAL instance available`. An arm64 emulator, such as the
+one an Apple Silicon Mac runs, and every phone, need none of this for x86_64;
+only Adreno phones need the wgpu replace.
 - A design edit (`.goi`, an image, a locale catalog) is pushed to the device and
   the app reloads it through its own watcher: the edit shows up in about a
   second.
