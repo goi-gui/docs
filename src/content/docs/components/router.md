@@ -72,6 +72,7 @@ and be imported like any other child.
 | `path` | string | the location being shown, query included; `"/"` by default |
 | `pageTransition` | enum | the animation; `fade` by default |
 | `duration` | duration | how long the move runs; `300ms` by default |
+| `swipeDisabled` | bool | `false` by default; blocks the swipe gestures that preview Back and Forward, while the back button and programmatic calls still work |
 
 `Route` has two properties of its own:
 
@@ -100,10 +101,12 @@ animation ends, so content does not jump.
 | `zoom` | the new page scales up from 92% and fades in; the old one scales up and fades out |
 | `fadeThrough` | the old page fades and scales down first, then the new one fades and scales up |
 
-The direction follows the history: a `Push` is a forward move, `Back` reverses
-it, and `Forward` goes forward again. The entering page paints above on a
-forward move; on Back the leaving page stays above so the page beneath is
-revealed as it moves away. Both pages are clipped by the window and ignore
+The direction follows the history: a `Push` is a forward move and `Back` pops
+the current entry to reveal the one before it, so the page that was left is
+removed from the stack. `Forward` moves to an entry ahead when one exists; a
+normal pop leaves none behind. The entering page paints above on a forward
+move; on Back the leaving page stays above so the page beneath is revealed as
+it moves away. Both pages are clipped by the window and ignore
 presses while they move.
 
 `duration` sets the length; `duration: 0` and `none` both mean a hard cut, and
@@ -115,6 +118,38 @@ does not animate, and a path change that stays on the same Route (a new
 
 The design's own `in` and `out` effects do not drive a Route: the Router owns
 the page move.
+
+## Swipe navigation and system back
+
+A horizontal drag on the page previews a navigation move:
+
+- Swiping toward the end of the page goes **Forward** (leftwards in an LTR
+  window) and swiping back goes **Back** (rightwards in LTR). RTL mirrors both
+  directions.
+- The configured `pageTransition` follows the finger instead of the clock:
+  `slide` tracks the edge exactly, `fade` changes opacity with the drag,
+  `zoom` and `slideUp` interpolate their scales and offsets, and the pages
+  keep the Back/Forward paint order. A transition driver disabled by `none`,
+  `duration: 0`, reduced motion, `swipeDisabled`, or a previous/next entry
+  that lands on the same Route is not previewed.
+- Releasing past half commits the move and continues the remaining
+  transition; a faster flick (about 400 logical px/s) commits or cancels even
+  on the other side of the threshold. Cancelling returns both pages to where
+  they started.
+- Sliders, text selection, horizontal scrollers, `Dismissible` and
+  `GestureDetector` pan own their drags first. Otherwise an eligible Router
+  takes the gesture before a `DrawerWrapper`; if the Router cannot go that
+  way, the swipe falls through to the drawer. An open drawer's scrim still
+  consumes its press.
+- A `Hero` shared by the two pages follows the same progress. Its source and
+  destination copies leave their pages for one flight, which lands exactly when
+  the swipe commits and returns to the source when it cancels.
+
+On Android 14+ the system predictive back gesture drives the same preview
+through `OnBackAnimationCallback`; on iOS an edge-pan gesture reports its
+progress to the app. The system decides when that gesture commits or cancels.
+If the next back target is a focused field, an open drawer or the window close,
+the existing back behaviour runs instead of a Router preview.
 
 ## The Router handle
 
@@ -149,8 +184,10 @@ Button {
 }
 ```
 
-`router` has `push`, `replace`, `back`, `forward`, `reset` and `openURL`. The
-actions that take a path (`push`, `replace`, `reset`, `openURL`) are written
+`router` has `push`, `replace`, `replaceAll`, `back`, `forward`, `reset` and
+`openURL`. `replaceAll` clears the whole navigation stack and starts it at the
+given path, which is what sign-out uses. The actions that take a path (`push`,
+`replace`, `replaceAll`, `reset`, `openURL`) are written
 inside `func() { … }` because an event takes a function value; `back` and
 `forward` can be passed as they are.
 
@@ -175,11 +212,13 @@ function call, so a captured parameter is read from Go with `Param`.
 pages := w.Router() // the window's one Router
 pages.Push("/users/" + id) // records history and animates
 pages.Replace("/users/" + id) // overwrites the current entry
+pages.ReplaceAll("/login") // clears the stack and starts at /login
 pages.Param("id")           // "42" for /users/42
 pages.Query("tab")          // the query value, or ""
 
 pages.Transition.Set("zoom") // swap the animation at run time
 pages.Duration.Set(450 * time.Millisecond)
+pages.SwipeDisabled.Set(true) // turn off the drag preview, keep the back button
 
 if pages.Back() { // the previous entry, if there is one
 }
@@ -187,9 +226,10 @@ pages.Changed.On(func(path string) { log.Print(path) })
 ```
 
 Writing `pages.Path.Set(loc)` shows that location without touching the history;
-`Push` is the one that records it. `Reset` starts a fresh history, which is what
-a sign-in or a sign-out does. `CanBack` and `CanForward` tell a toolbar which
-arrows to enable.
+`Push` records it. `Back` pops the current entry instead of leaving a forward
+entry behind: the page it leaves is cleaned from the stack. `ReplaceAll`
+clears the whole stack and starts again at one path, like `Reset`.
+`CanBack` and `CanForward` tell a toolbar which arrows to enable.
 
 The phone's back button and the desktop Back action call `Back` on the first
 visible router that has an earlier entry, so leaving a page does not close the

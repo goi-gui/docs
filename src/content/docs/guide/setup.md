@@ -403,9 +403,11 @@ Window {
 }
 ```
 
-`router.push`, `replace`, `back`, `forward`, `reset` and `openURL` are the
-Router actions. They run on the UI goroutine. Go uses `Window.Router()` for the
-same Router.
+`router.push`, `replace`, `replaceAll`, `back`, `forward`, `reset` and
+`openURL` are the Router actions. `replaceAll` clears the whole navigation stack
+before opening the path, which is what sign-in and sign-out use. `back` pops the
+page being left from the stack. They run on the UI goroutine. Go uses
+`Window.Router()` for the same Router.
 
 ## What setup cannot do
 
