@@ -37,7 +37,8 @@ WebView {
 ```
 
 Inline content needs the `html` property instead. It is rendered by the same
-engine, so relative links resolve against `baseURL`:
+engine, so relative links resolve against `baseURL`; `Reload` reloads that
+inline HTML and its `baseURL`:
 
 ```goi
 WebView {

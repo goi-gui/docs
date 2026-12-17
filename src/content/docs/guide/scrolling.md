@@ -17,6 +17,10 @@ The axis is the element's own, so a `Column` moves down, a `Row` or a
 `Carousel` moves sideways, and a `Table` uses its vertical axis. A scroll
 container reports its offset and both edges, and a child can snap to a line.
 
+Releasing a drag keeps the scroll coasting and slowing down from the pointer's
+last velocity instead of stopping at the release point. Pausing before lifting
+cancels the coast, and snapping containers keep their own snap behaviour.
+
 ## Long lists
 
 A list with thousands of rows does not have to build them all. Put

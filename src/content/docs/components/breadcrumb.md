@@ -54,8 +54,8 @@ Breadcrumb {
 |---|---|---|
 | `separator` | string | the Material Symbols glyph between crumbs; `chevron_right` by default, empty draws none |
 | `separatorColor` | color | the separator's colour; unset follows `onSurfaceVariant` |
-| `separatorSize` | number | the separator's size in dp; 18 by default |
-| `spacing` | number | the gap each separator sits in; 24 by default, so the 18dp glyph has room |
+| `separatorSize` | number | the separator's size in dp; 20 by default |
+| `spacing` / `gap` | number | the gap each separator sits in; 32 by default, so the 20dp glyph has room |
 | `crossAxisAlign` | enum | `start`, `center` (default), `end`, `stretch`; places a crumb across the trail |
 | `mainAxisAlign` | enum | `start` (default), `center`, `end`, `spaceBetween`, `spaceAround`, `spaceEvenly` |
 

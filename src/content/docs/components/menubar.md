@@ -87,7 +87,6 @@ the bar's height, and the bar fills the width it is given.
 |---|---|---|
 | `label` | string | the title's text |
 | `open` | bool | whether the panel is showing; `false` by default |
-| `disabled` | bool | mutes the title and stops it from opening |
 
 Every element also accepts the [common properties](/guide/common-properties/).
 

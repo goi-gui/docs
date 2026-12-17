@@ -491,6 +491,7 @@ See [Scale](/guide/scale/) for the worked example and the Go setter.
 | `GestureDetector` | yes | `dragHandle`, `onDoubleTap`, `onLongPress`, `onPanStart`, `onPanUpdate`, `onPanEnd`, `onMouseEnter`, `onMouseMove`, `onMouseLeave`; lays children out like a `Stack` |
 | `Draggable` | yes | `data`, `disabled`, `onDragStart`, `onDragEnd`; paints a ghost at the pointer |
 | `DropTarget` | yes | `accepts`, `onDragEnter`, `onDragLeave`, `onDrop`, `onDropFile`; lays children out like a `Stack` |
+| `DrawerWrapper` | yes | `open`, `reverse`, `mode` (`overlay`, `push`, `resize`), `scrim`, `swipeDisabled`, `onToggle`, `onToggleLeading`, `onToggleTrailing`; `$leading` and `$trailing` slots, see [DrawerWrapper](/components/drawerwrapper/) |
 | `Positioned` | yes | `left`, `top`, `right`, `bottom`, `translateX`, `translateY` |
 | `Wrap` | yes | `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign` |
 | `Grid` | yes | `columns`, `variant` (`normal`, `masonry`), `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign` |
@@ -500,7 +501,7 @@ See [Scale](/guide/scale/) for the worked example and the Go setter.
 | `SVG` | no | `src` (same three forms), `fit` (`contain`, `cover`, `fill`), `color` (replaces the document's `currentColor`), `crossfadeSrc`, `paused`, `loop`, `lazy`; see [SVG](/components/svg/) |
 | `Code` | no | `text`, `language`, `showCopy`, `variant`; see [Code](/components/code/) |
 | `Terminal` | no | `fontSize`, `scrollback`, `foreground`; see [Terminal](/components/terminal/) |
-| `WebView` | no | `src`, `html`, `baseURL`, `userAgent`, `zoom`, `transparent`, `devtools`; a native web view, see [WebView](/components/webview/) |
+| `WebView` | no | `src`, `html`, `baseURL`, `userAgent`, `zoom`, `devtools`, `keepAlive`; a native web view, see [WebView](/components/webview/) |
 | `Mermaid` | no | `data`; see [Mermaid](/components/mermaid/) |
 | `Map` | yes | `tiles`, `attribution`, `center`, `zoom`, `bbox`, `reverseTileColors`, `disablePan`, `disableZoom`; see [Map](/components/map/) |
 | `Geom` | no | `data`, `fillColor`, `lineColor`; see [Geom](/components/geom/) |
