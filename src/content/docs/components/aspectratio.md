@@ -8,7 +8,7 @@ that must keep its shape whatever the window does.
 
 [All components](/components/)
 
-<div class="goi-demo" style="height: 428px">
+<div class="goi-demo" style="height: 444px">
   <iframe src="/wasm/components/index.html?component=aspectratio" title="AspectRatio live example" loading="lazy"></iframe>
 </div>
 

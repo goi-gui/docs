@@ -7,7 +7,7 @@ way a `Row` does, `direction: column` the way a `Column` does.
 
 [All components](/components/)
 
-<div class="goi-demo" style="height: 148px">
+<div class="goi-demo" style="height: 164px">
   <iframe src="/wasm/components/index.html?component=flex" title="Flex live example" loading="lazy"></iframe>
 </div>
 

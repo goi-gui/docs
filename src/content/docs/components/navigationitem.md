@@ -6,7 +6,7 @@ One destination in a navigation bar, rail or drawer.
 
 [All components](/components/)
 
-<div class="goi-demo" style="height: 240px">
+<div class="goi-demo" style="height: 272px">
   <iframe src="/wasm/components/index.html?component=navigationitem" title="NavigationItem live example" loading="lazy"></iframe>
 </div>
 

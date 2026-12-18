@@ -6,7 +6,7 @@ A multiline text field.
 
 [All components](/components/)
 
-<div class="goi-demo" style="height: 328px">
+<div class="goi-demo" style="height: 344px">
   <iframe src="/wasm/components/index.html?component=textarea" title="TextArea live example" loading="lazy"></iframe>
 </div>
 

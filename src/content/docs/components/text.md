@@ -6,7 +6,7 @@ One run of text at a Material 3 type-scale role.
 
 [All components](/components/)
 
-<div class="goi-demo" style="height: 140px">
+<div class="goi-demo" style="height: 164px">
   <iframe src="/wasm/components/index.html?component=text" title="Text live example" loading="lazy"></iframe>
 </div>
 

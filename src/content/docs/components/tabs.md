@@ -6,7 +6,7 @@ A tab bar that groups `Tab` children.
 
 [All components](/components/)
 
-<div class="goi-demo" style="height: 160px">
+<div class="goi-demo" style="height: 176px">
   <iframe src="/wasm/components/index.html?component=tabs" title="Tabs live example" loading="lazy"></iframe>
 </div>
 

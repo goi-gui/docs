@@ -6,7 +6,7 @@ One row in a list: leading icon, label, optional supporting line, trailing affor
 
 [All components](/components/)
 
-<div class="goi-demo" style="height: 288px">
+<div class="goi-demo" style="height: 336px">
   <iframe src="/wasm/components/index.html?component=listitem" title="ListItem live example" loading="lazy"></iframe>
 </div>
 

@@ -6,7 +6,7 @@ One row in a menu.
 
 [All components](/components/)
 
-<div class="goi-demo" style="height: 192px">
+<div class="goi-demo" style="height: 224px">
   <iframe src="/wasm/components/index.html?component=menuitem" title="MenuItem live example" loading="lazy"></iframe>
 </div>
 

@@ -321,6 +321,7 @@ ${indented.split("\n").map((line) => (line.length ? "\t" + line : line)).join("\
 		width: 100%
 		height: 100%
 		padding: 24
+		gap: 16
 		mainAxisAlign: center
 		crossAxisAlign: center
 

@@ -6,7 +6,7 @@ A plain colored box. It has no component behaviour, so it is the cheapest backgr
 
 [All components](/components/)
 
-<div class="goi-demo" style="height: 152px">
+<div class="goi-demo" style="height: 168px">
   <iframe src="/wasm/components/index.html?component=rectangle" title="Rectangle live example" loading="lazy"></iframe>
 </div>
 
