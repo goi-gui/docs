@@ -21,7 +21,7 @@ the [VS Code extension](/ide-extensions/vscode/) with the same server.
 | Element state reads (`parent.state.hover`, `id.state.focus`) | `goipls` + `languages/goi/highlights.scm` |
 | `focusable` on any element, group focus with `parent.state.focus` | `goipls` |
 | Icon name completion (Material Symbols) | `goipls` |
-| `app.` / `window.` completion | `goipls` |
+| `app.` / `window.` / `router.` completion, with hover docs for Router actions | `goipls` |
 | Auto-import a sibling fragment | `goipls` completion + quick fix |
 | Wrap a component in a new component | `goipls` code action |
 | `.goi` file icon | `icons/` + `icon_themes/goi.json` |

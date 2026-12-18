@@ -107,7 +107,9 @@ removed from the stack. `Forward` moves to an entry ahead when one exists; a
 normal pop leaves none behind. The entering page paints above on a forward
 move; on Back the leaving page stays above so the page beneath is revealed as
 it moves away. Both pages are clipped by the window and ignore
-presses while they move.
+presses while they move, and each node's local clips move with the page so
+charts, tables and other clipped content stay masked correctly. Closed
+`DrawerWrapper` panels stay hidden instead of sweeping across the page.
 
 `duration` sets the length; `duration: 0` and `none` both mean a hard cut, and
 reduced motion cuts every page move regardless of the animation named.

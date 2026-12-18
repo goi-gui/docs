@@ -487,11 +487,12 @@ See [Scale](/guide/scale/) for the worked example and the Go setter.
 | `TitleBar` | yes | `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign`; a press that misses its clickable children moves the window |
 | `Stack` | yes | `crossAxisAlign`, `mainAxisAlign` |
 | `ClipRRect` | yes | `crossAxisAlign`, `mainAxisAlign`; clips its children to its rounded box |
-| `Hero` | yes | `tag`, `duration`; a shared element that flies to the same tag on another page (see [Hero](/components/hero/)) |
+| `Hero` | yes | `tag`, `duration`; a shared element that flies to the same tag on another page, including between Router pages (see [Hero](/components/hero/)) |
 | `GestureDetector` | yes | `dragHandle`, `onDoubleTap`, `onLongPress`, `onPanStart`, `onPanUpdate`, `onPanEnd`, `onMouseEnter`, `onMouseMove`, `onMouseLeave`; lays children out like a `Stack` |
 | `Draggable` | yes | `data`, `disabled`, `onDragStart`, `onDragEnd`; paints a ghost at the pointer |
 | `DropTarget` | yes | `accepts`, `onDragEnter`, `onDragLeave`, `onDrop`, `onDropFile`; lays children out like a `Stack` |
 | `DrawerWrapper` | yes | `open`, `reverse`, `mode` (`overlay`, `push`, `resize`), `scrim`, `swipeDisabled`, `onToggle`, `onToggleLeading`, `onToggleTrailing`; `$leading` and `$trailing` slots, see [DrawerWrapper](/components/drawerwrapper/) |
+| `Router` | yes | `path`, `pageTransition` (`none`, `fade`, `slide`, `slideUp`, `zoom`, `fadeThrough`), `duration`, `swipeDisabled`; `Route` children carry `path` and `pageTransition`, see [Router](/components/router/) |
 | `Positioned` | yes | `left`, `top`, `right`, `bottom`, `translateX`, `translateY` |
 | `Wrap` | yes | `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign` |
 | `Grid` | yes | `columns`, `variant` (`normal`, `masonry`), `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign` |

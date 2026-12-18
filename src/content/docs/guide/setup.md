@@ -436,9 +436,10 @@ and checker. A syntax or type error gets a squiggle on the `.goi` line, setup
 values and functions complete in property values, and Go names, local variables
 and imported package members complete inside the body. A setup value used in a
 design is a variable: `Ctrl`-click jumps to its declaration, hover shows its Go
-type, and references, rename and document highlight work on it. Both editor
-extensions highlight the body as Go: VS Code includes its Go grammar, and Zed
-injects the Go parser into the block.
+type, and references, rename and document highlight work on it. The `router`
+handle and its actions also complete and show hover documentation in setup
+bodies and inline handlers. Both editor extensions highlight the body as Go:
+VS Code includes its Go grammar, and Zed injects the Go parser into the block.
 
 `goicheck` evaluates setup blocks and type-checks inline event bodies, so
 `goicheck -layout` catches a block that does not parse, an inline handler that

@@ -22,7 +22,7 @@ source is [goi-gui/vscode-goi](https://github.com/goi-gui/vscode-goi).
 | `focusable` on any element, group focus with `parent.state.focus` | `goipls` |
 | Formatting, also on save | `goipls` |
 | Icon-name completion (Material Symbols) | `goipls` |
-| `app.` / `window.` / `store.App.` / `props.` completion | `goipls` |
+| `app.` / `window.` / `router.` / `store.App.` / `props.` completion | `goipls` |
 | Fragment auto-import | `goipls` completion + quick fix |
 | Wrap a component in a new component | `goipls` code action |
 | Window chrome docs (`disableResize`, `fullscreen`, limits) | `goipls` hover |

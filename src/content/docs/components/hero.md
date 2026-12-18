@@ -34,9 +34,11 @@ Hero {
 
 ## A page switch
 
-There are no routes in goi: a page switch is a conditional, a `visible` toggle or
-any other update that hides one Hero and shows another with the same tag in the
-next frame. That change starts the flight.
+With a [Router](/components/router/), the two pages are `Route` children and
+the flight follows the Router's page transition. Without one, a page switch is
+a conditional, a `visible` toggle or any other update that hides one Hero and
+shows another with the same tag in the next frame. Either way, the change starts
+the flight.
 
 ```goi
 store App {
@@ -126,6 +128,10 @@ node changes between frames, it starts one flight:
   flight ends, it paints in place.
 - The flight paints above the page, so it is not clipped by the page that
   contains the destination.
+- Between Router pages the flight travels with the page transition; during a
+  swipe it follows the drag and lands when the swipe commits, or returns to its
+  source when the swipe cancels. A flight is still kept when the destination's
+  ancestors start offscreen.
 
 The same tag must be unique among the Heroes visible in one frame, and each copy
 must be around the same thing. A `Hero` that is resized or moved while its node
