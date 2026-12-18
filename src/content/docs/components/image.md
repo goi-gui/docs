@@ -13,10 +13,9 @@ sRGB with `exposure` and `toneMap` (ACES by default); see
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/image-light.png" alt="Image in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/image-dark.png" alt="Image in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 334px">
+  <iframe src="/wasm/components/index.html?component=image" title="Image live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

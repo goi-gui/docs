@@ -7,10 +7,9 @@ rather than a trend.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/areachart-light.png" alt="AreaChart in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/areachart-dark.png" alt="AreaChart in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 288px">
+  <iframe src="/wasm/components/index.html?component=areachart" title="AreaChart live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

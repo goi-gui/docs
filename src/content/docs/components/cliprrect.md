@@ -6,10 +6,9 @@ Cuts its children to a rounded box.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/cliprrect-light.png" alt="ClipRRect in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/cliprrect-dark.png" alt="ClipRRect in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 144px">
+  <iframe src="/wasm/components/index.html?component=cliprrect" title="ClipRRect live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

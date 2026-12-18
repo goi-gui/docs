@@ -8,10 +8,9 @@ position beside the click every element already has.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/gesturedetector-light.png" alt="GestureDetector in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/gesturedetector-dark.png" alt="GestureDetector in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=gesturedetector" title="GestureDetector live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

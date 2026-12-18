@@ -10,10 +10,9 @@ the content underneath.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/drawerwrapper-light.png" alt="DrawerWrapper in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/drawerwrapper-dark.png" alt="DrawerWrapper in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 420px">
+  <iframe src="/wasm/components/index.html?component=drawerwrapper" title="DrawerWrapper live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

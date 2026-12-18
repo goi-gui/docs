@@ -8,10 +8,9 @@ layout it is written in.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/commandpalette-light.png" alt="CommandPalette in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/commandpalette-dark.png" alt="CommandPalette in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 408px">
+  <iframe src="/wasm/components/index.html?component=commandpalette" title="CommandPalette live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

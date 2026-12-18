@@ -7,10 +7,9 @@ diagrams that are easier to draw than to assemble from rectangles and paths.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/canvas-light.png" alt="Canvas in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/canvas-dark.png" alt="Canvas in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 228px">
+  <iframe src="/wasm/components/index.html?component=canvas" title="Canvas live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

@@ -9,10 +9,9 @@ or another `Flex` can accept the drop.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/draggable-light.png" alt="Draggable in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/draggable-dark.png" alt="Draggable in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=draggable" title="Draggable live example" loading="lazy"></iframe>
+</div>
 
 ## In a .goi file
 

@@ -6,10 +6,9 @@ One bar per value, grouped by series or stacked on top of each other.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/barchart-light.png" alt="BarChart in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/barchart-dark.png" alt="BarChart in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 288px">
+  <iframe src="/wasm/components/index.html?component=barchart" title="BarChart live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

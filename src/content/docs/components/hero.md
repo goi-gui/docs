@@ -9,10 +9,9 @@ disappearing.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/hero-light.gif" alt="The Hero flight in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/hero-dark.gif" alt="The Hero flight in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 148px">
+  <iframe src="/wasm/components/index.html?component=hero" title="Hero live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

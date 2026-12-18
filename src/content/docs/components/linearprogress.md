@@ -6,17 +6,9 @@ A horizontal progress bar.
 
 [All components](/components/)
 
-<p align="center">
-  <strong>normal</strong><br />
-  <img src="/img/components/linearprogress-normal-light.png" alt="LinearProgress normal in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/linearprogress-normal-dark.png" alt="LinearProgress normal in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>wavy</strong><br />
-  <img src="/img/components/linearprogress-wavy-light.gif" alt="LinearProgress wavy in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/linearprogress-wavy-dark.gif" alt="LinearProgress wavy in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=linearprogress" title="LinearProgress live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

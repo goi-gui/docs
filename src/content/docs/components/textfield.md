@@ -6,29 +6,9 @@ An editable single-line field with a label that floats out of the way.
 
 [All components](/components/)
 
-<p align="center">
-  <strong>filled</strong><br />
-  <img src="/img/components/textfield-filled-light.png" alt="TextField filled in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/textfield-filled-dark.png" alt="TextField filled in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>outlined</strong><br />
-  <img src="/img/components/textfield-outlined-light.png" alt="TextField outlined in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/textfield-outlined-dark.png" alt="TextField outlined in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>obscured</strong><br />
-  <img src="/img/components/textfield-password-light.png" alt="TextField with obscureText and a trailing slot in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/textfield-password-dark.png" alt="TextField with obscureText and a trailing slot in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>revealed</strong><br />
-  <img src="/img/components/textfield-revealed-light.png" alt="The same TextField with obscureText off in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/textfield-revealed-dark.png" alt="The same TextField with obscureText off in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 412px">
+  <iframe src="/wasm/components/index.html?component=textfield" title="TextField live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

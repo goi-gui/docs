@@ -7,10 +7,9 @@ optional icon-square slots.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/searchbar-light.png" alt="SearchBar in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/searchbar-dark.png" alt="SearchBar in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=searchbar" title="SearchBar live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

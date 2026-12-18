@@ -7,10 +7,9 @@ sits against a scale.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/scatterchart-light.png" alt="ScatterChart in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/scatterchart-dark.png" alt="ScatterChart in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 288px">
+  <iframe src="/wasm/components/index.html?component=scatterchart" title="ScatterChart live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

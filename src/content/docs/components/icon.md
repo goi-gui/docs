@@ -7,16 +7,9 @@ the design names.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/icon-light.png" alt="Icon in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/icon-dark.png" alt="Icon in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>filledIcon</strong><br />
-  <img src="/img/components/icon-filled-light.png" alt="Outlined and filled icons in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/icon-filled-dark.png" alt="Outlined and filled icons in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=icon" title="Icon live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

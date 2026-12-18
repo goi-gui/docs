@@ -9,10 +9,9 @@ insertion index: a linear list that needs one uses a `Flex` with `onMove` and
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/droptarget-light.png" alt="DropTarget in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/droptarget-dark.png" alt="DropTarget in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=droptarget" title="DropTarget live example" loading="lazy"></iframe>
+</div>
 
 ## In a .goi file
 

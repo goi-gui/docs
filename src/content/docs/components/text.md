@@ -6,10 +6,9 @@ One run of text at a Material 3 type-scale role.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/text-light.png" alt="Text in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/text-dark.png" alt="Text in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=text" title="Text live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

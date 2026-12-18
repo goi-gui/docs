@@ -6,17 +6,9 @@ A horizontal set of segments. Contiguous siblings form one group.
 
 [All components](/components/)
 
-<p align="center">
-  <strong>single</strong><br />
-  <img src="/img/components/segmentedbutton-single-light.png" alt="SegmentedButton single in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/segmentedbutton-single-dark.png" alt="SegmentedButton single in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>multi</strong><br />
-  <img src="/img/components/segmentedbutton-multi-light.png" alt="SegmentedButton multi in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/segmentedbutton-multi-dark.png" alt="SegmentedButton multi in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=segmentedbutton" title="SegmentedButton live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

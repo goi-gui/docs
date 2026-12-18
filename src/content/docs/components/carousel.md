@@ -7,10 +7,9 @@ card to the next.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/carousel-light.png" alt="Carousel in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/carousel-dark.png" alt="Carousel in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 248px">
+  <iframe src="/wasm/components/index.html?component=carousel" title="Carousel live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

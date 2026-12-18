@@ -6,10 +6,9 @@ A plain colored box. It has no component behaviour, so it is the cheapest backgr
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/rectangle-light.png" alt="Rectangle in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/rectangle-dark.png" alt="Rectangle in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 152px">
+  <iframe src="/wasm/components/index.html?component=rectangle" title="Rectangle live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

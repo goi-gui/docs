@@ -8,10 +8,9 @@ title bar's contents are its children. Use it together with
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/titlebar-light.png" alt="TitleBar in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/titlebar-dark.png" alt="TitleBar in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 96px">
+  <iframe src="/wasm/components/index.html?component=titlebar" title="TitleBar live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

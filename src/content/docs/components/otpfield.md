@@ -7,10 +7,9 @@ typed.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/otpfield-light.png" alt="OTPField in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/otpfield-dark.png" alt="OTPField in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=otpfield" title="OTPField live example" loading="lazy"></iframe>
+</div>
 
 ## In a .goi file
 

@@ -6,10 +6,9 @@ A surface anchored to the bottom edge.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/bottomsheet-light.png" alt="BottomSheet in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/bottomsheet-dark.png" alt="BottomSheet in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 208px">
+  <iframe src="/wasm/components/index.html?component=bottomsheet" title="BottomSheet live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

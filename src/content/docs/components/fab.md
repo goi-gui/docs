@@ -6,29 +6,9 @@ The floating action button: the primary action of a page.
 
 [All components](/components/)
 
-<p align="center">
-  <strong>primary</strong><br />
-  <img src="/img/components/fab-primary-light.png" alt="FAB primary in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/fab-primary-dark.png" alt="FAB primary in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>secondary</strong><br />
-  <img src="/img/components/fab-secondary-light.png" alt="FAB secondary in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/fab-secondary-dark.png" alt="FAB secondary in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>tertiary</strong><br />
-  <img src="/img/components/fab-tertiary-light.png" alt="FAB tertiary in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/fab-tertiary-dark.png" alt="FAB tertiary in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>extended</strong><br />
-  <img src="/img/components/fab-extended-light.png" alt="FAB extended in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/fab-extended-dark.png" alt="FAB extended in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=fab" title="FAB live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

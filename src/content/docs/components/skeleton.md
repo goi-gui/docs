@@ -10,10 +10,9 @@ breathes the whole block.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/skeleton-light.gif" alt="Skeleton in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/skeleton-dark.gif" alt="Skeleton in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 240px">
+  <iframe src="/wasm/components/index.html?component=skeleton" title="Skeleton live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

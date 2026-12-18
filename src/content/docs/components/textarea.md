@@ -6,17 +6,9 @@ A multiline text field.
 
 [All components](/components/)
 
-<p align="center">
-  <strong>filled</strong><br />
-  <img src="/img/components/textarea-filled-light.png" alt="TextArea filled in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/textarea-filled-dark.png" alt="TextArea filled in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>outlined</strong><br />
-  <img src="/img/components/textarea-outlined-light.png" alt="TextArea outlined in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/textarea-outlined-dark.png" alt="TextArea outlined in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 328px">
+  <iframe src="/wasm/components/index.html?component=textarea" title="TextArea live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

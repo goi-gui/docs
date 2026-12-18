@@ -7,10 +7,9 @@ darkens the bottom for a label and takes a press with a ripple.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/carouselitem-light.png" alt="CarouselItem in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/carouselitem-dark.png" alt="CarouselItem in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 248px">
+  <iframe src="/wasm/components/index.html?component=carouselitem" title="CarouselItem live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

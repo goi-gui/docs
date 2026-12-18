@@ -6,10 +6,9 @@ A popup list of `MenuItem`s.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/menu-light.png" alt="Menu in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/menu-dark.png" alt="Menu in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 192px">
+  <iframe src="/wasm/components/index.html?component=menu" title="Menu live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

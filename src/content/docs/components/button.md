@@ -9,35 +9,9 @@ needs more than a label.
 
 [All components](/components/)
 
-<p align="center">
-  <strong>filled</strong><br />
-  <img src="/img/components/button-filled-light.png" alt="Button filled in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/button-filled-dark.png" alt="Button filled in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>tonal</strong><br />
-  <img src="/img/components/button-tonal-light.png" alt="Button tonal in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/button-tonal-dark.png" alt="Button tonal in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>elevated</strong><br />
-  <img src="/img/components/button-elevated-light.png" alt="Button elevated in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/button-elevated-dark.png" alt="Button elevated in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>outlined</strong><br />
-  <img src="/img/components/button-outlined-light.png" alt="Button outlined in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/button-outlined-dark.png" alt="Button outlined in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>text</strong><br />
-  <img src="/img/components/button-text-light.png" alt="Button text in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/button-text-dark.png" alt="Button text in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 152px">
+  <iframe src="/wasm/components/index.html?component=button" title="Button live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

@@ -6,10 +6,9 @@ A binary choice with an optional label.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/checkbox-light.png" alt="Checkbox in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/checkbox-dark.png" alt="Checkbox in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=checkbox" title="Checkbox live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

@@ -7,10 +7,9 @@ morphs into a rounded square, squeezes into a pill, and comes back.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/loadingindicator-light.gif" alt="LoadingIndicator in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/loadingindicator-dark.gif" alt="LoadingIndicator in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 144px">
+  <iframe src="/wasm/components/index.html?component=loadingindicator" title="LoadingIndicator live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

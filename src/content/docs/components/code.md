@@ -6,17 +6,9 @@ A syntax-highlighted code block.
 
 [All components](/components/)
 
-<p align="center">
-  <strong>outlined</strong><br />
-  <img src="/img/components/code-outlined-light.png" alt="Code outlined in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/code-outlined-dark.png" alt="Code outlined in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>filled</strong><br />
-  <img src="/img/components/code-filled-light.png" alt="Code filled in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/code-filled-dark.png" alt="Code filled in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=code" title="Code live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

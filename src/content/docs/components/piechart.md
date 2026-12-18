@@ -6,10 +6,9 @@ One wedge per value of the first series, with an optional hole for a donut.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/piechart-light.png" alt="PieChart in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/piechart-dark.png" alt="PieChart in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 288px">
+  <iframe src="/wasm/components/index.html?component=piechart" title="PieChart live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

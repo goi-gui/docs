@@ -6,10 +6,9 @@ One destination in a navigation bar, rail or drawer.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/navigationitem-light.png" alt="NavigationItem in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/navigationitem-dark.png" alt="NavigationItem in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 240px">
+  <iframe src="/wasm/components/index.html?component=navigationitem" title="NavigationItem live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

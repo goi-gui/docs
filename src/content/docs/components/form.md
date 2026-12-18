@@ -8,10 +8,9 @@ and submits on Enter from any field inside it.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/form-light.png" alt="Form in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/form-dark.png" alt="Form in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 276px">
+  <iframe src="/wasm/components/index.html?component=form" title="Form live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

@@ -9,10 +9,9 @@ hangs 8dp below them and lines up with `align`. The panel is closed until
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/popover-light.png" alt="Popover in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/popover-dark.png" alt="Popover in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 240px">
+  <iframe src="/wasm/components/index.html?component=popover" title="Popover live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

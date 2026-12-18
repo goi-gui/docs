@@ -7,10 +7,9 @@ tags and similar short codes.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/barcode-light.png" alt="Barcode in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/barcode-dark.png" alt="Barcode in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=barcode" title="Barcode live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

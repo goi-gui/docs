@@ -6,17 +6,9 @@ The bottom navigation bar for the compact window class.
 
 [All components](/components/)
 
-<p align="center">
-  <strong>compact</strong><br />
-  <img src="/img/components/navigationbar-light.png" alt="NavigationBar compact in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/navigationbar-dark.png" alt="NavigationBar compact in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>medium</strong><br />
-  <img src="/img/components/navigationbar-medium-light.png" alt="NavigationBar medium in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/navigationbar-medium-dark.png" alt="NavigationBar medium in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=navigationbar" title="NavigationBar live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

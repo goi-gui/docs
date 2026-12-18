@@ -8,10 +8,9 @@ slides it off, hides the wrapper and fires `onDismiss` with the direction.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/dismissible-light.png" alt="Dismissible in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/dismissible-dark.png" alt="Dismissible in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=dismissible" title="Dismissible live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

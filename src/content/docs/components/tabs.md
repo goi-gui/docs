@@ -6,17 +6,9 @@ A tab bar that groups `Tab` children.
 
 [All components](/components/)
 
-<p align="center">
-  <strong>secondary</strong><br />
-  <img src="/img/components/tabs-light.png" alt="Secondary tabs in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/tabs-dark.png" alt="Secondary tabs in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>primary</strong><br />
-  <img src="/img/components/tabs-primary-light.png" alt="Primary tabs in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/tabs-primary-dark.png" alt="Primary tabs in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 160px">
+  <iframe src="/wasm/components/index.html?component=tabs" title="Tabs live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

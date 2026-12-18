@@ -13,10 +13,9 @@ A window has **one Router**. It needs no `id`: Go finds it with
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/router-light.png" alt="Router in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/router-dark.png" alt="Router in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 320px">
+  <iframe src="/wasm/components/index.html?component=router" title="Router live example" loading="lazy"></iframe>
+</div>
 
 ## In a .goi file
 

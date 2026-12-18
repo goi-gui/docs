@@ -7,10 +7,9 @@ disk usage, a score out of 100.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/gaugechart-light.png" alt="GaugeChart in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/gaugechart-dark.png" alt="GaugeChart in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 308px">
+  <iframe src="/wasm/components/index.html?component=gaugechart" title="GaugeChart live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

@@ -6,10 +6,9 @@ A single on/off control with an optional label and optional glyph in the thumb.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/switch-light.gif" alt="Switch in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/switch-dark.gif" alt="Switch in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=switch" title="Switch live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

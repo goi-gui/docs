@@ -6,10 +6,9 @@ A short, transient message at the bottom of the screen.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/snackbar-light.png" alt="Snackbar in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/snackbar-dark.png" alt="Snackbar in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=snackbar" title="Snackbar live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

@@ -8,10 +8,9 @@ children below it.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/treeitem-light.png" alt="TreeItem in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/treeitem-dark.png" alt="TreeItem in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=treeitem" title="TreeItem live example" loading="lazy"></iframe>
+</div>
 
 ## In a .goi file
 

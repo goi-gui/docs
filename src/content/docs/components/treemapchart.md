@@ -7,10 +7,9 @@ squarified layout so tiles stay readable instead of becoming thin strips.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/treemapchart-light.png" alt="TreemapChart in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/treemapchart-dark.png" alt="TreemapChart in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 308px">
+  <iframe src="/wasm/components/index.html?component=treemapchart" title="TreemapChart live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

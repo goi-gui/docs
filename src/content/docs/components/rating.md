@@ -6,10 +6,9 @@ A row of stars for a small score: a product rating, a review, a difficulty.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/rating-light.png" alt="Rating in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/rating-dark.png" alt="Rating in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 140px">
+  <iframe src="/wasm/components/index.html?component=rating" title="Rating live example" loading="lazy"></iframe>
+</div>
 
 ## In a .goi file
 

@@ -8,17 +8,9 @@ any other picture.
 
 [All components](/components/)
 
-<p align="center">
-  <strong>normal</strong><br />
-  <img src="/img/components/video-normal-light.png" alt="Video normal in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/video-normal-dark.png" alt="Video normal in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>wavy</strong><br />
-  <img src="/img/components/video-wavy-light.png" alt="Video wavy in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/video-wavy-dark.png" alt="Video wavy in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 368px">
+  <iframe src="/wasm/components/index.html?component=video" title="Video live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

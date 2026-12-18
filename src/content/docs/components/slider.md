@@ -9,41 +9,9 @@ each end.
 
 [All components](/components/)
 
-<p align="center">
-  <strong>standard</strong><br />
-  <img src="/img/components/slider-standard-light.png" alt="Slider standard in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/slider-standard-dark.png" alt="Slider standard in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>centered</strong><br />
-  <img src="/img/components/slider-centered-light.png" alt="Slider centered in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/slider-centered-dark.png" alt="Slider centered in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>range</strong><br />
-  <img src="/img/components/slider-range-light.png" alt="Slider range in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/slider-range-dark.png" alt="Slider range in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>end icons</strong><br />
-  <img src="/img/components/slider-icons-light.gif" alt="Range slider with an icon at each end in light mode" style="max-width:80%; height:auto; margin:0 1%;" />
-  <img src="/img/components/slider-icons-dark.gif" alt="Range slider with an icon at each end in dark mode" style="max-width:80%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>vertical</strong><br />
-  <img src="/img/components/slider-vertical-light.png" alt="Vertical slider with an icon at each end in light mode" style="max-width:20%; height:auto; margin:0 1%;" />
-  <img src="/img/components/slider-vertical-dark.png" alt="Vertical slider with an icon at each end in dark mode" style="max-width:20%; height:auto; margin:0 1%;" />
-</p>
-
-<p align="center">
-  <strong>showTooltip</strong><br />
-  <img src="/img/components/slider-tooltip-light.png" alt="Slider value tooltip in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/slider-tooltip-dark.png" alt="Slider value tooltip in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 368px">
+  <iframe src="/wasm/components/index.html?component=slider" title="Slider live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

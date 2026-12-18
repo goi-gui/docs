@@ -10,10 +10,9 @@ component.
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/markdown-light.png" alt="Markdown in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/markdown-dark.png" alt="Markdown in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 220px">
+  <iframe src="/wasm/components/index.html?component=markdown" title="Markdown live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

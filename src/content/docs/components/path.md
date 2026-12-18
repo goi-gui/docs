@@ -6,10 +6,9 @@ An open polyline on a [Map](/components/map/), one stroke through its coordinate
 
 [All components](/components/)
 
-<p align="center">
-  <img src="/img/components/path-light.png" alt="Path in light mode" style="max-width:45%; height:auto; margin:0 1%;" />
-  <img src="/img/components/path-dark.png" alt="Path in dark mode" style="max-width:45%; height:auto; margin:0 1%;" />
-</p>
+<div class="goi-demo" style="height: 408px">
+  <iframe src="/wasm/components/index.html?component=path" title="Path live example" loading="lazy"></iframe>
+</div>
 
 ## In a `.goi` file
 

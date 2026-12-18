@@ -17,3 +17,8 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Generated component demos (npm run demos)
+/demo/dist
+/demo/assets/ui/demos
+/demo/cmd/slugs.go
