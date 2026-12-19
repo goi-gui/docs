@@ -126,7 +126,7 @@ when it scrolls away.
 
 ## Methods
 
-Both the design and Go drive the player through the same six operations.
+Both the design and Go drive the player through the same operations.
 
 | Method | Does |
 |---|---|
@@ -382,6 +382,10 @@ state the design had set on the window. From Go:
   a 480dp box does not decode 8 megapixels a frame.
 - A pause stops the decoding and leaves the event loop free to sleep: an idle
   player costs nothing.
+- A network source is probed with a short analyze window and stops decoding
+  once the stream banner is read, so opening a feed is faster.
+- Stopping or closing a player closes its ffmpeg decoder at once, so a channel
+  switch does not wait for a blocked network read to time out.
 - Sound is pushed to the device a `buffer` ahead of playback, not decoded into
   memory up front, so a two hour file uses the same memory as a ten second one.
 
@@ -414,8 +418,8 @@ settings page or a fallback message reads.
 
 ## Limits
 
-- No hardware decoding: ffmpeg decodes in software. That is fine at the size a
-  window draws, and it keeps the build free of per-platform video APIs.
+- Playback rate is not exposed yet.
 - A seek restarts the decoder at the new offset, so it takes as long as the
   first frame does.
-- Subtitles, multiple audio tracks and playback rate are not exposed yet.
+- A `referer` is sent only for `http`/`https` sources; a CDN that rejects
+  requests without the right Referer shows the HTTP status under `LoadErr`.

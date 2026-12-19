@@ -316,7 +316,7 @@ quality:
 | --- | --- | --- |
 | `app.MSAA(n)` | 1 | multisample count; 1 is off. Shapes and text already fade their own edges in the shader; raise it to 2 or 4 for extra edge refinement, which costs ~17 MB at 1080p and ~66 MB at 4K per step |
 | `app.ImageCache(bytes)` | 64 MB | decoded image LRU. A picture over 2048 px on its longest side is scaled down at load, and the oldest is reloaded from disk when the budget runs out |
-| `app.VideoBuffer(bytes)` | 16 MB (32 live) | buffered video frames per player; a 1080p frame is ~8 MB, so this is what a design's `buffer` seconds cost |
+| `app.VideoBuffer(bytes)` | 16 MB (256 MB live) | buffered video frames per player; a 1080p file frame is ~8 MB and a 720p live frame ~3.7 MB, so this is what a design's `buffer` seconds cost |
 
 The image and glyph atlases start small and grow on demand (512² and 1024²),
 so an app that never draws a picture does not pay for a 2048² texture. The

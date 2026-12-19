@@ -29,8 +29,7 @@ RichTextEditor {
 
 | Property | Type | Notes |
 |---|---|---|
-| `text` | string | the plain text, including `
-` line breaks |
+| `text` | string | the plain text, including `\n` line breaks |
 | `placeholder` | string | hint shown while the text is empty |
 | `disabled` | bool | dims the editor and blocks input |
 | `readOnly` | bool | allows selection and copy but blocks edits |

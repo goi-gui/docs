@@ -109,7 +109,7 @@ away.
 | `variant` | enum | `normal` (a plain track and loading ring, the default) or `wavy` (both as a moving ribbon) |
 | `color` | color | the scrubber's played part and handle, and the loading ring; unset keeps the scheme's primary, or white over a video |
 | `surfaceColor` | color | the bar's background, alpha included; on a video it also paints the loading area; unset keeps the translucent theme colour |
-| `subtitles` | string | an SRT or WebVTT file, or a `goi://` path to one; empty draws none |
+| `subtitles` | string | an SRT file; local path, `goi://` asset, or URL; empty draws none |
 | `subtitleFontSize` | number | caption size in dp; 0 follows the player's own |
 | `subtitleColor` | color | caption colour; 0 keeps white |
 | `subtitleFontWeight` | number | caption weight, 100–900; 0 keeps 400 |
@@ -120,7 +120,7 @@ Every element also accepts the [common properties](/guide/common-properties/).
 
 ## Methods
 
-Both the design and Go drive the player through the same six operations.
+Both the design and Go drive the player through the same operations.
 
 | Method | Does |
 |---|---|
@@ -206,6 +206,8 @@ uses the same memory as a ten second one and a slow disk still plays smoothly.
   loop, so a slow decode cannot stall the window.
 - A pause stops the decoding and leaves the event loop free to sleep: an idle
   player costs nothing.
+- Stopping or closing a player closes its ffmpeg decoder at once, so a blocked
+  network read cannot hold up the next player.
 - Sound is pushed to the device about 200ms ahead of playback, not decoded into
   memory up front, so a two hour file uses the same memory as a ten second one.
 
@@ -239,7 +241,7 @@ settings page or a fallback message reads.
 ## Limits
 
 - A seek restarts the decoder at the new offset, which costs a moment.
-- Multiple audio tracks and playback rate are not exposed yet.
+- Playback rate is not exposed yet.
 - One track at a time: a second player pauses nothing, but both share the
   output device, so two at once means both are heard.
 - A `referer` is sent only for `http`/`https` sources; a CDN that rejects
