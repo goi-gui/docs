@@ -521,7 +521,7 @@ See [Scale](/guide/scale/) for the worked example and the Go setter.
 | `Text` | no | `text`, `fontSize`, `weight`, `fontWeight`, `fontStyle`, `decoration`, `decorationStyle`, `decorationThickness`, `decorationColor`, `color`, `align`, `wrap`, `truncate`, `maxLines`, `role`, `selectable`, `link` |
 | `RichText` | yes (`Text` runs) | `text`, `role`, `fontSize`, `color`, `align`, `wrap`; each `Text` child is one styled run, see [RichText](/components/richtext/) |
 | `Markdown` | no (built from the source) | `text`; the document becomes ordinary elements, see [Markdown](/components/markdown/) |
-| `ChartSeries` | no | inside a chart: `label`, `values` (comma-separated numbers), `color`, `colors`; the series becomes the chart's data and leaves the tree, see [LineChart](/components/linechart/#the-data) |
+| `ChartSeries` | no | inside a chart: `label`, `values` (a list of numbers), `color`, `colors`; the series becomes the chart's data and leaves the tree, see [LineChart](/components/linechart/#the-data) |
 | `SankeyLink` | no | inside a `SankeyChart`: `from`, `to`, `value`; the link becomes the chart's data and leaves the tree, see [SankeyChart](/components/sankeychart/) |
 
 The other elements — the Material 3 components, the content elements, the
@@ -672,10 +672,10 @@ Select events from a navigation container report the index among its
 destinations, so a header, spacer or action inside the same rail does not shift
 the page list.
 
-Containers that lay children out (`ButtonGroup`, `Toolbar`, `Carousel`, `Tabs`,
-`NavigationBar`, `NavigationRail`, `NavigationDrawer`, `List`, `Menu`, `Card`,
-`Dialog`, `BottomSheet`, `SideSheet`, `DatePicker`, `TimePicker`, `FABMenu`,
-`Tooltip`) also accept
+Containers that lay children out (`ButtonGroup`, `Toolbar`, `Carousel`, `FABMenu`,
+`Tabs`, `NavigationBar`, `NavigationRail`, `NavigationDrawer`, `Breadcrumb`,
+`List`, `Menu`, `Menubar`, `Card`, `Dialog`, `BottomSheet`, `SideSheet`,
+`DatePicker`, `TimePicker`, `Tooltip`, `Popover`) also accept
 `spacing`, `gap`, `crossAxisAlign` and `mainAxisAlign`. `gap` is the same cell
 as `spacing`, under the name a layout reader expects.
 
@@ -685,21 +685,23 @@ and `top` reserve `-1` for "auto", so a slide off screen animates the translate
 instead.
 
 Common to every element: `id`, `width`, `height`, `size`, `minWidth`, `maxWidth`,
-`minHeight`, `maxHeight`, `margin`, `marginX`, `marginY`, `padding`, `paddingX`,
-`paddingY`, `background`, `borderColor`, `borderThickness`, `borderType`,
-`borderXThickness`, `borderYThickness`, `borderTopThickness`,
-`borderRightThickness`, `borderBottomThickness`, `borderLeftThickness`,
-`borderXColor`, `borderYColor`, `borderTopColor`, `borderRightColor`,
-`borderBottomColor`, `borderLeftColor`,
+`minHeight`, `maxHeight`, `margin`, `marginX`, `marginY`, `marginTop`,
+`marginRight`, `marginBottom`, `marginLeft`, `padding`, `paddingX`, `paddingY`,
+`paddingTop`, `paddingRight`, `paddingBottom`, `paddingLeft`, `background`,
+`borderColor`, `borderThickness`, `borderType`, `borderXThickness`,
+`borderYThickness`, `borderTopThickness`, `borderRightThickness`,
+`borderBottomThickness`, `borderLeftThickness`, `borderXColor`, `borderYColor`,
+`borderTopColor`, `borderRightColor`, `borderBottomColor`, `borderLeftColor`,
 `radius`, `radiusTop`, `radiusRight`, `radiusBottom`, `radiusLeft`,
 `radiusTopLeft`, `radiusTopRight`, `radiusBottomRight`, `radiusBottomLeft`,
-`ripple`,
-`fontFamily`, `shadow`, `visible`, `flex`, `alignSelf`, `scroll`, `virtual`,
-`in`, `out`, `flip`, `key`,
-`opacity`, `backdropBlur`, `zIndex`, `cursor`, `rotate`, `scale`, `hideScrollbar`,
-`autoHideScrollbar`, `scrollbarWidth`, `scrollbarColor`, `scrollShadow`,
-`scrollShadowColor`, `scrollSnapType`, `scrollSnapStop`, `scrollSnapAlign`,
-`scrollPadding`, `virtual`. `ripple` is the press feedback: unwritten follows the
+`fontFamily`, `shadow`, `transition`, `key`, `in`, `out`, `flip`, `visible`,
+`ripple`, `focusable`, `semanticsLabel`, `semanticsHint`, `semanticsValue`,
+`semanticsRole`, `semanticsHidden`, `flex`, `alignSelf`, `colSpan`, `rowSpan`,
+`scroll`, `virtual`, `autoScroll`, `hideScrollbar`, `autoHideScrollbar`,
+`scrollbarWidth`, `scrollbarColor`, `scrollShadow`, `scrollShadowColor`,
+`scrollSnapType`, `scrollSnapStop`, `scrollSnapAlign`, `scrollPadding`,
+`opacity`, `backdropBlur`, `zIndex`, `cursor`, `pointerEvents`, `rotate`, `scale`.
+`ripple` is the press feedback: unwritten follows the
 component's own default, `true` gives a plain element one, `false` takes it away
 from a component that has it. `marginTop`,
 `marginRight`, `marginBottom`, `marginLeft` and `paddingTop`, `paddingRight`,

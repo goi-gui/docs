@@ -44,7 +44,7 @@ NumberField {
 | `placeholder` | string | the hint shown while the value is empty |
 | `supporting` | string | the helper line under the field; it also carries the error message |
 | `error` | bool | paints the field in its error state |
-| `variant` | string | `filled` (default) or `outlined` |
+| `variant` | enum | `filled` (default) or `outlined` |
 | `disabled` | bool | mutes the field and blocks input |
 | `readOnly` | bool | shows the value and refuses changes |
 | `autoFocus` | bool | focuses the field when it first appears |

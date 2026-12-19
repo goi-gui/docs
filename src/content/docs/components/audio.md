@@ -112,7 +112,7 @@ away.
 | `subtitles` | string | an SRT file; local path, `goi://` asset, or URL; empty draws none |
 | `subtitleFontSize` | number | caption size in dp; 0 follows the player's own |
 | `subtitleColor` | color | caption colour; 0 keeps white |
-| `subtitleFontWeight` | number | caption weight, 100–900; 0 keeps 400 |
+| `subtitleFontWeight` | number | caption weight: a number, or `normal`, `bold`, `bolder`, `lighter`; 0 keeps 400 |
 | `subtitleShadow` | shadow | a shadow behind the caption glyphs, for busy video |
 | `subtitleBackground` | color | a plate behind each caption line; 0 draws none |
 
