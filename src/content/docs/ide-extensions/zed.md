@@ -4,7 +4,7 @@ title: "Zed"
 
 [goi-gui/zed-goi](https://github.com/goi-gui/zed-goi) adds `.goi` support to
 [Zed](https://zed.dev): syntax highlighting, bracket matching, indentation, an
-outline, a file icon and the `goipls` language server. VS Code and VSCodium use
+outline and the `goipls` language server. VS Code and VSCodium use
 the [VS Code extension](/ide-extensions/vscode/) with the same server.
 
 ## What it gives you
@@ -24,7 +24,6 @@ the [VS Code extension](/ide-extensions/vscode/) with the same server.
 | `app.` / `window.` / `router.` completion, with hover docs for Router actions | `goipls` |
 | Auto-import a sibling fragment | `goipls` completion + quick fix |
 | Wrap a component in a new component | `goipls` code action |
-| `.goi` file icon | `icons/` + `icon_themes/goi.json` |
 
 The editor treats element names as types, property names as fields, and value
 identifiers as constants when they are enum words or colour roles. A bare name
@@ -152,17 +151,6 @@ WASI_SDK_PATH=/path/to/wasi-sdk ZED_EXTENSIONS=~/.local/share/zed/extensions ./i
 
 Re-run the script after editing `languages/goi/*.scm`, `grammar.js` or
 `src/lib.rs`.
-
-## File icon
-
-Zed draws file icons from icon themes. The extension ships a one-icon theme that
-inherits every other icon from Zed's default. Select it once in `settings.json`:
-
-```json
-{
-  "icon_theme": "Goi"
-}
-```
 
 ## Editor-agnostic
 
