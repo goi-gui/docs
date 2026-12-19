@@ -157,13 +157,15 @@ and be driven from `.goi` (`clip.play()`) or Go (`app.PlayMedia(clip)`).
 
 ## Charts
 
-Every chart takes `ChartSeries` children, so a design holds its own data:
+Charts take `ChartSeries` children, so a design holds its own data:
 `categories: ["Jan", "Feb"]` names the points and one child per line carries
-`label`, `values` and `color`. See [LineChart's data](/components/linechart/#the-data).
+`label`, `values` and `color`. `SankeyChart` instead takes `SankeyLink`
+children. See [LineChart's data](/components/linechart/#the-data).
 
-Every chart draws its chrome from `grid`, `axis`, `legend` and `values`, and is
-interactive: hovering shows a tooltip, clicking fires `onSelect` with the point
-index. An app whose numbers move replaces the design's data with `SetData`.
+Charts draw the chrome their kind supports — `grid`, `axis`, `legend` and
+`values` — and are interactive: hovering shows a tooltip, clicking fires
+`onSelect` with the point index. An app whose numbers move replaces the design's
+data with `SetData`.
 
 A legend is a switch as well as a key: clicking an entry hides that series (or
 that slice, on a pie) and clicking it again brings it back. A hidden entry stays

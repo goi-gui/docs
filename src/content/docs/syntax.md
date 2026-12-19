@@ -497,7 +497,17 @@ See [Scale](/guide/scale/) for the worked example and the Go setter.
 | `Wrap` | yes | `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign` |
 | `Grid` | yes | `columns`, `variant` (`normal`, `masonry`), `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign` |
 | `AspectRatio` | yes | `aspectRatio` (width / height); the parent gives the width and the height follows, or the height in a row and the width follows |
+| `Form` | yes | `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign`, `onSubmitForm`; lays children out like a `Column`, see [Form](/components/form/) |
+| `Dismissible` | yes | `direction` (`horizontal`, `vertical`, `left`, `right`, `up`, `down`), `disabled`, `crossAxisAlign`, `mainAxisAlign`, `onDismiss`; see [Dismissible](/components/dismissible/) |
+| `RefreshIndicator` | yes | `refreshing`, `disabled`, `crossAxisAlign`, `mainAxisAlign`, `onRefresh`; see [RefreshIndicator](/components/refreshindicator/) |
+| `SplitView` | yes | `orientation` (`horizontal`, `vertical`), `ratio`, `divider`, `min`; see [SplitView](/components/splitview/) |
+| `TreeView` | yes | `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign`; see [TreeView](/components/treeview/) |
+| `ContextMenu` | yes | `open`, `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign`, `$menu` slot; see [ContextMenu](/components/contextmenu/) |
 | `Rectangle` | no | — |
+| `Canvas` | no | —; painted from Go, see [Canvas](/components/canvas/) |
+| `Shader` | no | `hdr`, `exposure`, `toneMap` (`aces`, `reinhard`, `filmic`, `linear`); see [Shader](/components/shader/) |
+| `CameraView` | no | `facing` (`any`, `front`, `back`), `mirror`, `fit` (`cover`, `contain`, `fill`), `active`, `resolution`, `fps`, `zoom`; see [CameraView](/components/camera-view/) |
+| `Model3D` | no | `src`, `autoRotate`, `wireframe`, `cameraYaw`, `cameraPitch`, `cameraDistance`, `lightAzimuth`, `lightElevation`, `ambient`, `lightColor`; see [Model3D](/components/model3d/) |
 | `Image` | no | `src` (`goi://` container, a machine path, or an `http(s)` URL), `fit` (`cover`, `contain`, `fill`), `crossfadeSrc`, `paused`, `loop`, `lazy`, `exposure`, `toneMap` (`aces`, `reinhard`, `filmic`, `linear`); see [Image](/components/image/) |
 | `SVG` | no | `src` (same three forms), `fit` (`contain`, `cover`, `fill`), `color` (replaces the document's `currentColor`), `crossfadeSrc`, `paused`, `loop`, `lazy`; see [SVG](/components/svg/) |
 | `Code` | no | `text`, `language`, `showCopy`, `variant`, `editable`, `lineNumbers`, `highlightCurrentLine`, `tabSize`, `insertSpaces`, `wordWrap`, `fontSize`; see [Code](/components/code/) |
@@ -512,10 +522,11 @@ See [Scale](/guide/scale/) for the worked example and the Go setter.
 | `RichText` | yes (`Text` runs) | `text`, `role`, `fontSize`, `color`, `align`, `wrap`; each `Text` child is one styled run, see [RichText](/components/richtext/) |
 | `Markdown` | no (built from the source) | `text`; the document becomes ordinary elements, see [Markdown](/components/markdown/) |
 | `ChartSeries` | no | inside a chart: `label`, `values` (comma-separated numbers), `color`, `colors`; the series becomes the chart's data and leaves the tree, see [LineChart](/components/linechart/#the-data) |
+| `SankeyLink` | no | inside a `SankeyChart`: `from`, `to`, `value`; the link becomes the chart's data and leaves the tree, see [SankeyChart](/components/sankeychart/) |
 
-The Material 3 components, the audio and video players, and the seven chart
-elements are not repeated here; each has its own page under
-[Components](/components/) with the properties it adds.
+The other elements — the Material 3 components, the content elements, the
+audio and video players, and the chart elements — are not repeated here; each
+has its own page under [Components](/components/) with the properties it adds.
 
 Every element takes the common set, which includes `shadow`: on `Text` it
 shadows the glyphs (CSS `text-shadow`), everywhere else the box (CSS
@@ -600,21 +611,30 @@ children still count toward a Stack's auto size (their anchored extent), so a
 Stack inside a Column does not collapse; give the Stack a size when `right` or
 `bottom` should anchor against a larger area. `Positioned` does not clip.
 
-Everything else is a Material 3 component. They are ordinary elements, not a
-separate package. Containers take children; the rest are leaves:
+Everything else is a Material 3 component or content element. They are ordinary
+elements, not a separate package. Containers take children; the rest are
+leaves:
 
+`Icon`, `Divider`, `Code`, `Terminal`, `WebView`, `Markdown`, `QRCode`,
+`Barcode`, `Mermaid`, `Map` with its `Geom`, `Point` and `Path` overlays,
 `Button`, `IconButton`, `FAB`, `FABMenu`, `ButtonGroup`, `SplitButton`,
-`SegmentedButton`, `Chip`, `Badge`, `Checkbox`, `RadioButton`, `Switch`,
-`Slider`, `TextField`, `SearchBar`, `Tooltip`, `Card`, `Dialog`, `BottomSheet`,
-`SideSheet`, `Popover`, `Divider`, `List`, `ListItem`, `Menu`, `MenuItem`,
-`Snackbar`, `TopAppBar`, `NavigationBar`, `NavigationRail`, `NavigationDrawer`,
-`NavigationItem`, `Tabs`, `Tab`, `LinearProgress`, `CircularProgress`,
-`LoadingIndicator`, `Skeleton`, `DatePicker`, `TimePicker`, `ColorPicker`,
-`Carousel`, `Toolbar`, `TextArea`, `Code`, `Markdown`, `Audio`, `Video`, `Map`
-with its `Geom`, `Point` and `Path` overlays, `Table` with its `TableColumn`,
-`TableRow` and `TableCell` children, and the seven charts (`LineChart`,
-`AreaChart`, `BarChart`, `PieChart`, `ScatterChart`, `RadarChart`,
-`GaugeChart`), whose `ChartSeries` children carry their store.App.
+`SegmentedButton`, `Chip`, `Toolbar`, `Checkbox`, `RadioButton`, `Switch`,
+`Slider`, `Rating`, `TextField`, `NumberField`, `OTPField`, `SearchBar`,
+`TextArea`, `RichTextEditor`, `Select`, `TransferList`, `Card`, `Accordion`,
+`Dialog`, `BottomSheet`, `SideSheet`, `List`, `ListItem`, `TreeItem`, `Menu`,
+`MenuItem`, `Menubar`, `MenuButton`, `Popover`, `CommandPalette`, `Snackbar`,
+`Banner`, `Tooltip`, `Table` with its `TableColumn`, `TableRow` and `TableCell`
+children, `TreeTable`, `Carousel` with `CarouselItem`, `TopAppBar`,
+`NavigationBar`, `NavigationRail`, `NavigationDrawer`, `NavigationItem`,
+`Breadcrumb`, `Pagination`, `Stepper` with `Step`, `Timeline` with
+`TimelineItem`, `Tabs` with `Tab`, `Badge`, `LinearProgress`,
+`CircularProgress`, `LoadingIndicator`, `Skeleton`, `DatePicker`,
+`DateRangePicker`, `TimePicker`, `ColorPicker`, `Audio`, `Video`, and the
+twelve charts (`LineChart`, `AreaChart`, `BarChart`, `PieChart`,
+`ScatterChart`, `RadarChart`, `GaugeChart`, `CandlestickChart`,
+`HeatmapChart`, `FunnelChart`, `TreemapChart`, `SankeyChart`), whose
+`ChartSeries` children carry their store data (and `SankeyChart` takes
+`SankeyLink` children).
 
 They share one vocabulary: `label`, `supporting`, `text`, `placeholder`,
 `leadingIcon`, `trailingIcon` (icon names are Material Symbols ligatures such as
