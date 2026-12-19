@@ -99,6 +99,7 @@ when it scrolls away.
 | Property | Type | Notes |
 |---|---|---|
 | `src` | string | container path, machine path, or a URL ffmpeg opens (HLS, RTMP, RTSP, SRT, UDP) |
+| `referer` | string | HTTP Referer header for streams whose CDN requires one; empty by default |
 | `fit` | enum | `contain` (default), `cover`, `fill`; how the frame fills the box |
 | `controls` | bool | draw the built-in bar; `true` by default |
 | `lazy` | bool | defer probing and opening the source until the box is on screen; `false` by default |
@@ -178,11 +179,12 @@ does not show as a stutter, and it never decodes the whole file:
 - `buffer` is how many seconds of video to keep ready: 1.5 by default, clamped to
   10. Frames are queued, so the decoder blocks when the queue is full and the
   memory stays flat.
-- The queue is also capped by bytes: 16 MiB for a file and 32 MiB for a live
-  feed, so a 4K file at a large `buffer` still cannot fill RAM. A 1080p frame is
-  about 8 MB, which is a few frames of lookahead. `App.VideoBuffer(bytes)`
-  changes the budget before a player opens; a player that already opened keeps
-  the one it started with.
+- The queue is also capped by bytes: 16 MiB for a file and 256 MiB for a live
+  feed, so a 4K file at a large `buffer` still cannot fill RAM. A 720p live
+  frame is about 3.7 MB, so the live budget holds nearly three seconds at 720p
+  and the full four seconds at lower resolutions — enough to ride out opening
+  the next HLS segment. `App.VideoBuffer(bytes)` changes the budget before a
+  player opens; a player that already opened keeps the one it started with.
 - Sound is held in the output device, about as far ahead as `buffer` asks (never
   more than 2 MiB), not in a Go slice.
 - The unplayed part of the buffer shows on the scrubber as a lighter track behind
@@ -335,21 +337,24 @@ What changes for a live feed:
   same way: a decoder that has produced nothing for twenty seconds is reopened. A
   stream that never opened at all reports its error under `LoadErr` instead of
   retrying forever.
-- The picture is paced by the feed, not by a fixed clock: the player speeds up a
-  little while it has a deep cushion and slows down when the cushion runs low,
-  so it settles at the rate the source really delivers. Pacing at the nominal
-  rate drifts: a stream that reports 25 fps and delivers 23.5 drains the cushion
-  a little every second until the picture freezes, and playing "as fast as
-  frames arrive" shows a whole segment in half its duration and then stalls.
-- An HLS feed is opened a few segments behind the live edge (`-live_start_index
-  -3`), because sitting on the edge leaves nothing to play while the next
-  segment is being written.
+- A live video with sound decodes both from one ffmpeg process, so picture and
+  sound share one connection and one timeline and reopen together after a drop.
+  The sound device's played position is the clock: the picture shows a frame
+  when the sound reaches it and skips stale frames once the sound runs more than
+  300 ms ahead, so a network dip cannot leave the picture permanently late. A
+  live `fps` filter resamples frames to the nominal rate so a stream that
+  reports 25 fps but delivers 23.5 stays on that same clock.
+- An HLS feed is opened two segments behind the live edge (`-live_start_index
+  -2`), because sitting on the edge leaves nothing to play while the next
+  segment is being written, and `-3` can start video one segment ahead of audio
+  on streams whose audio timestamps precede video.
 - A live feed decodes at the size it is drawn at, not twice it: its frames are
   what the buffer is made of, and half the bytes is twice the cushion.
 - A dropped HTTP connection is reconnected by ffmpeg itself rather than waiting
   for the player to reopen it.
-- Before the first frame the player gathers a cushion, so the first gap between
-  segments is covered. Until then the box breathes like a loading image.
+- Before the first frame the player gathers a short quarter-second cushion
+  while the decoder keeps filling the queue. Until then the box breathes like a
+  loading image.
 
 `buffer` is the latency knob: it is how many seconds of the feed are held ahead,
 and a live player defaults to 4 seconds — the file default of 1.5 cannot cover

@@ -90,6 +90,7 @@ away.
 | Property | Type | Notes |
 |---|---|---|
 | `src` | string | container path, machine path, or a URL ffmpeg opens (HLS, RTMP, RTSP, SRT, UDP) |
+| `referer` | string | HTTP Referer header for streams whose CDN requires one; empty by default |
 | `mediaSession` | bool | publish the player to the OS media session; `false` by default |
 | `title` | string | the media session title; empty uses the file name |
 | `artist` | string | the media session artist |
@@ -241,3 +242,5 @@ settings page or a fallback message reads.
 - Multiple audio tracks and playback rate are not exposed yet.
 - One track at a time: a second player pauses nothing, but both share the
   output device, so two at once means both are heard.
+- A `referer` is sent only for `http`/`https` sources; a CDN that rejects
+  requests without the right Referer shows the HTTP status under `LoadErr`.
