@@ -480,7 +480,7 @@ See [Scale](/guide/scale/) for the worked example and the Go setter.
 
 | Element | Children | Properties beyond the common set |
 |---|---|---|
-| `Window` | yes | `title`, `theme` (`light`, `dark`, or a name the app registered), `themeTransition`, `titleBar` (`system`, `custom`), `direction` (`ltr`, `rtl`), `resizable`, `minimizable`, `maximizable`, `minimized`, `maximized`, `fullscreen` (all bool; `disableResize` is the older inverse of `resizable`) |
+| `Window` | yes | `title`, `theme` (`light`, `dark`, or a name the app registered), `themeTransition`, `titleBar` (`system`, `custom`), `direction` (`ltr`, `rtl`), `resizable`, `minimizable`, `maximizable`, `minimized`, `maximized`, `fullscreen` (all bool; `disableResize` is the older inverse of `resizable`), `barIcons` (`auto`, `light`, `dark`) |
 | `Column` | yes | `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign` |
 | `Row` | yes | `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign` |
 | `Flex` | yes | `direction` (`row`, `column`), `accepts`, and the Row/Column layout properties: `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign`; `onMove`, `onDrop` and `onDropFile` make it a reorderable drop list |
@@ -498,9 +498,9 @@ See [Scale](/guide/scale/) for the worked example and the Go setter.
 | `Grid` | yes | `columns`, `variant` (`normal`, `masonry`), `spacing` (`gap`), `crossAxisAlign`, `mainAxisAlign` |
 | `AspectRatio` | yes | `aspectRatio` (width / height); the parent gives the width and the height follows, or the height in a row and the width follows |
 | `Rectangle` | no | — |
-| `Image` | no | `src` (`goi://` container, a machine path, or an `http(s)` URL), `fit` (`cover`, `contain`, `fill`), `crossfadeSrc`, `paused`, `loop`, `lazy`; see [Image](/components/image/) |
+| `Image` | no | `src` (`goi://` container, a machine path, or an `http(s)` URL), `fit` (`cover`, `contain`, `fill`), `crossfadeSrc`, `paused`, `loop`, `lazy`, `exposure`, `toneMap` (`aces`, `reinhard`, `filmic`, `linear`); see [Image](/components/image/) |
 | `SVG` | no | `src` (same three forms), `fit` (`contain`, `cover`, `fill`), `color` (replaces the document's `currentColor`), `crossfadeSrc`, `paused`, `loop`, `lazy`; see [SVG](/components/svg/) |
-| `Code` | no | `text`, `language`, `showCopy`, `variant`; see [Code](/components/code/) |
+| `Code` | no | `text`, `language`, `showCopy`, `variant`, `editable`, `lineNumbers`, `highlightCurrentLine`, `tabSize`, `insertSpaces`, `wordWrap`, `fontSize`; see [Code](/components/code/) |
 | `Terminal` | no | `fontSize`, `scrollback`, `foreground`; see [Terminal](/components/terminal/) |
 | `WebView` | no | `src`, `html`, `baseURL`, `userAgent`, `zoom`, `devtools`, `keepAlive`; a native web view, see [WebView](/components/webview/) |
 | `Mermaid` | no | `data`; see [Mermaid](/components/mermaid/) |
@@ -511,7 +511,7 @@ See [Scale](/guide/scale/) for the worked example and the Go setter.
 | `Text` | no | `text`, `fontSize`, `weight`, `fontWeight`, `fontStyle`, `decoration`, `decorationStyle`, `decorationThickness`, `decorationColor`, `color`, `align`, `wrap`, `truncate`, `maxLines`, `role`, `selectable`, `link` |
 | `RichText` | yes (`Text` runs) | `text`, `role`, `fontSize`, `color`, `align`, `wrap`; each `Text` child is one styled run, see [RichText](/components/richtext/) |
 | `Markdown` | no (built from the source) | `text`; the document becomes ordinary elements, see [Markdown](/components/markdown/) |
-| `ChartSeries` | no | inside a chart: `label`, `values` (comma-separated numbers), `color`; the series becomes the chart's data and leaves the tree, see [LineChart](/components/linechart/#the-data) |
+| `ChartSeries` | no | inside a chart: `label`, `values` (comma-separated numbers), `color`, `colors`; the series becomes the chart's data and leaves the tree, see [LineChart](/components/linechart/#the-data) |
 
 The Material 3 components, the audio and video players, and the seven chart
 elements are not repeated here; each has its own page under

@@ -103,8 +103,6 @@ Window {
 |---|---|---|
 | `tag` | string | the name shared by the two copies; an empty tag paints normally |
 | `duration` | duration | how long the flight takes; 300ms by default |
-| `crossAxisAlign` | enum | `start`, `center`, `end`, `stretch`; places a child across the box |
-| `mainAxisAlign` | enum | `start`, `center`, `end`, `stretch`; places a child along the box |
 
 `Hero` is a wrapper: it draws nothing and hugs its children, like a one-child
 `Stack`. Give the child a size, or put a size on the Hero itself.

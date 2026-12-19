@@ -112,7 +112,7 @@ Containers lay their children out in a row or a column and accept `spacing`,
 its alias `gap`, `crossAxisAlign` and `mainAxisAlign`: `ButtonGroup`, `Toolbar`,
 `Carousel`, `FABMenu`, `Tabs`, `NavigationBar`, `NavigationRail`,
 `NavigationDrawer`, `Breadcrumb`, `List`, `Menu`, `Card`, `Dialog`, `BottomSheet`, `SideSheet`,
-`DatePicker`, `TimePicker`.
+`DatePicker`, `TimePicker`, `Tooltip`, `Popover`.
 
 The two axes are the Flutter pair, and they replace the old single `align`:
 
