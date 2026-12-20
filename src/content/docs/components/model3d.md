@@ -101,9 +101,9 @@ loadURI)` parses glTF 2.0 or GLB data (the callback resolves external URIs).
   indices, groups/objects, `Kd`, `d`/`Tr` and `map_Kd`. glTF/GLB supports
   triangle primitives, indexed and non-indexed geometry, node hierarchies,
   column-major matrices or TRS nodes, base-colour factors/textures and
-  double-sided materials. Compressed extensions (Draco/meshopt) and non-triangle
-  primitives are rejected with an error; compressed geometry must be expanded
-  before loading.
+  double-sided materials. Compressed extensions (Draco/meshopt), non-triangle
+  primitives, malformed accessors and non-finite or fractional indices are
+  rejected with an error; compressed geometry must be expanded before loading.
 - Colours are rendered for SDR RGBA8 output today; true HDR/wide-gamut surfaces
   are a separate roadmap item. Model loading and rendering errors are reported
   through `App.OnError` and appear in the log; the box keeps its background.

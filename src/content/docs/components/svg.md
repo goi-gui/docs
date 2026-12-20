@@ -107,19 +107,20 @@ What happens to a remote SVG:
 
 The renderer covers the shapes an icon and a logo use: paths, rects, circles,
 ellipses, lines and polygons; transforms, including the single-argument
-`scale(2)` a hand-edited file often writes; nested `<svg>` viewports; `use` and
-`symbol`; and linear/radial gradients, including the `xlink:href` inheritance
-and `style` stops Inkscape exports. Inline `style` declarations and class rules
-are folded into the presentation attributes the rasterizer reads, and a negative
-`viewBox` origin is moved to zero.
+`scale(2)` a hand-edited file often writes and `rotate(angle, cx, cy)` around
+the requested centre; nested `<svg>` viewports; `use` and `symbol`; and
+linear/radial gradients, including the `xlink:href` inheritance and `style`
+stops Inkscape exports. Inline `style` declarations and class rules are folded
+into the presentation attributes the rasterizer reads, and a negative `viewBox`
+origin is moved to zero.
 
 It also draws the common finishing layers:
 
 - **Text.** `<text>` and `tspan` text use embedded Go Regular/Bold/Italic faces,
-  with `x`, `y`, `font-size`, `font-weight`, `font-style`, `text-anchor`,
-  `letter-spacing`, `fill`, `stroke`/`stroke-width`, opacity and transforms.
-  Text is painted over the shapes; shaping and letter-spacing across a ligature
-  are basic.
+  with `x`, `y`, `dx`, `dy` (negative offsets included), `font-size`,
+  `font-weight`, `font-style`, `text-anchor`, `letter-spacing`, `fill`,
+  `stroke`/`stroke-width`, opacity and transforms. Text is painted over the
+  shapes; shaping and letter-spacing across a ligature are basic.
 - **Embedded images.** A `data:image/png`, `jpeg` or `gif` URI, or a local
   file path, is decoded and placed at the element's box; it is painted as a
   background layer. Remote `http(s)` image sources are not fetched inside the

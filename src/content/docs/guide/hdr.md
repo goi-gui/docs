@@ -112,10 +112,12 @@ red := ui.ConvertSRGBColor(0xFF0000FF, cs)
 ```
 
 Conversions use linear-light matrices (D65) and re-encode with the sRGB
-transfer curve. PNG/JPEG ICC profiles with an `iCCP` chunk or JPEG `ICC_PROFILE`
-APP2 marker are read; Display P3 profiles are converted to sRGB on load, sRGB is
-accepted, and other profiles are left as decoded with no conversion. The
-documented supported profiles are sRGB and Display P3.
+transfer curve. The Display P3 and Rec.2020 to-sRGB conversions clamp only
+negative components, so linear values above 1 keep their HDR headroom, and a
+NaN input maps to 0. PNG/JPEG ICC profiles with an `iCCP` chunk or JPEG
+`ICC_PROFILE` APP2 marker are read; Display P3 profiles are converted to sRGB on
+load, sRGB is accepted, and other profiles are left as decoded with no
+conversion. The documented supported profiles are sRGB and Display P3.
 
 `Window.Capture16(ui.CaptureOptions{ColorSpace: ui.ColorSpaceDisplayP3})`
 returns an `image.NRGBA64` screenshot in the requested space; the default

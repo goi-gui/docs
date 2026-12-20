@@ -66,8 +66,9 @@ fit the remaining columns wraps to the next row. A spanning child is measured
 at the full width of its columns, and if its height exceeds the rows it covers,
 the last row in its span grows to make room. `stretch` (the grid default when
 the child has no declared height) fills every row it spans plus the gaps
-between them. In a right-to-left window spans mirror with the columns. Masonry
-ignores spans because its packing decides both axes.
+between them. In a right-to-left window spans mirror with the columns, and
+`alignSelf: start` aligns to the visual start (the right edge). Masonry ignores
+spans because its packing decides both axes.
 
 ## Masonry
 

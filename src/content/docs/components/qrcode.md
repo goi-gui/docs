@@ -27,8 +27,9 @@ zone included. Without a declared width or height it is 200dp square; declaring
 one side makes the other follow unless both are set. A box wider than tall keeps
 the code square in the middle.
 
-`data` is encoded in byte mode, and non-ASCII payloads carry a UTF-8 ECI header
-so scanners return the original text. Versions 1 to 10 are supported: the
+`data` is encoded in byte mode. Valid UTF-8 payloads with non-ASCII bytes carry
+a UTF-8 ECI header so scanners return the original text; invalid UTF-8 bytes
+are encoded raw without ECI. Versions 1 to 10 are supported: the
 largest payloads are about 271 bytes at `low` and 213 bytes at `medium` (less for
 `quartile` and `high`). A payload that does not fit draws a small
 "QR data too long" message in the error colour instead of a broken code.
@@ -60,7 +61,9 @@ qr.Data.Set("https://example.com/ticket/" + ticketID)
 qr.ErrorCorrection.Set("quartile")
 ```
 
-`qr.Matrix()` returns the module matrix (`[][]bool`, true is dark) and an
-error when the payload does not fit; it is useful for custom drawing or tests.
+The error-correction name is trimmed and case-insensitive from Go, and an unknown
+word falls back to `medium`. `qr.Matrix()` returns the module matrix (`[][]bool`,
+true is dark) and an error when the payload does not fit; it is useful for custom
+drawing or tests.
 
 Every element also accepts the [common properties](/guide/common-properties/).

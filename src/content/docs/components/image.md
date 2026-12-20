@@ -180,9 +180,9 @@ spin.Stop()
 ```
 
 HDR files use the standard RGBE encoding (flat, old-style or new-style RLE
-scanlines) and support all four axis signs in the resolution line. There is no
-exposure control or HDR display surface yet: the image is always mapped to SDR
-sRGB at a fixed exposure of 0.6.
+scanlines) and support all four axis signs in the resolution line. `exposure`
+and `toneMap` control the SDR sRGB mapping and can change without decoding the
+file again; see [HDR and wide colour](/guide/hdr/).
 
 A picture is decoded once per `src` and cached. Its longest side is capped at
 2048 px at load, so a 12-megapixel photo does not hold 49 MB of pixels for a
@@ -201,7 +201,8 @@ reloaded, not on every property change. Point at the URL in the `.goi` file, or
 reload the design after setting it.
 
 `SetImage` is the other path: it takes any `image.Image`, so a generated chart, a
-screenshot or a picture decoded elsewhere needs no file and no `src`.
+screenshot or a picture decoded elsewhere needs no file and no `src`. Pixels are
+converted to straight-alpha RGBA, including sub-images and custom strides.
 
 ```go
 img.SetImage(gradient(240, 135)) // an image.Image from anywhere

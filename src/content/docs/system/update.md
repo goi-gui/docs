@@ -138,13 +138,15 @@ does not exist returns `update.ErrChannelUnavailable`.
 `update.ErrRollback` even if `CurrentVersion` was manually downgraded. Setting
 `Updater.HealthCheck` runs it before installing and again after the swap; a
 post-install failure automatically calls `Rollback()` and restores the previous
-binary backup (`<executable>.goi-backup`). An app can also leave the pending
-update unconfirmed and call `PendingUpdate()`, `ConfirmHealthy()` after its own
-startup checks, or `Rollback()` manually. `ConfirmHealthy` updates the
-high-water version and removes the backup; `HighWaterVersion()` returns the
-recorded highest version. `DownloadDelta(ctx, rel)` stages and verifies the
-delta-patched binary without installing it, for apps that want to install it
-later.
+binary backup (`<executable>.goi-backup`). A rollback also returns the recorded
+high-water version to the previous good version, so a failed release is not
+recorded as healthy and can be installed again after a fix. An app can also
+leave the pending update unconfirmed and call `PendingUpdate()`,
+`ConfirmHealthy()` after its own startup checks, or `Rollback()` manually.
+`ConfirmHealthy` updates the high-water version and removes the backup;
+`HighWaterVersion()` returns the recorded highest version.
+`DownloadDelta(ctx, rel)` stages and verifies the delta-patched binary without
+installing it, for apps that want to install it later.
 
 ## Delta updates and periodic checks
 

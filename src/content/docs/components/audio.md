@@ -188,10 +188,12 @@ silence and nothing more; the index is clamped to the streams the file has.
 ## Live streams
 
 An audio `src` may be a stream as well: `rtmp`, `rtsp`, `srt`, `udp` or an HLS
-`http` URL. A network source with no length is treated as live — there is no
-scrubber, `seek()` is ignored, and a dropped connection is reopened after a
-second instead of ending the sound. `buffer` is how far ahead the device is fed,
-so a live feed wants a second or less.
+`http` URL. Only an `http://` or `https://` URL counts as a network source, so a
+local path whose name starts with `http` still opens from disk. A network source
+with no length is treated as live — there is no scrubber, `seek()` is ignored,
+and a dropped connection is reopened after a second instead of ending the sound.
+`buffer` is how far ahead the device is fed, so a live feed wants a second or
+less.
 
 ## Buffering
 

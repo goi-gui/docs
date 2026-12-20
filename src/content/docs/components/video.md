@@ -235,6 +235,9 @@ control bar is showing and drops back when it hides.
   URL all work.
 - `<i>`, `<b>`, `<font>` and leftover ASS override codes are stripped, because
   the caption is drawn as one plain run.
+- Overlapping cues are allowed: when more than one covers the current time, the
+  latest one that has started wins. Malformed timestamps are skipped, and a
+  separator line holding only spaces or tabs still splits cues.
 - A damaged file does not stop the video: `SubtitleErr` says what went wrong and
   the picture plays on, with no captions.
 - The text stays white on its scrim in every theme, because it sits on the
@@ -320,8 +323,10 @@ Video {
 ```
 
 A source is live when it is a network URL whose container reports no length,
-which is what every RTSP camera, RTMP push and live HLS playlist says. Nothing
-needs declaring; `Video.Live` reports the answer to Go.
+which is what every RTSP camera, RTMP push and live HLS playlist says. Only an
+`http://` or `https://` URL counts as a network source, so a local path whose
+name starts with `http` still opens from disk. Nothing needs declaring;
+`Video.Live` reports the answer to Go.
 
 What changes for a live feed:
 

@@ -64,7 +64,9 @@ or `rgb()`. A single `color` on a `ChartSeries` — or `Series.Color` in Go — 
 the whole pie one colour instead.
 
 A negative or zero value is skipped, so a gap in the data does not tilt the
-others. The centre of a pie is not a slice: a press there picks nothing.
+others. The very centre of a pie (within 6dp, or inside a donut's hole) is not
+a slice: a press there picks nothing. A single full-circle slice is hit
+everywhere else inside the wedge.
 
 ## Properties
 

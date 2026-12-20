@@ -18,11 +18,53 @@ layout it is written in.
 CommandPalette {
 	id:          palette
 	placeholder: "Search commands…"
+
+	Command {
+		id:       settings
+		label:    "Open settings"
+		detail:   "Change preferences"
+		icon:     settings
+		shortcut: "Ctrl+,"
+		keywords: "prefs"
+		run:      func() { router.push("/settings") }
+	}
+
+	Command {
+		label: "Go home"
+		icon:  home
+		run:   func() { router.reset("/") }
+	}
 }
 ```
 
 Place it once anywhere in the window; the usual spot is a last child of the
 root, next to the main `Column`.
+
+### Commands in the design
+
+A `CommandPalette` takes `Command` children as its rows. Each `Command` becomes
+one palette item and leaves the tree; `id` is optional and is used for filtering
+and for finding the command from Go, not for element lookups. The fields are:
+
+| Property | Type | Notes |
+|---|---|---|
+| `label` | string | the row's main text, also matched by the search |
+| `detail` | string | optional second line, matched by the search |
+| `icon` | string | optional Material Symbols name shown before the label |
+| `shortcut` | string | optional hint text painted on the row |
+| `keywords` | string | extra search terms, matched with the label and detail |
+| `run` | event | runs when the row is chosen or Enter is pressed |
+
+`label`, `detail`, `icon`, `shortcut` and `keywords` accept expressions (`t(...)`,
+store fields, setup values and conditionals); the palette follows them every
+frame, so translated or store-driven labels update while it is open. `run` takes
+a handler value: an inline `func() { ... }`, a store handler such as
+`store.App.openSettings`, or a setup function. A command without `run` is still
+listed and selectable, but choosing it does nothing.
+
+Commands may be declared in the design, registered from Go, or both. The design
+commands come first; `AddCommands` appends after them, and `SetCommands` replaces
+the whole list, including the design commands.
 
 ## Properties
 
@@ -36,11 +78,13 @@ root, next to the main `Column`.
 While open, the palette covers the window with a scrim and paints a panel near
 the top, centred and at most 560dp wide. The panel holds a search field and up
 to eight command rows, each with an optional icon, label, detail line and
-shortcut hint. Typing narrows the rows; every whitespace-separated word of the
-query must appear in the command's label, detail, ID or keywords,
-case-insensitively. Up and Down move the highlighted row, Enter runs it, and
-Escape, a press on the scrim or picking a row closes the palette. The wheel
-scrolls the list when there are more matches than rows.
+shortcut hint. Typing narrows the rows with fuzzy, case-insensitive search:
+every whitespace-separated word of the query must match as an ordered
+subsequence of the command's label, detail, ID or keywords, and the closest
+matches are listed first (consecutive letters and matches at word starts rank
+higher, with registration order breaking ties). Up and Down move the highlighted
+row, Enter runs it, and Escape, a press on the scrim or picking a row closes the
+palette. The wheel scrolls the list when there are more matches than rows.
 
 The palette is modal: while it is open, pointer presses belong to it and Tab
 stays in its search field. A command's `Shortcut` is only the hint painted on
@@ -68,7 +112,8 @@ if err := w.BindShortcut("Mod+K", palette.Toggle); err != nil {
 ```
 
 `Command` is `ID`, `Label`, `Detail`, `Icon`, `Shortcut`, `Keywords` and
-`Run`. `SetCommands` replaces the list, `AddCommands` appends, and
+`Run`. `SetCommands` replaces the list (including any `Command` children the
+design declared), `AddCommands` appends after the design commands, and
 `CommandCount`, `CommandAt`, `Filtered` and `ActiveCommand` expose it for
 custom triggers and tests. `Open`, `Close`, `Toggle` and `IsOpen` drive the
 palette; opening clears the query, returns the highlight to the first command

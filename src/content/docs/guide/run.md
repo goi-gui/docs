@@ -236,9 +236,10 @@ The logger is the same module `goi run` configures with
 
 ## Hot reload
 
-Hot reload is automatic: `goi run` watches the `assets` directory, so editing a
-`.goi` file rebuilds the tree, carries over the state the framework owns and runs
-`Bind` again. Application state must therefore live outside `Bind`.
+Hot reload is automatic: `goi run` watches the `assets` directory, including
+subdirectories created after startup, so editing a `.goi` file rebuilds the tree,
+carries over the state the framework owns and runs `Bind` again. Application
+state must therefore live outside `Bind`.
 
 Values set with `Store.SetData` and handlers registered with `Store.SetHandler` are
 carried into the new tree, so a page keeps its data and keeps responding while

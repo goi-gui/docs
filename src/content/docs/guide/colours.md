@@ -165,9 +165,11 @@ Column {
   `ellipse`, `closest-side` and the other size words are accepted, and the
   element's own box is the circle.
 - A stop may carry a position: a percentage (`0%`, `50%`, `100%`), a `dp` length
-  (`80dp`), or a bare number above 1, which is also dp (`80`). A bare `0`–`1`
-  number is the old fraction spelling, so `0.5` is `50%`. A stop without one is
-  spread evenly between its neighbours, and the ends default to 0% and 100%.
+  (`80dp`, including an explicit `0dp` at the start), or a bare number above 1,
+  which is also dp (`80`). A bare `0`–`1` number is the old fraction spelling,
+  so `0.5` is `50%`. A stop without one is spread evenly between its neighbours,
+  and the ends default to 0% and 100%; omitted stops are re-spread when the box
+  changes size.
 - A stop may name a colour variable instead of a literal: `theme.primary` or
   `customColor.brand`. The gradient follows the scheme and `SetCustomColor` like
   any other colour, and a literal and a role can sit in one gradient.
@@ -195,7 +197,8 @@ Column {
 ```
 
 The peak radius is blurred and the stops fade it in and out, so the glass can be
-sharp at the edges and frosted in the middle.
+sharp at the edges and frosted in the middle. A non-finite CSS number such as
+`NaN` or `Inf` is rejected as an invalid value rather than drawn.
 
 ## Rotating a colour
 
