@@ -208,8 +208,9 @@ uses the same memory as a ten second one and a slow disk still plays smoothly.
   player costs nothing.
 - Stopping or closing a player closes its ffmpeg decoder at once, so a blocked
   network read cannot hold up the next player.
-- Sound is pushed to the device about 200ms ahead of playback, not decoded into
-  memory up front, so a two hour file uses the same memory as a ten second one.
+- Sound is held in the output device about as far ahead as `buffer` asks (never
+  more than 2 MiB), not decoded into memory up front, so a two hour file uses
+  the same memory as a ten second one.
 
 ## Requirements
 
