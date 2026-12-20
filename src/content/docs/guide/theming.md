@@ -139,7 +139,8 @@ When a design names no theme, that choice is automatic: an available accent is
 used in the system's current light or dark mood, otherwise the Material 3
 baseline is used. An explicit `theme:` in the design or a scheme registered
 with `DefineTheme` always wins. While the app runs, changes to the desktop
-accent refresh the OS schemes; a failed read keeps the last valid colour.
+accent or the light/dark mood refresh the OS schemes and the automatic default
+without a reload; a failed read keeps the last valid colour.
 
 The accent comes from the desktop where one is exposed:
 
