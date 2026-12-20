@@ -622,7 +622,8 @@ leaves:
 `Slider`, `Rating`, `TextField`, `NumberField`, `OTPField`, `SearchBar`,
 `TextArea`, `RichTextEditor`, `Select`, `TransferList`, `Card`, `Accordion`,
 `Dialog`, `BottomSheet`, `SideSheet`, `List`, `ListItem`, `TreeItem`, `Menu`,
-`MenuItem`, `Menubar`, `MenuButton`, `Popover`, `CommandPalette`, `Snackbar`,
+`MenuItem`, `Menubar`, `MenuButton`, `Popover`, `CommandPalette` with its
+`Command` children, `Snackbar`,
 `Banner`, `Tooltip`, `Table` with its `TableColumn`, `TableRow` and `TableCell`
 children, `TreeTable`, `Carousel` with `CarouselItem`, `TopAppBar`,
 `NavigationBar`, `NavigationRail`, `NavigationDrawer`, `NavigationItem`,
