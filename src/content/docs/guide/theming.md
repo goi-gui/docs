@@ -121,11 +121,37 @@ read, so a hand-built dark scheme reads as dark even if its colours are unusual.
 
 `OSLightTheme()` and `OSDarkTheme()` build the scheme from the desktop accent
 colour and fall back to `M3LightTheme()` / `M3DarkTheme()` when the platform has
-none. When a design names no theme, that choice is automatic: an available
-accent is used in the system's current light or dark mood, otherwise the
-Material 3 baseline is used. An explicit `theme:` in the design or a scheme
-registered with `DefineTheme` always wins. While the app runs, changes to the
-desktop accent refresh the OS schemes.
+none. They carry the names `os-light` and `os-dark`, so registering them with
+`DefineTheme` offers them in a design:
+
+```go
+win.DefineTheme(ui.OSLightTheme()) // Name is "os-light"
+win.DefineTheme(ui.OSDarkTheme())  // Name is "os-dark"
+```
+
+```goi
+Window {
+	theme: os-dark
+}
+```
+
+When a design names no theme, that choice is automatic: an available accent is
+used in the system's current light or dark mood, otherwise the Material 3
+baseline is used. An explicit `theme:` in the design or a scheme registered
+with `DefineTheme` always wins. While the app runs, changes to the desktop
+accent refresh the OS schemes; a failed read keeps the last valid colour.
+
+The accent comes from the desktop where one is exposed:
+
+- On Linux, Dank Material Shell's generated light and dark palettes are used
+  as-is when DMS is running, so surfaces, containers and text roles match DMS.
+  Otherwise the portal's `accent-color`, KDE's `kdeglobals` and GNOME's
+  `org.gnome.desktop.interface accent-color` gsettings key are tried in that
+  order.
+- On Windows the DWM `AccentColor` registry value is read, and on macOS
+  `NSColor.controlAccentColor` through purego.
+- On Android 12+ `system_accent1_500` is read, and older releases use the
+  theme's `colorAccent`. iOS has no user accent and keeps the default scheme.
 
 ## From a seed colour
 

@@ -535,7 +535,10 @@ shadows the glyphs (CSS `text-shadow`), everywhere else the box (CSS
 
 `theme` names a colour scheme. `light` and `dark` are built in; the app adds
 more with `Window.DefineTheme(theme)`, keyed by `Theme.Name`, and
-`ui.NewThemeFromSeed(color, dark)` builds one from a single seed colour. A
+`ui.NewThemeFromSeed(color, dark)` builds one from a single seed colour.
+`ui.OSLightTheme()` and `ui.OSDarkTheme()` build schemes from the desktop
+accent named `os-light` and `os-dark` for `DefineTheme`; with no `theme` set at
+all, the default scheme follows that desktop accent when one is available. A
 design may name a scheme before it is defined; an unknown name falls back to
 light and logs a warning once. `app.dark` reports the resolved scheme's
 mood, so a custom dark theme still reads as dark in a conditional.

@@ -43,7 +43,7 @@ Window {
 | Property | Type | Notes |
 |---|---|---|
 | `title` | string | window title |
-| `theme` | string | `light`, `dark`, or any name the app registered with `DefineTheme` |
+| `theme` | string | `light`, `dark`, or any name the app registered with `DefineTheme`; when omitted, the scheme follows the desktop accent in the system's light or dark mood (falling back to the Material 3 baseline) |
 | `themeTransition` | theme transition | `crossfade 500ms` blends the schemes, `wipe 500ms` reveals the new one from the top down behind a soft, blurred edge; `none` (default) switches at once |
 | `titleBar` | enum | `system` (default) or `custom` |
 | `minWidth`, `minHeight` | number | the smallest the user can drag the window |
