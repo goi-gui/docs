@@ -314,7 +314,7 @@ w.Root().SetMinWidth(600)
 w.Root().SetMaxWidth(-1)
 
 // A custom scheme, defined under its Name for the file to select.
-brand := *ui.LightTheme()
+brand := *ui.M3LightTheme()
 brand.Name = "brand"
 brand.Colors.Primary = 0x00695CFF
 win, _ := app.LoadWindow("app.goi")

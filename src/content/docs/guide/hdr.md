@@ -107,7 +107,7 @@ screenshots/PDF output identical to before.
 
 ```go
 cs, _ := ui.ParseColorSpace("display-p3") // srgb, display-p3, rec-2020
-p3Theme := ui.ThemeInColorSpace(ui.LightTheme(), cs)
+p3Theme := ui.ThemeInColorSpace(ui.M3LightTheme(), cs)
 red := ui.ConvertSRGBColor(0xFF0000FF, cs)
 ```
 

@@ -85,7 +85,7 @@ window. A scheme is registered under its own `Name`, so Go and the design share
 one spelling:
 
 ```go
-brand := ui.LightTheme() // a copy; the built-in one stays intact
+brand := ui.M3LightTheme() // a copy; the built-in one stays intact
 brand.Name = "brand"
 brand.Colors.Primary = 0x411F89FF
 brand.Colors.OnPrimary = 0xFFFFFFFF
@@ -107,7 +107,7 @@ Window {
 }
 ```
 
-`LightTheme()` and `DarkTheme()` both return a fresh `*ui.Theme`, so editing
+`M3LightTheme()` and `M3DarkTheme()` both return a fresh `*ui.Theme`, so editing
 one never changes the other design that uses the built-in scheme. `Theme.Dark`
 records the mood for a hand-built scheme.
 
@@ -118,6 +118,14 @@ is how a live accent colour reaches the design.
 
 A scheme carries its mood in `Theme.Dark`. That is what `app.dark` and `app.mode`
 read, so a hand-built dark scheme reads as dark even if its colours are unusual.
+
+`OSLightTheme()` and `OSDarkTheme()` build the scheme from the desktop accent
+colour and fall back to `M3LightTheme()` / `M3DarkTheme()` when the platform has
+none. When a design names no theme, that choice is automatic: an available
+accent is used in the system's current light or dark mood, otherwise the
+Material 3 baseline is used. An explicit `theme:` in the design or a scheme
+registered with `DefineTheme` always wins. While the app runs, changes to the
+desktop accent refresh the OS schemes.
 
 ## From a seed colour
 
