@@ -523,6 +523,7 @@ See [Scale](/guide/scale/) for the worked example and the Go setter.
 | `Markdown` | no (built from the source) | `text`; the document becomes ordinary elements, see [Markdown](/components/markdown/) |
 | `ChartSeries` | no | inside a chart: `label`, `values` (a list of numbers), `color`, `colors`; the series becomes the chart's data and leaves the tree, see [LineChart](/components/linechart/#the-data) |
 | `SankeyLink` | no | inside a `SankeyChart`: `from`, `to`, `value`; the link becomes the chart's data and leaves the tree, see [SankeyChart](/components/sankeychart/) |
+| `Command` | no | inside a `CommandPalette`: `label`, `detail`, `icon`, `shortcut`, `keywords`, and the `run` event; the command becomes the palette's row and leaves the tree, see [CommandPalette](/components/commandpalette/#commands-in-the-design) |
 
 The other elements — the Material 3 components, the content elements, the
 audio and video players, and the chart elements — are not repeated here; each
