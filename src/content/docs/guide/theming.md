@@ -120,9 +120,8 @@ A scheme carries its mood in `Theme.Dark`. That is what `app.dark` and `app.mode
 read, so a hand-built dark scheme reads as dark even if its colours are unusual.
 
 `OSLightTheme()` and `OSDarkTheme()` build the scheme from the desktop accent
-colour and fall back to `M3LightTheme()` / `M3DarkTheme()` when the platform has
-none. They carry the names `os-light` and `os-dark`, so registering them with
-`DefineTheme` offers them in a design:
+colour. When an accent is readable they carry the names `os-light` and
+`os-dark`, so registering them with `DefineTheme` offers them in a design:
 
 ```go
 win.DefineTheme(ui.OSLightTheme()) // Name is "os-light"
@@ -134,6 +133,11 @@ Window {
 	theme: os-dark
 }
 ```
+
+When the platform has no readable accent they return the baseline schemes
+instead, named `baseline-light` and `baseline-dark` (the same colours as
+`M3LightTheme()` / `M3DarkTheme()`). If the design still asks for `os-light` or
+`os-dark`, set the returned scheme's `Name` before calling `DefineTheme`.
 
 When a design names no theme, that choice is automatic: an available accent is
 used in the system's current light or dark mood, otherwise the Material 3
