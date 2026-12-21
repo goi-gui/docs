@@ -7,9 +7,8 @@ hand-written `if` chain around a store string: the pages are `Route` children,
 the location is a property, and Go moves it without rebuilding the tree. The
 move can animate.
 
-A window has one Router. It needs no `id`: Go finds it with
-`Window.Router()`, and a design calls it as `router` in a property value, a
-setup function or an inline event handler, as in `text: router.param("id")` or
+A window has **one Router**. It needs no `id`: Go finds it with
+`Window.Router()`, and a design's setup and inline handlers call it as
 `router.push("/users")`.
 
 [All components](/components/)
@@ -45,7 +44,7 @@ Router {
 			width:   100%
 			height:  100%
 			padding: 16
-			Text { text: router.param("id") }
+			Text { text: "One user" }
 		}
 	}
 
@@ -168,8 +167,8 @@ if pages == nil {
 pages.Push("/users")
 ```
 
-The design language gets the same Router as `router` in a property value, a
-setup function or an inline event handler:
+The design language gets the same Router as `router` in a setup function or an
+inline event handler:
 
 ```goi
 setup {
@@ -186,26 +185,12 @@ Button {
 }
 ```
 
-`router` has `push`, `replace`, `replaceAll`, `back`, `forward`, `reset`,
-`openURL`, `param` and `query`. `replaceAll` clears the whole navigation stack
-and starts it at the given path, which is what sign-out uses. The actions that
-take a path (`push`, `replace`, `replaceAll`, `reset`, `openURL`) are written
+`router` has `push`, `replace`, `replaceAll`, `back`, `forward`, `reset` and
+`openURL`. `replaceAll` clears the whole navigation stack and starts it at the
+given path, which is what sign-out uses. The actions that take a path (`push`,
+`replace`, `replaceAll`, `reset`, `openURL`) are written
 inside `func() { … }` because an event takes a function value; `back` and
-`forward` can be passed as they are. `router.param("id")` and
-`router.query("tab")` return the captured route value or query value as a
-string, or `""` when it is absent, so property values, setup functions and
-inline handlers can read them directly:
-
-```goi
-setup {
-	func userId() string {
-		return router.param("id")
-	}
-}
-
-Text { text: userId() }
-Text { text: router.param("id") }
-```
+`forward` can be passed as they are.
 
 The setup language cannot import the app's Go packages; `router` is the
 supported bridge. It runs on the UI goroutine, like every event.
@@ -219,10 +204,8 @@ shown; the others are hidden, so only one page paints and only one is in the
 accessibility tree.
 
 The query is not part of matching: `"/users/7?tab=posts"` matches
-`/users/:id`. Read a captured parameter with `router.param("id")` and a query
-value with `router.query("tab")` in a property value, setup code or an inline
-handler; both return `""` when absent and update when the Router navigates.
-From Go the same reads are `Router.Param` and `Router.Query`.
+`/users/:id`. Read it from Go with `Query`; the design language has no
+function call, so a captured parameter is read from Go with `Param`.
 
 ## From Go
 
