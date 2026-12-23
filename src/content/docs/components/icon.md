@@ -32,7 +32,6 @@ Icon {
 | `icon` | string | the Material Symbols ligature, such as `home` or `arrow_forward`; completion offers every name the font has |
 | `filledIcon` | bool | draws every icon of the element in the filled Material Symbols instance; `false` (default) keeps the outlined one |
 | `color` | color | the glyph's colour; defaults to `onSurfaceVariant`. A role such as `theme.primary`, or a hex literal |
-| `filledIcon` | bool | draws the filled instance of the same Material Symbols glyph; `false` (default) is the outlined one |
 
 `filledIcon: true` swaps the whole icon font for its filled instance, so the
 same `home` keeps its name and its metrics and only the shape changes. Every
