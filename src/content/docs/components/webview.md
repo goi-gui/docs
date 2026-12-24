@@ -3,10 +3,10 @@ title: WebView
 ---
 
 A native system web view embedded in the window: **WebKitGTK** on Linux,
-**WebView2** on Windows, **WKWebView** on macOS and the system **WebView** on
-Android. The engine draws the page and handles pointer and keyboard input
-itself, and Go can load URLs, run JavaScript and receive messages from the
-page.
+**WebView2** on Windows, **WKWebView** on macOS, the system **WebView** on
+Android, and an **iframe** cropped over the canvas in a browser. The engine
+draws the page and handles pointer and keyboard input itself, and Go can load
+URLs, run JavaScript and receive messages from the page.
 
 [All components](/components/)
 
@@ -148,6 +148,17 @@ The web view is a **native layer above the GPU surface**, not a painted node:
   appear over the view on Wayland; a custom in-page control avoids that.
 - `devtools` enables the engine's inspector: the WebKit setting on Linux and
   macOS, the WebView2 setting on Windows. Treat it as a development toggle.
+- In a browser the view is a real `<iframe>` positioned over the canvas and
+  cropped by its clipping ancestors, so it follows scrolling and partial
+  visibility. Cross-origin pages still obey the browser's framing rules
+  (`X-Frame-Options`, CSP); a page that refuses framing shows the browser's
+  block. Inline `html` gets a small bridge script for
+  `window.webkit.messageHandlers.goi.postMessage` (and `window.goi.postMessage`)
+  that forwards to `OnMessage`; a loaded page can call `parent.postMessage`.
+  A `goi://` page becomes a blob URL for the requested file only, so sibling
+  relative assets are not extracted; use inline HTML or absolute URLs there.
+  `devtools` and `userAgent` are no-ops; `goi://` pages need no extra build tag
+  because the iframe backend is always present in a browser build.
 - When the view cannot be created, the placeholder stays and the error reaches
   `App.OnError`, so a missing runtime is visible instead of a silent blank box.
 - The Windows and macOS backends are implemented and cross-compiled, but have
@@ -164,4 +175,5 @@ goi build --tags webview
 
 The platform libraries are loaded at run time through purego, so the build
 stays cgo-free and needs no headers or `pkg-config`. A design that uses a
-`WebView` without the tag parses and shows the placeholder; the app still runs.
+`WebView` without the tag parses and shows the placeholder on desktop and
+Android; the browser build's iframe backend needs no tag. The app still runs.

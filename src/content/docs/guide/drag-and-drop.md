@@ -91,8 +91,10 @@ win.OnDropFile(func(e ui.DropFileEvent) {
 ```
 
 A `DropTarget` or `Flex` with `accepts: files` receives one `onDropFile(path,
-index)` per file instead. On the web build the browser gives a `File` rather
-than a path; desktop paths are the supported first version.
+index)` per file instead. A browser has no filesystem path for a dropped file, so
+it stores the bytes under a `goi://picked/drop-N/name` src and delivers that
+string as `path`; `Image`, `Video`, SVG, media and Go readers (`readSrc` users)
+accept it like a picked file. Desktop drops still deliver the real path.
 
 ## From Go
 

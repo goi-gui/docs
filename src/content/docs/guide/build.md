@@ -63,12 +63,8 @@ subsystem is used and double-clicking the executable does not open a console.
 `goi build` also compiles every Window-rooted design at build time. The binary
 restores a validated syntax tree through `ui.RegisterCompiledDesign` instead of
 parsing source at startup, and supported setup and inline Go blocks are compiled
-into generated native packages under `goi_gen_setup/`. Release Android and iOS
-packages use the same design and setup compilation. The generated files are
-reused across builds: only files whose content changed are rewritten, and
-`goi_gen_setup/` is created once instead of being removed and recreated.
-Generated Go files carry build tags (`goi_embed`, `goi_compiled`,
-`goi_compiled_setup`, or a target OS tag), so development commands ignore them. The
+into generated native packages under a temporary `goi_gen_setup/` directory.
+Release Android and iOS packages use the same design and setup compilation. The
 compiled bundle omits raw `.goi` text and the Go bodies of setup/inline blocks;
 the release package carries neither an interpreter nor `.goi` source. A setup
 pattern the native compiler does not support stops the build with a clear
@@ -275,8 +271,10 @@ monochrome glyphs when `emoji` is off. A `Terminal` still works without its
 tag, using Roboto Mono; `terminal` embeds the Maple face it uses by default. A
 `WebView` without `webview` draws its placeholder; the tag adds no bytes because
 every backend loads the system web view engine through purego at run time.
-File dialogs and `Notify` are always available on the desktop; the browser stubs
-them.
+File dialogs and `Notify` are always available on the desktop; the browser uses
+`PickFiles`, the Notification API and downloads for saving (`SaveBytes`,
+`SavePDF`, `Camera.SavePhoto`), while path-returning dialogs and the secure
+keyring return their unsupported errors.
 
 Approximate sizes for `examples/counter`, Linux amd64, Go 1.27, built with
 `goi build` (which always passes `-ldflags "-s -w"`):

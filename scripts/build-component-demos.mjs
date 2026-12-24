@@ -22,10 +22,11 @@ const out = join(root, "public/wasm/components");
 const heights = JSON.parse(readFileSync(join(root, "scripts/component-demo-heights.json"), "utf8"));
 
 // These components cannot show a useful example in a browser build, so their
-// pages keep the screenshot: WebView is a native view (unsupported on wasm),
-// Mermaid has no wasm rasterizer there, CameraView would ask for camera
-// permission just by opening the page, Window's example has no content, and
-// Terminal's optional font adds ~9 MiB to the shared wasm.
+// pages keep the screenshot: WebView's native features differ in a browser
+// iframe (cross-origin framing limits), Mermaid has no wasm rasterizer there,
+// CameraView would ask for camera permission just by opening the page, Window's
+// example has no content, and Terminal's optional font adds ~9 MiB to the
+// shared wasm.
 const keepScreenshots = new Set(["camera-view", "mermaid", "terminal", "webview", "window"]);
 
 // Pages whose example is a list of small siblings: wrapping them into rows

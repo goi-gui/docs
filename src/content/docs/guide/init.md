@@ -67,9 +67,7 @@ repository in a script. A non-empty directory asks before its project files are
 replaced; `-w` skips that question.
 
 The generated `.gitignore` ignores the project's `dist/` directory, where
-`goi build` writes its output, and the generated build files (`goi_embed_gen.go`,
-`goi_design_gen.go`, `goi_setup_gen.go`, `goi_android_gen.go`, `goi_ios_gen.go`
-and `goi_gen_setup/`). If the file already exists, missing lines are added
+`goi build` writes its output. If the file already exists, the line is added
 without dropping the entries that were there.
 
 `init` runs `go mod init` with the module value and then `go mod tidy`, so the

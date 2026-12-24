@@ -57,9 +57,10 @@ image is larger than the logical window size (`w.Size()`).
 
 `WritePDFPages` and `ui.SavePDFPages` build PDFs from
 `[]ui.PDFPage`; each page has an `Image` fitted inside the margins with its
-aspect ratio preserved. `SavePDFPages(path, pages, opt)` writes through a
-temporary file and renames it only on success, so a failed export never leaves
-a half-written PDF behind.
+aspect ratio preserved. On the desktop `SavePDFPages(path, pages, opt)` writes
+through a temporary file and renames it only on success, so a failed export never
+leaves a half-written PDF behind; in a browser it builds the PDF and downloads it
+under the base name of `path`.
 
 ```go
 pages := []ui.PDFPage{{Image: cover}, {Image: table}}
@@ -156,9 +157,9 @@ Platform behaviour:
 - **Windows:** PowerShell runs `Start-Process -FilePath <file> -Verb Print`,
   which opens the default PDF viewer's print verb; the temporary file is removed
   shortly afterwards. Without PowerShell, `ErrPrintUnsupported` is returned.
-- **Browser (wasm):** `Print` downloads the generated PDF
-  (`document.pdf` or `<Title>.pdf`); the browser does not expose a universal
-  print-dialog API for a PDF blob.
+- **Browser (wasm):** `Print`, `SavePDF` and `SavePDFPages` download the
+  generated PDF (`document.pdf`, `<Title>.pdf` or the path's base name); the
+  browser does not expose a universal print-dialog API for a PDF blob.
 - **Android:** no native print bridge is wired yet; `PrintSupported` is false
   and `Print` returns `ErrPrintUnsupported`. Use `SavePDF`/`SaveBytes` or share
   the saved PDF with the system print service for now.

@@ -33,6 +33,7 @@ The design settings live in [`goi.yaml`](/guide/goi-yaml/).
 | [`goi build`](/guide/build/) | build a desktop binary or WebAssembly module in `dist/<os>-<arch>/` with `buildFlags` |
 | [`goi pack`](/guide/pack/) | package the app as an AppImage, Windows installer, macOS `.app`, Android APK/AAB or iOS Simulator `.app`/device `.ipa` |
 | [`goi install`](/guide/install/) | build and install the app for the current user; `-d android` and `-d ios` target a phone or the iOS Simulator |
+| [`goi uninstall`](/guide/install/#uninstalling) | remove the host install, or the phone/Simulator app with `-d` |
 | `goi setup` / `goi update` | install goi, `goipls` and `goifmt`; bump the dependency in a module |
 | `goi doctor` | show the toolchain, SDL3, Vulkan, companion tools, packagers and Xcode/iOS status |
 | `goi version` | print the installed goi version |

@@ -39,3 +39,17 @@ watch the app.
 `goi install -d ios` builds the Simulator app and installs it with `simctl`;
 `--ios-device` picks a simulator by name or UDID. A physical iPhone is not
 supported here: device builds need signing and stay with `goi pack --os ios`.
+
+## Uninstalling
+
+`goi uninstall` removes what `goi install` wrote. Run it from the project
+directory, because `goi.yaml` names the app:
+
+```sh
+goi uninstall              # remove the host install
+goi uninstall -d android   # uninstall the package from the connected phone
+goi uninstall -d ios       # uninstall from the iOS Simulator
+```
+
+It is safe to run when the app is not installed: it reports that and exits
+successfully. On Windows it runs the per-user uninstaller silently.

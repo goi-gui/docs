@@ -57,6 +57,11 @@ other two do not:
   `SaveFile` (a path to write later) and `OpenFolder` (a tree URI, not a
   directory) keep reporting an error there.
 
+On the **browser**, `SaveBytes(name, data)` downloads the data under `name`;
+`OpenFile`, `OpenFiles`, `SaveFile` and `OpenFolder` need a local path and return
+an error, and `ui.DialogsAvailable()` is `false`. Use the non-blocking
+`app.PickFiles` below, or `app`'s drop-file events, to choose files.
+
 The calls above block. `app.PickFiles` is the non-blocking form, used by the
 browser and available on the desktop:
 
@@ -69,7 +74,8 @@ app.PickFiles(func(files []string) {
 The callback runs on the UI goroutine and is not called when the picker is
 dismissed; when it runs, the slice holds at least one file. A picked file gets a
 `goi://picked/…` src, whose prefix is the constant `ui.PickPrefix`, so an
-`Image`, a `Video` or a caption can take it directly. See
+`Image`, a `Video` or a caption can take it directly. Files dropped onto the
+canvas in a browser get the same kind of src. See
 [Picking a file](/guide/browser/#picking-a-file).
 
 ## Options

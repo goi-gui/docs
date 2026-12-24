@@ -18,8 +18,9 @@ ui.Haptic("heavy")   // 50 ms, a refusal or a long press
 ```
 
 The framework asks SDL for the phone's vibrator, so the same call rumbles a game
-controller on a desktop. A machine with neither does nothing. Call it from an
-event handler, which runs on the UI goroutine:
+controller on a desktop. Browser builds use `navigator.vibrate`; a browser with
+no Vibration API ignores the call like a machine with no haptic device. Call it
+from an event handler, which runs on the UI goroutine:
 
 ```go
 button := w.MustByID[*ui.Button]("delete")
@@ -42,8 +43,10 @@ if err := ui.Share("Look at this: https://example.com"); err != nil {
 ```
 
 A phone opens its own chooser with the text, so the user picks the application
-the way they do everywhere else. A desktop has no such sheet: `ui.Share` returns
-`ui.ErrNoShare` there, and the app can fall back to the clipboard:
+the way they do everywhere else. Browser builds use the Web Share API
+(`navigator.share`) where the browser exposes it. A desktop has no such sheet:
+`ui.Share` returns `ui.ErrNoShare` there, browser builds without Web Share do
+too, and the app can fall back to the clipboard:
 
 ```go
 if err := ui.Share(link); errors.Is(err, ui.ErrNoShare) {
@@ -62,9 +65,10 @@ ui.SetAwake(false)  // the display may sleep again
 ```
 
 A phone keeps its display awake while the request stands; a desktop turns its
-screen saver off and back on. Ask for it when the content starts showing and let
-go when it stops, also when the app goes home, or the phone stays awake behind
-the lock screen:
+screen saver off and back on; a browser holds a Screen Wake Lock while the page
+is visible and asks for it again when the tab returns. Ask for it when the
+content starts showing and let go when it stops, also when the app goes home, or
+the phone stays awake behind the lock screen:
 
 ```go
 w.OnLifecycle(func(paused bool) {
@@ -283,7 +287,8 @@ advertised modes and
 `ui.OpenCameraWithOptions(index, ui.CameraOptions{Width: 1280, Height: 720, FPS: 30})`
 opens a chosen mode. `TakePhoto` returns the latest frame, `LastFrame` returns
 the cached one, `TakePhotoPNG`/`TakePhotoJPEG` encode directly to a writer,
-`SavePhoto` writes PNG/JPEG by extension, `Connected` checks a live device, and
+`SavePhoto` writes PNG/JPEG by extension (or downloads the picture under the
+path's base name in a browser), `Connected` checks a live device, and
 `SetZoom`/`SetMirror` apply digital zoom and horizontal mirroring to frames read
 from Go.
 
@@ -393,9 +398,10 @@ is not needed); `GoiJobService` wakes the app so Go can run the due handler.
 Android 10+ restricts background activity launches, so a wake while the app is
 force-stopped may only resume when the app is next opened — the queue stays
 persisted and resumes then. Retry backoff is exponential, results/errors are
-persisted, and cancelling removes the scheduled wake-up. On desktop/browser the
-same queue and timers run while the process is alive; after restart the queue
-resumes on startup.
+persisted, and cancelling removes the scheduled wake-up. On desktop the same
+queue and timers run while the process is alive and the queue resumes on startup;
+in a browser `ui.DataDir()` is empty, so the queue and timers run in memory
+while the page is open and do not survive a reload.
 
 ## Home screen shortcuts and widgets
 

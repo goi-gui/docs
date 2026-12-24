@@ -189,13 +189,30 @@ through the DOM:
 | Desktop | Browser |
 | --- | --- |
 | mouse move, press, release | `mousemove`, `mousedown`, `mouseup` on the canvas, and `mouseup` on the page so a drag that leaves the canvas still ends |
-| wheel | `wheel`, with `Shift` for a sideways gesture |
-| typing | `keydown` for the named keys, an invisible textarea for text and the input method |
+| right click | `mousedown` button 2 plus `contextmenu` suppressed, so an in-app `ContextMenu` is not covered by the browser menu |
+| wheel | `wheel`, with `Shift` for a sideways gesture; `deltaMode` lines and pages are normalized |
+| pinch | `Ctrl`+wheel (trackpad pinch) and Safari `gesturestart`/`gesturechange` |
+| dropped files | `dragenter`/`dragover`/`drop`, stored as a `goi://picked/drop-N/name` src |
+| typing | `keydown` for named keys and plain letters, an invisible textarea for text and the input method; AltGr and Ctrl+Alt text are left to the browser |
 | focus, blur | `focus`, `blur` on the page |
 | system theme | `prefers-color-scheme` |
+| reduced motion | `prefers-reduced-motion` |
+| notification, vibration | `Notification`, `navigator.vibrate` |
+| share | `navigator.share` |
+| keep screen on | Screen Wake Lock |
+| save a file | `SaveBytes`, `SavePDF`, `Camera.SavePhoto` start a download |
+| web view | an `<iframe>` cropped over the canvas |
 
-`Copy`, `Paste` and `Cut` use the page's clipboard: the app caches the text from
-the page's own `copy`/`paste` events, so Ctrl+V inside a text field works.
+`Copy`, `Paste` and `Cut` use the page's clipboard: `SetClipboard` writes through
+`navigator.clipboard` and keeps a local copy, and Ctrl/Cmd+V reads
+`navigator.clipboard.readText` before delivering the key, so text copied in
+another tab pastes correctly. The page's own `copy`/`paste` events remain as the
+fallback when the clipboard API is unavailable or refused.
+
+`ui.Notify` requests notification permission when it is still undecided and
+posts through `Notification` (or the service worker on mobile browsers that
+require it). `ui.NotifyAt`/`ui.CancelNotification` use Go timers while the page
+is open.
 
 ## Picking a file
 
@@ -220,8 +237,14 @@ if strings.HasPrefix(src, ui.PickPrefix) {
 }
 ```
 
-`ui.OpenFile` and its siblings still exist for desktop code, but they return
-`ErrDialogCanceled` in a page, and `ui.DialogsAvailable()` is `false` there.
+`ui.OpenFile`, `ui.OpenFiles`, `ui.SaveFile` and `ui.OpenFolder` still exist for
+desktop code, but they return an error in a page because they need a local path,
+and `ui.DialogsAvailable()` is `false` there. `ui.SaveBytes(name, data)`
+downloads the bytes under `name` instead.
+
+Dropping files from the desktop onto the canvas delivers them as `goi://picked/`
+srcs too, so `Window.OnDropFile`, `DropTarget.OnDropFile` and a Flex's
+`onDropFile` work with the same readers as `app.PickFiles`.
 
 ## Media
 
@@ -239,6 +262,28 @@ decoding and its audio device — no ffmpeg on the machine.
   desktop.
 - `audioTrack` is recorded but does not switch a stream: a page cannot select an
   embedded audio track.
+- `ui.MediaAvailable()` is `true`: the browser's element plays the file even
+  though there is no ffmpeg binary.
+- When the tab hides, running players pause like a phone going home and resume
+  when it returns, except an audio player with `session: true`.
+- A refused unmuted autoplay is reported back on the node as paused instead of
+  retrying every frame; play it from a click or start it muted.
+
+## Web views
+
+A `WebView` in a browser is an `<iframe>` positioned over the canvas and cropped
+by its clipping ancestors, so scrolling and partial visibility work as they do on
+the desktop. Inline `html` gets a small bridge script that installs
+`window.webkit.messageHandlers.goi.postMessage` (and `window.goi.postMessage`)
+and sends strings to `WebView.OnMessage`; a loaded page can also call
+`parent.postMessage`. The bridge callback runs on the UI goroutine like the
+native backends.
+
+Cross-origin pages still obey the browser's framing rules: a site that sends
+`X-Frame-Options` or a restrictive `Content-Security-Policy` cannot be shown.
+`goi://` pages become blob URLs for the requested file only, so relative assets
+next to an embedded HTML file are not resolved; inline HTML with absolute or
+data URLs is the reliable form.
 
 ## Keyboard and the input method
 
@@ -254,13 +299,22 @@ somewhere to compose:
 
 ## What it cannot do
 
-- **Blocking dialogs.** `ui.OpenFile` and friends return `ErrDialogCanceled`; use
-  `app.PickFiles`.
-- **Window management.** Minimize, maximize, resize edges and size limits are
-  recorded and reported back, but the tab is the window: `SetFullscreen` asks the
-  browser for fullscreen on the canvas, and the rest is a no-op.
+- **Blocking path dialogs.** `ui.OpenFile`, `OpenFiles`, `SaveFile` and
+  `OpenFolder` need a local path; use `app.PickFiles` or `ui.SaveBytes`.
+- **Window management.** Minimize, resize edges and size limits are recorded
+  and reported back, but the tab is the window: `SetFullscreen` asks the browser
+  for fullscreen on the canvas, maximize uses fullscreen while it stands, and
+  minimize is a no-op. Browser fullscreen changes (including Escape) are read
+  back from the document.
 - **More than one window.** One canvas per page is the model.
 - **Switching an embedded audio track.** `audioTrack` is recorded only.
+- **Secure keyring storage.** `ui.SecureStore` returns
+  `ui.ErrSecureUnsupported`; a page has no non-plaintext keyring.
+- **System tray, native application menu and Mermaid.** Tray and menu return
+  their unsupported errors (use the in-app `Menubar`); Mermaid has no wasm
+  rasterizer.
+- **Closed-app persistence.** Background jobs and scheduled notifications run
+  while the page is open; a browser cannot wake a closed page.
 
 ## Frames
 

@@ -131,6 +131,8 @@ app follows it:
   or `TRANSITION_ANIMATION_SCALE` is zero) on resume.
 - **Desktop** follows `GOI_REDUCED_MOTION=1` (or `true`/`yes`/`on`); an app can
   also wire its own preference into `ui.SetPlatformReducedMotion`.
+- **Browser** follows the page's `prefers-reduced-motion: reduce` media query
+  and updates while the page is open.
 
 The switch covers page transitions, `in`/`out` effects, property transitions,
 accordions, keyed-list flips, tweens, switch handles, floating field labels,

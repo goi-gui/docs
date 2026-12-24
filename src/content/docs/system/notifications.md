@@ -20,6 +20,10 @@ disappear:
   app. Android 13 and newer ask for `POST_NOTIFICATIONS` the first time a note is
   queued; the note is posted as soon as the user allows it, and dropped if they
   refuse. A tap opens the app, since a design has no per-note action yet.
+- **Browser** uses the Notification API, asking for permission when it is still
+  undecided and posting through the service worker on mobile browsers that
+  require it. A page must be in a secure context for notifications to be
+  available.
 
 `Notify` only takes a title and a body. It does not block, does not return a
 handle, and does not touch the window tree, so it can be called from the UI
@@ -59,7 +63,6 @@ and newer ask for `POST_NOTIFICATIONS` when the first schedule or note is
 queued, and hold that request until the user answers. A cancel removes the alarm
 and dismisses any notification with the same ID.
 
-On **Linux, macOS and Windows**, the timer runs while the app process is alive;
-closing the app cancels anything still pending. The browser build has no
-implementation and returns an error. Cancelling an unknown or already delivered
-ID is a no-op on every platform.
+On **Linux, macOS, Windows and the browser**, the timer runs while the app is
+alive; closing the app or the page cancels anything still pending. Cancelling an
+unknown or already delivered ID is a no-op on every platform.
