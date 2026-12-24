@@ -172,9 +172,11 @@ A window has one Router, and setup code reaches it without an id:
 | `router.push(path)` | records history and shows the path |
 | `router.replace(path)` | overwrites the current history entry |
 | `router.replaceAll(path)` | clears the whole stack and starts at the path |
-| `router.back()` / `router.forward()` | walks the history; `back` pops the page being left and is also usable as `onClick: router.back` |
+| `router.back()` / `router.forward()` | walks the history; `back` keeps the page it left for `forward`, and both are usable as `onClick: router.back` |
 | `router.reset(path)` | starts a fresh history at the path, like `replaceAll` |
 | `router.openURL(url)` | routes a link the app received |
+| `router.param(name)` | returns the active Route's captured `:name` value, or `""` (also a property value) |
+| `router.query(name)` | returns the current location's query value, or `""` (also a property value) |
 
 A path-taking action is an inline call, `onClick: func() { router.push("/x") }`;
 `back` and `forward` can be passed directly. `goipls` completes the `router`

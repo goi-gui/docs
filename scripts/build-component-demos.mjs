@@ -32,7 +32,7 @@ const keepScreenshots = new Set(["camera-view", "mermaid", "terminal", "webview"
 // keeps the live demo short instead of one tall column.
 const wrapLayout = new Set([
   "button", "card", "chip", "circularprogress", "fab", "iconbutton",
-  "image", "loadingindicator", "radiobutton", "segmentedbutton", "slider",
+  "image", "kbd", "loadingindicator", "radiobutton", "segmentedbutton", "slider",
   "svg", "switch",
 ]);
 

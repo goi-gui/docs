@@ -63,8 +63,12 @@ subsystem is used and double-clicking the executable does not open a console.
 `goi build` also compiles every Window-rooted design at build time. The binary
 restores a validated syntax tree through `ui.RegisterCompiledDesign` instead of
 parsing source at startup, and supported setup and inline Go blocks are compiled
-into generated native packages under a temporary `goi_gen_setup/` directory.
-Release Android and iOS packages use the same design and setup compilation. The
+into generated native packages under `goi_gen_setup/`. Release Android and iOS
+packages use the same design and setup compilation. The generated files are
+reused across builds: only files whose content changed are rewritten, and
+`goi_gen_setup/` is created once instead of being removed and recreated.
+Generated Go files carry build tags (`goi_embed`, `goi_compiled`,
+`goi_compiled_setup`, or a target OS tag), so development commands ignore them. The
 compiled bundle omits raw `.goi` text and the Go bodies of setup/inline blocks;
 the release package carries neither an interpreter nor `.goi` source. A setup
 pattern the native compiler does not support stops the build with a clear
@@ -75,8 +79,9 @@ so the binary is self-contained and does not watch its design files. No `//go:em
 directive and no hot reload option are needed in the app. Assets reached through
 `goi://` are embedded with the design; plain paths still read the process's
 working directory. The tags in `buildFlags` are the only feature tags the build
-receives; `auto` scans the design and adds the ones it needs before the build,
-and prints the resolved list.
+receives; `auto` scans the design and adds the ones it needs before the build
+(always including `net`, because remote image URLs can come from Go data), and
+prints the resolved list.
 
 ## Embedding by hand
 
@@ -315,7 +320,8 @@ quality:
 | Call | Default | What it does |
 | --- | --- | --- |
 | `app.MSAA(n)` | 1 | multisample count; 1 is off. Shapes and text already fade their own edges in the shader; raise it to 2 or 4 for extra edge refinement, which costs ~17 MB at 1080p and ~66 MB at 4K per step |
-| `app.ImageCache(bytes)` | 64 MB | decoded image LRU. A picture over 2048 px on its longest side is scaled down at load, and the oldest is reloaded from disk when the budget runs out |
+| `app.ImageCache(bytes)` | 64 MB | decoded image LRU. A picture over 2048 px on its longest side is scaled down at load, and the oldest is reloaded from disk when the budget runs out. Hidden pages release their nodes' bitmaps and the atlas shrinks to the visible page |
+| `app.ImageDiskCache(bytes)` | 128 MB | compressed remote responses in the OS cache directory; `Cache-Control`/`Expires` and `ETag`/`Last-Modified` apply, and a negative value disables it |
 | `app.VideoBuffer(bytes)` | 16 MB (256 MB live) | buffered video frames per player; a 1080p file frame is ~8 MB and a 720p live frame ~3.7 MB, so this is what a design's `buffer` seconds cost |
 
 The image and glyph atlases start small and grow on demand (512² and 1024²),

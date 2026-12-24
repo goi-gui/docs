@@ -189,6 +189,33 @@ A picture is decoded once per `src` and cached. Its longest side is capped at
 400dp box; the decoded images share a 64 MB LRU, and the oldest one is reloaded
 when it comes back. `App.ImageCache(bytes)` changes that budget.
 
+A hidden page does not keep its pictures in memory. When a page leaves the tree
+or its exit transition ends, its `Image` and `SVG` nodes release their decoded
+bitmaps, animation frames and HDR source, and the image cache drops every
+picture no shown element uses even when its budget still has room. The image
+atlas starts over at the size the visible page needs, and releasing a large
+amount of pixels asks the Go runtime to return the freed heap to the OS.
+Coming back reads the compressed bytes from the disk cache and decodes them
+again. Bitmaps supplied with `SetImage` have no `src`, so they stay on the node.
+
+A `lazy` element with both width and height declared waits for its first layout
+before loading. That keeps a freshly built list from treating every row as
+zero-sized and loading all its pictures at once; once placed, only the rows in
+the viewport load, and scrolling brings the rest in.
+
+Remote responses (images, SVG, map tiles and subtitles) are also cached on disk
+as their compressed bytes, in the platform's cache directory under the app name:
+`~/.cache/<app>`, `~/Library/Caches/<app>` or `%LocalAppData%\<app>`, and on
+mobile the app's private cache directory. The filename is a SHA-256 hash of the
+URL, so query tokens are not written into the path. `Cache-Control`/`Expires`
+decide freshness, an expired entry revalidates with `ETag`/`Last-Modified`, a
+network failure falls back to the stored copy, and `no-store` is never written.
+`App.ImageDiskCache(bytes)` sets the disk budget (128 MB by default; a negative
+value disables it). The cache looks after itself: the first use in a run and an
+hourly pass remove orphan temp files, entries more than a week past expiry, and
+the oldest files over the budget. Browsers have no filesystem here and use their
+own HTTP cache.
+
 ## From Go
 
 ```go

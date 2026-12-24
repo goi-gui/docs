@@ -55,9 +55,12 @@ Map {
 | `center` | string | — | `lat,lon`, the way every map URL writes a position |
 | `zoom` | number | `2` | Web Mercator zoom, `0`..`19`; fractions are allowed |
 | `bbox` | list | — | four numbers, `[west, south, east, north]` in degrees; while set it wins over `center` and `zoom` and the map refits whenever the box or the map's size changes |
-| `reverseTileColors` | bool | `false` | inverts the tile RGB as it draws, for a dark scheme over a light raster service |
 | `disablePan` | bool | `false` | dragging no longer moves the map |
 | `disableZoom` | bool | `false` | the wheel no longer zooms the map, so it reaches the page behind it |
+
+Tiles follow the active theme automatically: a dark scheme inverts them with a
+180° hue rotation and muted saturation, so light raster services stay readable
+and water stays blue; a light scheme draws the tiles unchanged.
 
 A map fills the width it is given, like a chart, and keeps a 220dp height until
 the design sets one. The usual box is `width: 100%` with a `flex` or a `height`.

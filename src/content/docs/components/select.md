@@ -44,7 +44,7 @@ Select {
 ```
 
 `searchable: true` makes the field take text: opening it empties the field,
-typing narrows the list to the options that contain the text, and the list
+typing narrows the list to the options that fuzzily match the text, and the list
 opens again when the field is typed in while closed. This works together with
 `multiple`.
 
@@ -90,12 +90,15 @@ then picks. The keyboard works once the field has focus: Up and Down move the
 highlighted row, Home and End jump to the ends, Enter picks the row (or toggles
 it in multiple mode), Escape closes, and Tab closes the list and moves on.
 
-With `searchable`, a match is a case-insensitive "contains", so "deu" finds
-Deutschland and "land" finds it too. Up and Down walk only the matches, Home and
-End are left to the text, and Enter picks the highlighted match. Closing the
-list clears the query, so the field shows the choice again; typing after that
-reopens the list with a fresh query. Free text is not kept: a searchable select
-still picks one of its options.
+With `searchable`, matching is fuzzy and case-insensitive, like the command
+palette: each whitespace-separated word of the query must be an ordered
+subsequence of the option, so "deu" and "dtsch" find Deutschland, and "fi"
+finds Finland. Compact and word-start matches rank first while ties keep the
+options' order. Up and Down walk only the matches, Home and End are left to
+the text, and Enter picks the highlighted match. Closing the list clears the
+query, so the field shows the choice again; typing after that reopens the list
+with a fresh query. Free text is not kept: a searchable select still picks one
+of its options.
 
 A press outside the field and its list dismisses the list and still reaches what
 it hit, so a click on a button next to an open select does both.

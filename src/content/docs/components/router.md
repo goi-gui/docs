@@ -7,8 +7,9 @@ hand-written `if` chain around a store string: the pages are `Route` children,
 the location is a property, and Go moves it without rebuilding the tree. The
 move can animate.
 
-A window has **one Router**. It needs no `id`: Go finds it with
-`Window.Router()`, and a design's setup and inline handlers call it as
+A window has one Router. It needs no `id`: Go finds it with
+`Window.Router()`, and a design calls it as `router` in a property value, a
+setup function or an inline event handler, as in `text: router.param("id")` or
 `router.push("/users")`.
 
 [All components](/components/)
@@ -44,7 +45,7 @@ Router {
 			width:   100%
 			height:  100%
 			padding: 16
-			Text { text: "One user" }
+			Text { text: router.param("id") }
 		}
 	}
 
@@ -100,14 +101,14 @@ animation ends, so content does not jump.
 | `zoom` | the new page scales up from 92% and fades in; the old one scales up and fades out |
 | `fadeThrough` | the old page fades and scales down first, then the new one fades and scales up |
 
-The direction follows the history: a `Push` is a forward move and `Back` pops
-the current entry to reveal the one before it, so the page that was left is
-removed from the stack. `Forward` moves to an entry ahead when one exists; a
-normal pop leaves none behind. The entering page paints above on a forward
-move; on Back the leaving page stays above so the page beneath is revealed as
-it moves away. Both pages are clipped by the window and ignore
-presses while they move, and each node's local clips move with the page so
-charts, tables and other clipped content stay masked correctly. Closed
+The direction follows the history: a `Push` is a forward move and `Back` steps
+to the previous entry while keeping the page it left ahead for `Forward`. A new
+`Push` after going back discards those forward entries, as a browser does. The
+entering page paints above on a forward move; on Back the leaving page stays
+above so the page beneath is revealed as it moves away. Both pages are clipped
+by the window and ignore presses while they move, and each node's local clips
+move with the page so charts, tables and other clipped content stay masked
+correctly. Closed
 `DrawerWrapper` panels stay hidden instead of sweeping across the page.
 
 `duration` sets the length; `duration: 0` and `none` both mean a hard cut, and
@@ -167,8 +168,8 @@ if pages == nil {
 pages.Push("/users")
 ```
 
-The design language gets the same Router as `router` in a setup function or an
-inline event handler:
+The design language gets the same Router as `router` in a property value, a
+setup function or an inline event handler:
 
 ```goi
 setup {
@@ -185,12 +186,28 @@ Button {
 }
 ```
 
-`router` has `push`, `replace`, `replaceAll`, `back`, `forward`, `reset` and
-`openURL`. `replaceAll` clears the whole navigation stack and starts it at the
-given path, which is what sign-out uses. The actions that take a path (`push`,
-`replace`, `replaceAll`, `reset`, `openURL`) are written
+`router` has `push`, `replace`, `replaceAll`, `back`, `forward`, `reset`,
+`openURL`, `param` and `query`. `replaceAll` clears the whole navigation stack
+and starts it at the given path, which is what sign-out uses. The actions that
+take a path (`push`, `replace`, `replaceAll`, `reset`, `openURL`) are written
 inside `func() { … }` because an event takes a function value; `back` and
-`forward` can be passed as they are.
+`forward` can be passed as they are. `router.back()` steps to the previous
+entry and keeps the page it left for `router.forward()`; a new `router.push`
+discards those forward entries. `router.param("id")` and `router.query("tab")`
+return the captured route value or query value as a string, or `""` when it is
+absent, so property values, setup functions and inline handlers can read them
+directly:
+
+```goi
+setup {
+	func userId() string {
+		return router.param("id")
+	}
+}
+
+Text { text: userId() }
+Text { text: router.param("id") }
+```
 
 The setup language cannot import the app's Go packages; `router` is the
 supported bridge. It runs on the UI goroutine, like every event.
@@ -204,8 +221,10 @@ shown; the others are hidden, so only one page paints and only one is in the
 accessibility tree.
 
 The query is not part of matching: `"/users/7?tab=posts"` matches
-`/users/:id`. Read it from Go with `Query`; the design language has no
-function call, so a captured parameter is read from Go with `Param`.
+`/users/:id`. Read a captured parameter with `router.param("id")` and a query
+value with `router.query("tab")` in a property value, setup code or an inline
+handler; both return `""` when absent and update when the Router navigates.
+From Go the same reads are `Router.Param` and `Router.Query`.
 
 ## From Go
 
@@ -227,14 +246,18 @@ pages.Changed.On(func(path string) { log.Print(path) })
 ```
 
 Writing `pages.Path.Set(loc)` shows that location without touching the history;
-`Push` records it. `Back` pops the current entry instead of leaving a forward
-entry behind: the page it leaves is cleaned from the stack. `ReplaceAll`
-clears the whole stack and starts again at one path, like `Reset`.
-`CanBack` and `CanForward` tell a toolbar which arrows to enable.
+`Push` records it. `Back` steps to the previous entry and keeps the page it
+left behind for `Forward`; a new `Push` after going back discards those forward
+entries, matching a browser. `ReplaceAll` clears the whole stack and starts
+again at one path, like `Reset`. `CanBack` and `CanForward` tell a toolbar which
+arrows to enable.
 
-The phone's back button and the desktop Back action call `Back` on the first
-visible router that has an earlier entry, so leaving a page does not close the
-app. A focused field still takes the first back press to drop focus.
+The mouse's back and forward side buttons call `Back` and `Forward` on the
+first visible router that can move that way, like a browser. Their release is
+consumed rather than clicking the control under the pointer. The phone's back
+button runs the shared back action: it drops field focus, cancels a drag, closes
+a drawer, then calls `Back` on the first visible router with an earlier entry
+before closing the window.
 
 `OpenURL` routes a link the app received: an `https` URL contributes its path,
 and a custom scheme puts its host first, so `myapp://users/42` shows

@@ -514,7 +514,7 @@ See [Scale](/guide/scale/) for the worked example and the Go setter.
 | `Terminal` | no | `fontSize`, `scrollback`, `foreground`; see [Terminal](/components/terminal/) |
 | `WebView` | no | `src`, `html`, `baseURL`, `userAgent`, `zoom`, `devtools`, `keepAlive`; a native web view, see [WebView](/components/webview/) |
 | `Mermaid` | no | `data`; see [Mermaid](/components/mermaid/) |
-| `Map` | yes | `tiles`, `attribution`, `center`, `zoom`, `bbox`, `reverseTileColors`, `disablePan`, `disableZoom`; see [Map](/components/map/) |
+| `Map` | yes | `tiles`, `attribution`, `center`, `zoom`, `bbox`, `disablePan`, `disableZoom`; see [Map](/components/map/) |
 | `Geom` | no | `data`, `fillColor`, `lineColor`; see [Geom](/components/geom/) |
 | `Point` | yes | `coordinate`; see [Point](/components/point/) |
 | `Path` | no | `coordinates`, `lineColor`; see [Path](/components/path/) |
@@ -621,7 +621,7 @@ Everything else is a Material 3 component or content element. They are ordinary
 elements, not a separate package. Containers take children; the rest are
 leaves:
 
-`Icon`, `Divider`, `Code`, `Terminal`, `WebView`, `Markdown`, `QRCode`,
+`Icon`, `Kbd`, `Divider`, `Code`, `Terminal`, `WebView`, `Markdown`, `QRCode`,
 `Barcode`, `Mermaid`, `Map` with its `Geom`, `Point` and `Path` overlays,
 `Button`, `IconButton`, `FAB`, `FABMenu`, `ButtonGroup`, `SplitButton`,
 `SegmentedButton`, `Chip`, `Toolbar`, `Checkbox`, `RadioButton`, `Switch`,
@@ -762,8 +762,10 @@ overlap without affecting the flow. `scroll` is on by default for `Column`,
 `Row`, `Flex`, `Carousel` and `NavigationRail`, so a page column or a rail scrolls
 as soon as its content is taller than the frame; `scroll: false` restores plain
 overflow. The scrollbar properties apply to any element that scrolls: `hideScrollbar` removes the bar, `autoHideScrollbar` (default
-`true`) shows it only while the pointer is over the area or it scrolled in the
-last two seconds, `scrollbarWidth` sets its thickness (4 by default),
+`true`) shows it while a mouse pointer is over the area or it scrolled in the
+last two seconds, and on a touch screen it appears when it scrolls rather than
+on hover, `scrollbarWidth`
+sets its thickness (4 by default),
 `scrollbarColor` its colour, and `scrollShadow` adds a gradient at each edge the
 content has scrolled away from, tinted by `scrollShadowColor`. A scrolling element
 can also settle on its children: `scrollSnapType`, `scrollSnapStop` and

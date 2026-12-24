@@ -119,7 +119,7 @@ buildFlags: [auto, abc, myflag]
 | `Markdown` | `markdown` |
 | `Code` | `code` |
 | `Terminal` | `terminal` |
-| `Map`, or an `http(s)://` URL | `net` |
+| always (remote URLs can come from Go data) | `net` |
 | an emoji in any `.goi` string | `emoji` |
 
 `auto` also drops a stale managed tag when the design stops using it. File

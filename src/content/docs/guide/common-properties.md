@@ -80,7 +80,7 @@ maximum. `-1` keeps the same meaning there, so existing designs are unchanged.
 | `transition` | transition | properties that animate when their value changes, e.g. `width 500ms, background 1s`; see [Transitions](/guide/transitions/) |
 | `scale` | scale | CSS `scale`: `2`, `50%`, `2 0.5`, `200% 50% 200%`; stretches the element and its subtree about its centre, and layout is unaffected — see [Scale](/guide/scale/) |
 | `hideScrollbar` | bool | removes the scrollbar entirely |
-| `autoHideScrollbar` | bool | `true` (default) shows the bar only while the pointer is over the area or it scrolled in the last two seconds; `false` keeps it up |
+| `autoHideScrollbar` | bool | `true` (default) shows the bar while the pointer hovers over the area on a mouse, or for two seconds after scrolling; a touch screen shows it on scroll instead of on hover; `false` keeps it up |
 | `scrollbarWidth` | number | bar thickness in dp; 4 by default |
 | `scrollbarColor` | color | bar colour; defaults to the theme's muted onSurfaceVariant |
 | `scrollShadow` | bool | fades an edge when there is content scrolled away from it |

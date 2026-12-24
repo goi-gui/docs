@@ -38,6 +38,7 @@ plain drawing and content nodes (`Rectangle`, `Image`, `SVG`, `Text`, `Code`,
 - [RichText](/components/richtext/) — One paragraph of styled runs.
 - [RichTextEditor](/components/richtexteditor/) — A multiline editor with bold, italic, underline, strike and code runs.
 - [Icon](/components/icon/) — One Material Symbols glyph, sized and tinted on its own.
+- [Kbd](/components/kbd/) — A keyboard shortcut drawn as separate keycaps.
 - [Code](/components/code/) — A syntax-highlighted code block.
 - [Markdown](/components/markdown/) — A markdown document, rendered as elements.
 - [Mermaid](/components/mermaid/) — A Mermaid diagram, drawn from its source.
