@@ -157,9 +157,9 @@ Platform behaviour:
 - **Windows:** PowerShell runs `Start-Process -FilePath <file> -Verb Print`,
   which opens the default PDF viewer's print verb; the temporary file is removed
   shortly afterwards. Without PowerShell, `ErrPrintUnsupported` is returned.
-- **Browser (wasm):** `Print`, `SavePDF` and `SavePDFPages` download the
-  generated PDF (`document.pdf`, `<Title>.pdf` or the path's base name); the
-  browser does not expose a universal print-dialog API for a PDF blob.
+- **Browser (wasm):** `Print`, `SavePDF`, `SaveVectorPDF` and `SavePDFPages`
+  download the generated PDF (`document.pdf`, `<Title>.pdf` or the path's base
+  name); the browser does not expose a universal print-dialog API for a PDF blob.
 - **Android:** no native print bridge is wired yet; `PrintSupported` is false
   and `Print` returns `ErrPrintUnsupported`. Use `SavePDF`/`SaveBytes` or share
   the saved PDF with the system print service for now.

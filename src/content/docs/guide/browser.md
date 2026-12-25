@@ -200,7 +200,7 @@ through the DOM:
 | notification, vibration | `Notification`, `navigator.vibrate` |
 | share | `navigator.share` |
 | keep screen on | Screen Wake Lock |
-| save a file | `SaveBytes`, `SavePDF`, `Camera.SavePhoto` start a download |
+| save a file | `SaveBytes`, `SavePDF`, `SaveVectorPDF`, `Camera.SavePhoto` start a download |
 | web view | an `<iframe>` cropped over the canvas |
 
 `Copy`, `Paste` and `Cut` use the page's clipboard: `SetClipboard` writes through

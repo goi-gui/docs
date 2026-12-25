@@ -277,8 +277,8 @@ tag, using Roboto Mono; `terminal` embeds the Maple face it uses by default. A
 every backend loads the system web view engine through purego at run time.
 File dialogs and `Notify` are always available on the desktop; the browser uses
 `PickFiles`, the Notification API and downloads for saving (`SaveBytes`,
-`SavePDF`, `Camera.SavePhoto`), while path-returning dialogs and the secure
-keyring return their unsupported errors.
+`SavePDF`, `SaveVectorPDF`, `Camera.SavePhoto`), while path-returning dialogs and
+the secure keyring return their unsupported errors.
 
 Approximate sizes for `examples/counter`, Linux amd64, Go 1.27, built with
 `goi build` (which always passes `-ldflags "-s -w"`):
