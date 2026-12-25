@@ -64,6 +64,10 @@ subsystem is used and double-clicking the executable does not open a console.
 restores a validated syntax tree through `ui.RegisterCompiledDesign` instead of
 parsing source at startup, and supported setup and inline Go blocks are compiled
 into generated native packages under a temporary `goi_gen_setup/` directory.
+The generated Go files (`goi_embed_gen.go`, `goi_design_gen.go`,
+`goi_setup_gen.go`, `goi_android_gen.go`, `goi_ios_gen.go` and
+`goi_gen_setup/`) are removed after every build; the Android and iOS project
+folders stay and are updated in place.
 Release Android and iOS packages use the same design and setup compilation. The
 compiled bundle omits raw `.goi` text and the Go bodies of setup/inline blocks;
 the release package carries neither an interpreter nor `.goi` source. A setup

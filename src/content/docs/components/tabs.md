@@ -55,6 +55,17 @@ Tabs {
 |---|---|---|
 | `variant` | enum | `secondary` (default) or `primary`; the indicator and the bar's height |
 
+A `Tab` child has these properties of its own:
+
+| Property | Type | Notes |
+|---|---|---|
+| `label` | string | the tab's text |
+| `leadingIcon` | string | Material Symbols ligature shown above the label |
+| `filledIcon` | bool | draws every icon of the element in the filled Material Symbols instance; `false` (default) keeps the outlined one |
+| `filledLeadingIcon` | bool | fills the leading icon |
+| `disabled` | bool | dims the tab and blocks selection |
+| `selected` | bool | marks this tab as the current one; the bar underlines it |
+
 This is a container: `spacing` and its alias `gap`, `crossAxisAlign` and `mainAxisAlign` are the shared container properties described on [Common properties](/guide/common-properties/#containers-and-spacing).
 
 ## Primary and secondary

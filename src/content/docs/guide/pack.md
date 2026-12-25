@@ -104,7 +104,8 @@ compiled setup code, and a `SDL3.framework` built once from the pinned SDL3
 source into goi's tool cache. The Simulator bundle is ad-hoc signed so keychain
 access works without an Apple signing identity. It needs macOS, Xcode, the iOS
 SDK and Simulator runtime, and Xcode's Metal toolchain; see
-[Requirements](/guide/requirements/#ios).
+[Requirements](/guide/requirements/#ios). Each pack updates the Simulator
+bundle in place, rewriting only changed files and removing stale ones.
 
 A device `.ipa` is selected with `--arch device` (or `--os ios-device`) and
 `goi pack --os ios --arch device` writes `dist/ios-arm64/<name>-<version>.ipa`.
