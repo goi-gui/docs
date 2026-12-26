@@ -68,7 +68,7 @@ sh ../goi/scripts/android-x86_64-deps.sh
 It adds these replaces to `go.mod`:
 
 ```go
-replace github.com/gogpu/wgpu => github.com/goi-gui/wgpu v0.35.7-goi.1
+replace github.com/gogpu/wgpu => github.com/goi-gui/wgpu v0.35.7-goi.2
 replace github.com/go-webgpu/goffi => github.com/goi-gui/goffi v0.6.8-goi.1
 ```
 
