@@ -71,7 +71,8 @@ struct GoiUniforms {
 `goiParams` is always the last binding: 64 `vec4f` records, or 256
 `float32` values, read as `goiParams[i].x/.y/.z/.w`. New shaders start with
 zeroes; `SetParams(vals...)` copies up to 256 values, zero-fills the rest of the
-buffer when fewer are passed and ignores values past 256. Parameter updates
+buffer when fewer are passed and ignores values past 256, and `Params()` returns
+a copy of the full 256-float buffer. Parameter updates
 only rewrite that 1 KB uniform buffer — the shader module, pipeline, bind group
 and textures stay intact — and schedule one render without needing
 `Animate(true)`. Values persist on the node across frames, and shaders that never
@@ -116,14 +117,17 @@ defaults while keeping existing shaders unchanged:
   (uploaded as RGBA8, as before), another `*Shader` (its stored output is
   sampled directly on the GPU) or `nil` (white fallback); any other value
   behaves like `nil`. The same four slots and sampler are kept, and extra
-  inputs past four are ignored. The cache still accepts a previous Shader's
+  inputs past four are ignored. `Inputs()` returns the installed inputs in
+  binding order; `Textures()` returns only the image inputs, with a `nil` slot
+  for a shader or empty input. The cache still accepts a previous Shader's
   `FrameImage()` as an `image.Image` for SDR render-to-texture chains.
 - **Linear targets and GPU chaining:** `SetLinear(true)` renders the shader
   into a stored `RGBA16Float` texture using the same box × DPR × resolution
   scale sizing and 2048 px cap, preserving fragment output unchanged: no tone
   mapping, exposure or 0..1 clamp (`hdr`, `exposure` and `toneMap` are ignored
   in this mode). It does no CPU readback, allocates no bitmap frame, adds no
-  display-list ops (the box background remains) and `FrameImage()` returns nil.
+  display-list ops (the box background remains), `FrameImage()` returns nil and
+  `SetFrame` is ignored.
   A linear shader still lays out and responds to `Invalidate`, `SetFragment`,
   `SetVertex`, `SetResolutionScale`, `SetParams`, `SetTextures` and
   `SetLinear(false)`. A `*Shader` input binds a linear parent's stored
@@ -157,8 +161,9 @@ defaults while keeping existing shaders unchanged:
 - **Resolution quality:** `SetResolutionScale(scale)` scales the offscreen pixel
   size (clamped `0.25..2`, default `1`; the 2048 px cap still applies). Lower it
   for large animated boxes to trade sharpness for speed.
-- **Hot reload / errors:** changing `SetFragment`/`SetVertex`/`SetTextures`
-  recompiles on the next frame; `Reload()` forces a recompile even with the same
+- **Hot reload / errors:** changing `SetFragment`/`SetVertex` recompiles on the
+  next frame, while `SetTextures` updates the input bindings without
+  recompiling the WGSL; `Reload()` forces a recompile even with the same
   source. A compile or render error is written to `Shader.Error`, reported once
   through `App.OnError`, and painted on the component as an error-coloured wash
   with the message when no frame exists. The next successful frame clears it.

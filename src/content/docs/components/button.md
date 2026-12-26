@@ -123,7 +123,10 @@ common properties are listed once in
 `$leading` and `$trailing` are named slots for a body at either end; several
 elements in a slot become one centred column. `leadingIcon` and `trailingIcon`
 win over the slot on their side, so an app can swap a custom body for the
-built-in glyph without rebuilding the design.
+built-in glyph without rebuilding the design. A button with no label and only
+an icon (or a leading/trailing icon pair) centers its glyph or glyph pair in the
+container instead of leaving it at the text start position, in LTR and RTL
+alike.
 
 Default children replace `label`: the label is ignored as soon as the button has
 a visible child. The children are one horizontal run, centred as a group. Wrap
