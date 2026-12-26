@@ -65,7 +65,17 @@ struct GoiUniforms {
 @group(0) @binding(3) var goiTex2: texture_2d<f32>;
 @group(0) @binding(4) var goiTex3: texture_2d<f32>;
 @group(0) @binding(5) var goiSamp: sampler;
+@group(0) @binding(6) var<uniform> goiParams: array<vec4f, 64>;
 ```
+
+`goiParams` is always the last binding: 64 `vec4f` records, or 256
+`float32` values, read as `goiParams[i].x/.y/.z/.w`. New shaders start with
+zeroes; `SetParams(vals...)` copies up to 256 values, zero-fills the rest of the
+buffer when fewer are passed and ignores values past 256. Parameter updates
+only rewrite that 1 KB uniform buffer — the shader module, pipeline, bind group
+and textures stay intact — and schedule one render without needing
+`Animate(true)`. Values persist on the node across frames, and shaders that never
+call `SetParams` behave exactly as before.
 
 `uv` is `(0, 0)` at the top-left of the box and `(1, 1)` at the bottom-right.
 The source must define:
@@ -101,10 +111,45 @@ defaults while keeping existing shaders unchanged:
 - **Custom vertex shader:** `SetVertex(src)` replaces the default fullscreen
   quad. The source is placed after `GoiOut`/`GoiUniforms`/texture bindings and
   must declare `@vertex fn goi_vs(@builtin(vertex_index) vi: u32) -> GoiOut`.
-- **Texture inputs:** `SetTextures(img0, img1, ...)` binds up to four
-  `image.Image` inputs as `goiTex0..3` with `goiSamp`. Passing a previous
-  Shader's `FrameImage()` builds a render-to-texture chain. Textures are cached
-  per pointer; changing the list re-creates the bind group.
+- **Texture inputs:** `SetTextures(inputs...)` binds up to four inputs as
+  `goiTex0..3` with `goiSamp`, in order. Each input may be an `image.Image`
+  (uploaded as RGBA8, as before), another `*Shader` (its stored output is
+  sampled directly on the GPU) or `nil` (white fallback); any other value
+  behaves like `nil`. The same four slots and sampler are kept, and extra
+  inputs past four are ignored. The cache still accepts a previous Shader's
+  `FrameImage()` as an `image.Image` for SDR render-to-texture chains.
+- **Linear targets and GPU chaining:** `SetLinear(true)` renders the shader
+  into a stored `RGBA16Float` texture using the same box × DPR × resolution
+  scale sizing and 2048 px cap, preserving fragment output unchanged: no tone
+  mapping, exposure or 0..1 clamp (`hdr`, `exposure` and `toneMap` are ignored
+  in this mode). It does no CPU readback, allocates no bitmap frame, adds no
+  display-list ops (the box background remains) and `FrameImage()` returns nil.
+  A linear shader still lays out and responds to `Invalidate`, `SetFragment`,
+  `SetVertex`, `SetResolutionScale`, `SetParams`, `SetTextures` and
+  `SetLinear(false)`. A `*Shader` input binds a linear parent's stored
+  RGBA16Float view or a non-linear parent's RGBA8 frame view directly; both are
+  `texture_2d<f32>` and sampled with normalized `uv` through the existing
+  filtering `goiSamp`. A typical multi-pass image pipeline keeps its early
+  passes linear and finishes with a normal SDR shader whose frame is painted
+  and read back with `FrameImage()`.
+- **Dependency order and freshness:** drawing a shader first draws every dirty
+  upstream `*Shader` it consumes, transitively, in the same UI frame, then the
+  shader itself; tree order does not matter. Each stage is drawn at most once
+  per UI frame even if several shaders consume it. Any change that dirties an
+  upstream shader (`SetParams`, `SetTextures`, `SetFragment`, `SetVertex`,
+  `Invalidate`, `SetLinear`, or a pixel-size change) marks all direct and
+  transitive dependents dirty, so changing an early stage's parameters alone
+  refreshes the final SDR frame on the next frame without `Invalidate` on the
+  last stage. Linear stages render only when they are dirty or an upstream
+  dependency change requires them; they never force per-frame draws by
+  themselves. Parameter or upstream-content changes never recompile a
+  dependent's WGSL — only fragment/vertex source changes do — and bind groups
+  are rebound only when the input list changes or a stored input texture is
+  replaced. Removed upstream shaders release their stored textures once
+  nothing references them or they leave the tree. Self-references and longer
+  cycles are reported through `App.OnError` and `Shader.Error`, the cyclic
+  chain is skipped without recursing or deadlocking, and removing the cycle
+  clears the error and resumes rendering.
 - **Uniforms:** `goi.frame.x` counts rendered frames of that program,
   `goi.frame.y` is 1 while the pointer is pressed, `goi.frame.z` repeats time
   and `goi.frame.w` is the resolution scale. `goi.palette[0..3]` holds the
@@ -139,7 +184,10 @@ pipeline is not done because the display list paints node content via bitmaps;
 the offscreen cache is the performance path for now. Bitmap atlas growth is
 bounded (soft cap 128 regions, 4096 px max, automatic reset) and can be
 monitored with `app.ImageAtlasStats() (width, height, regions, packedPixels)`.
-HDR targets (`hdr: true`) use `RGBA16Float` intermediate storage and tone-map to
-SDR RGBA8 for both SDR and fallback presentation.
+HDR targets (`hdr: true`) and linear targets (`SetLinear(true)`) use `RGBA16Float`
+storage; `hdr: true` tone-maps to SDR RGBA8 for playback, while linear mode
+stores the raw float output in a GPU texture for another shader to sample
+without readback. Normal SDR/`hdr` shaders still read back synchronously to
+their bitmap frame.
 
 Every element also accepts the [common properties](/guide/common-properties/).
