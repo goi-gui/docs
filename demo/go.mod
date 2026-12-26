@@ -2,7 +2,7 @@ module github.com/goi-gui/docs/demo
 
 go 1.27.3
 
-require github.com/goi-gui/goi v0.43.1
+require github.com/goi-gui/goi v0.46.0
 
 require (
 	git.sr.ht/~jackmordaunt/go-toast v1.1.2 // indirect
