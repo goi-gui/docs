@@ -144,9 +144,9 @@ defaults while keeping existing shaders unchanged:
   `Invalidate`, `SetLinear`, or a pixel-size change) marks all direct and
   transitive dependents dirty, so changing an early stage's parameters alone
   refreshes the final SDR frame on the next frame without `Invalidate` on the
-  last stage. Linear stages render only when they are dirty or an upstream
-  dependency change requires them; they never force per-frame draws by
-  themselves. Parameter or upstream-content changes never recompile a
+  last stage. Non-animated linear stages render only when they are dirty or an
+  upstream dependency change requires them; `Animate(true)` still redraws them
+  every frame. Parameter or upstream-content changes never recompile a
   dependent's WGSL — only fragment/vertex source changes do — and bind groups
   are rebound only when the input list changes or a stored input texture is
   replaced. Removed upstream shaders release their stored textures once
